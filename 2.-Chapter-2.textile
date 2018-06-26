@@ -197,7 +197,7 @@
 <span class="hl kwd">plot</span><span class="hl std">(</span><span class="hl kwd">compute.brlen</span><span class="hl std">(tree.prun6,</span> <span class="hl kwc">power</span><span class="hl std">=</span><span class="hl num">0.5</span><span class="hl std">),</span> <span class="hl kwc">main</span><span class="hl std">=</span><span class="hl kwd">expression</span><span class="hl std">(rho</span><span class="hl opt">==</span><span class="hl num">0.5</span><span class="hl std">),</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">0.8</span><span class="hl std">)</span>
 <span class="hl kwd">plot</span><span class="hl std">(</span><span class="hl kwd">compute.brlen</span><span class="hl std">(tree.prun6,</span> <span class="hl kwc">power</span><span class="hl std">=</span><span class="hl num">0.1</span><span class="hl std">),</span> <span class="hl kwc">main</span><span class="hl std">=</span><span class="hl kwd">expression</span><span class="hl std">(rho</span><span class="hl opt">==</span><span class="hl num">0.1</span><span class="hl std">),</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">0.8</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-61.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div><div class="rcode">
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-61.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-61.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><span class="hl kwd">layout</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">)</span>
 
 <span class="hl com">#Pagels' branch length adjustments </span>
@@ -210,7 +210,7 @@
 <span class="hl kwd">plot</span><span class="hl std">(tree.prun6,</span> <span class="hl kwc">edge.width</span><span class="hl std">=</span><span class="hl num">1.5</span><span class="hl std">,</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">0.8</span><span class="hl std">)</span>
 <span class="hl kwd">mtext</span><span class="hl std">(</span><span class="hl str">&quot;Lambda = 1 (default)&quot;</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-62.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div><div class="rcode">
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-62.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-62.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><span class="hl kwd">layout</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">)</span>
 
 <span class="hl kwd">layout</span><span class="hl std">(</span><span class="hl kwd">matrix</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">3</span><span class="hl std">,</span><span class="hl num">1</span><span class="hl std">,</span><span class="hl num">3</span><span class="hl std">))</span>
@@ -221,7 +221,7 @@
 <span class="hl kwd">plot</span><span class="hl std">(</span><span class="hl kwd">rescale</span><span class="hl std">(tree.prun6,</span> <span class="hl str">&quot;kappa&quot;</span><span class="hl std">,</span> <span class="hl num">2</span><span class="hl std">),</span> <span class="hl kwc">edge.width</span><span class="hl std">=</span><span class="hl num">1.5</span><span class="hl std">,</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">0.8</span><span class="hl std">)</span>
 <span class="hl kwd">mtext</span><span class="hl std">(</span><span class="hl str">&quot;Kappa = 2&quot;</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-63.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div><div class="rcode">
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-63.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-63.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><span class="hl kwd">layout</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">)</span>
 
 <span class="hl kwd">layout</span><span class="hl std">(</span><span class="hl kwd">matrix</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">3</span><span class="hl std">,</span><span class="hl num">1</span><span class="hl std">,</span><span class="hl num">3</span><span class="hl std">))</span>
@@ -232,7 +232,7 @@
 <span class="hl kwd">plot</span><span class="hl std">(</span><span class="hl kwd">rescale</span><span class="hl std">(tree.prun6,</span> <span class="hl str">&quot;delta&quot;</span><span class="hl std">,</span> <span class="hl num">2</span><span class="hl std">),</span> <span class="hl kwc">edge.width</span><span class="hl std">=</span><span class="hl num">1.5</span><span class="hl std">,</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">0.8</span><span class="hl std">)</span>
 <span class="hl kwd">mtext</span><span class="hl std">(</span><span class="hl str">&quot;Delta = 2&quot;</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-64.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div><div class="rcode">
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-64.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-64.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><span class="hl kwd">layout</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">)</span>
 </pre></div>
 </div></div>
@@ -248,7 +248,7 @@
 <span class="hl kwd">plot</span><span class="hl std">(</span><span class="hl kwd">rescale</span><span class="hl std">(tree.prun6,</span> <span class="hl kwc">model</span><span class="hl std">=</span><span class="hl str">&quot;EB&quot;</span><span class="hl std">,</span> <span class="hl num">0.1</span><span class="hl std">),</span> <span class="hl kwc">edge.width</span><span class="hl std">=</span><span class="hl num">1.5</span><span class="hl std">,</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">0.8</span><span class="hl std">)</span>
 <span class="hl kwd">mtext</span><span class="hl std">(</span><span class="hl str">&quot;Early-burst model&quot;</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-7.png" title="plot of chunk unnamed-chunk-7" alt="plot of chunk unnamed-chunk-7" class="plot" /></div><div class="rcode">
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-7.png" title="plot of chunk unnamed-chunk-7" alt="plot of chunk unnamed-chunk-7" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-7.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><span class="hl kwd">layout</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">)</span>
 </pre></div>
 </div></div>
@@ -480,7 +480,7 @@
 <span class="hl kwd">plot</span><span class="hl std">(tree.prun6.ultr,</span> <span class="hl kwc">edge.width</span><span class="hl std">=</span><span class="hl num">1.5</span><span class="hl std">,</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">0.8</span><span class="hl std">)</span>
 <span class="hl kwd">mtext</span><span class="hl std">(</span><span class="hl str">&quot;ultrametric tree&quot;</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-9.png" title="plot of chunk unnamed-chunk-9" alt="plot of chunk unnamed-chunk-9" class="plot" /></div><div class="rcode">
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-9.png" title="plot of chunk unnamed-chunk-9" alt="plot of chunk unnamed-chunk-9" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-9.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><span class="hl kwd">layout</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">)</span>
 </pre></div>
 </div></div>
@@ -508,7 +508,7 @@
 <span class="hl kwd">plot</span><span class="hl std">(tree.prun6.rerooted,</span> <span class="hl kwc">edge.width</span><span class="hl std">=</span><span class="hl num">1.5</span><span class="hl std">,</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">0.8</span><span class="hl std">)</span>
 <span class="hl kwd">mtext</span><span class="hl std">(</span><span class="hl str">&quot;Re-rooted tree&quot;</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-10.png" title="plot of chunk unnamed-chunk-10" alt="plot of chunk unnamed-chunk-10" class="plot" /></div><div class="rcode">
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-10.png" title="plot of chunk unnamed-chunk-10" alt="plot of chunk unnamed-chunk-10" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-10.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><span class="hl kwd">layout</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">)</span>
 </pre></div>
 </div></div>
@@ -527,7 +527,7 @@
 <span class="hl std">tree.prun7.rnd</span><span class="hl kwb">=</span><span class="hl kwd">paste.tree</span><span class="hl std">(receptor2, donor2)</span>
 <span class="hl kwd">plot</span><span class="hl std">(tree.prun7.rnd)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-11.png" title="plot of chunk unnamed-chunk-11" alt="plot of chunk unnamed-chunk-11" class="plot" /></div></div>
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-11.png" title="plot of chunk unnamed-chunk-11" alt="plot of chunk unnamed-chunk-11" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-11.png!</div>
 <p>Alternative solutions are possible!</p>
 	
 <h4>Exercise 10: Resolving polytomies</h4>	
@@ -599,7 +599,7 @@
 <span class="hl kwd">plot</span><span class="hl std">(</span><span class="hl kwd">rotate</span><span class="hl std">(tree.prun6,</span> <span class="hl num">15</span><span class="hl std">))</span>
 <span class="hl kwd">nodelabels</span><span class="hl std">()</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-17.png" title="plot of chunk unnamed-chunk-17" alt="plot of chunk unnamed-chunk-17" class="plot" /></div></div>
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-17.png" title="plot of chunk unnamed-chunk-17" alt="plot of chunk unnamed-chunk-17" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-17.png!</div>
 
 <h4>Exercise 13: Plotting trait values on phylogeny</h4>
 <p>See also Online Practical Material for Chapter 4! </p>
@@ -614,13 +614,13 @@
 <span class="hl kwd">plot</span><span class="hl std">(tree.prun8,</span> <span class="hl kwc">label.offset</span><span class="hl std">=</span><span class="hl num">4</span><span class="hl std">)</span>
 <span class="hl kwd">tiplabels</span><span class="hl std">(chars,</span> <span class="hl kwc">frame</span><span class="hl std">=</span><span class="hl str">&quot;none&quot;</span><span class="hl std">,</span> <span class="hl kwc">bg</span><span class="hl std">=</span><span class="hl str">&quot;white&quot;</span><span class="hl std">,</span> <span class="hl kwc">adj</span><span class="hl std">=</span><span class="hl opt">-</span><span class="hl num">1</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-181.png" title="plot of chunk unnamed-chunk-18" alt="plot of chunk unnamed-chunk-18" class="plot" /></div><div class="rcode">
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-181.png" title="plot of chunk unnamed-chunk-18" alt="plot of chunk unnamed-chunk-18" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-181.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><span class="hl com">#Or use different colors for the trait states</span>
 <span class="hl kwd">plot</span><span class="hl std">(tree.prun8,</span> <span class="hl kwc">label.offset</span><span class="hl std">=</span><span class="hl num">4</span><span class="hl std">)</span>
 <span class="hl std">co</span><span class="hl kwb">&lt;-</span><span class="hl kwd">c</span><span class="hl std">(</span><span class="hl str">&quot;red&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;blue&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;magenta&quot;</span><span class="hl std">)</span>
 <span class="hl kwd">tiplabels</span><span class="hl std">(</span><span class="hl kwc">pch</span><span class="hl std">=</span><span class="hl num">22</span><span class="hl std">,</span> <span class="hl kwc">bg</span><span class="hl std">=co[</span><span class="hl kwd">as.numeric</span><span class="hl std">(chars)],</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">1.2</span><span class="hl std">,</span> <span class="hl kwc">adj</span><span class="hl std">=</span><span class="hl num">2.5</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-182.png" title="plot of chunk unnamed-chunk-18" alt="plot of chunk unnamed-chunk-18" class="plot" /></div></div>
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-182.png" title="plot of chunk unnamed-chunk-18" alt="plot of chunk unnamed-chunk-18" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-182.png!</div>
 
 <h4>Exercise 14: Handling a large number of trees</h4>
 <div class="chunk" id="unnamed-chunk-19"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com">#Can read a file with multiple trees </span>
@@ -635,7 +635,7 @@
 <span class="hl std">consensus.tree</span><span class="hl kwb">&lt;-</span><span class="hl kwd">consensus</span><span class="hl std">(trees,</span> <span class="hl kwc">p</span><span class="hl std">=</span><span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">check.labels</span><span class="hl std">=</span><span class="hl num">TRUE</span><span class="hl std">)</span>
 <span class="hl kwd">plot</span><span class="hl std">(consensus.tree)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-20.png" title="plot of chunk unnamed-chunk-20" alt="plot of chunk unnamed-chunk-20" class="plot" /></div><div class="rcode">
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-20.png" title="plot of chunk unnamed-chunk-20" alt="plot of chunk unnamed-chunk-20" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-20.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><span class="hl kwd">str</span><span class="hl std">(consensus.tree)</span>
 </pre></div>
 <div class="output"><pre class="knitr r">## List of 3
@@ -660,13 +660,13 @@
 <span class="hl kwd">plot</span><span class="hl std">(tr_coal)</span>
 <span class="hl kwd">title</span><span class="hl std">(</span><span class="hl str">&quot;Random coalescent tree&quot;</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-221.png" title="plot of chunk unnamed-chunk-22" alt="plot of chunk unnamed-chunk-22" class="plot" /></div><div class="rcode">
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-221.png" title="plot of chunk unnamed-chunk-22" alt="plot of chunk unnamed-chunk-22" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-221.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><span class="hl com">#With branching times determined by a time-dependent birth-death process</span>
 <span class="hl std">tr_bd</span><span class="hl kwb">&lt;-</span><span class="hl kwd">sim.bdtree</span><span class="hl std">(</span><span class="hl kwc">b</span><span class="hl std">=</span><span class="hl num">0.8</span><span class="hl std">,</span> <span class="hl kwc">d</span><span class="hl std">=</span><span class="hl num">0.1</span><span class="hl std">,</span> <span class="hl kwc">stop</span><span class="hl std">=</span><span class="hl str">&quot;taxa&quot;</span><span class="hl std">,</span> <span class="hl kwc">n</span><span class="hl std">=</span><span class="hl num">30</span><span class="hl std">,</span> <span class="hl kwc">extinct</span><span class="hl std">=</span><span class="hl num">TRUE</span><span class="hl std">)</span>
 <span class="hl kwd">plot</span><span class="hl std">(tr_bd)</span>
 <span class="hl kwd">title</span><span class="hl std">(</span><span class="hl str">&quot;Random Birth-death tree extinct included&quot;</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-222.png" title="plot of chunk unnamed-chunk-22" alt="plot of chunk unnamed-chunk-22" class="plot" /></div><div class="rcode">
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-222.png" title="plot of chunk unnamed-chunk-22" alt="plot of chunk unnamed-chunk-22" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-222.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><span class="hl com">#With branching times determined by a time-dependent birth-death process</span>
 <span class="hl com">#eliminating the extinct lineages</span>
 <span class="hl std">tr_bd2</span><span class="hl kwb">&lt;-</span><span class="hl kwd">sim.bdtree</span><span class="hl std">(</span><span class="hl kwc">b</span><span class="hl std">=</span><span class="hl num">0.8</span><span class="hl std">,</span> <span class="hl kwc">d</span><span class="hl std">=</span><span class="hl num">0.1</span><span class="hl std">,</span> <span class="hl kwc">stop</span><span class="hl std">=</span><span class="hl str">&quot;taxa&quot;</span><span class="hl std">,</span> <span class="hl kwc">n</span><span class="hl std">=</span><span class="hl num">30</span><span class="hl std">,</span> <span class="hl kwc">extinct</span><span class="hl std">=</span><span class="hl num">TRUE</span><span class="hl std">)</span>
@@ -674,7 +674,7 @@
 <span class="hl kwd">plot</span><span class="hl std">(tr_bd3)</span>
 <span class="hl kwd">title</span><span class="hl std">(</span><span class="hl str">&quot;Random Birth-death tree no extinct lineages&quot;</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-223.png" title="plot of chunk unnamed-chunk-22" alt="plot of chunk unnamed-chunk-22" class="plot" /></div></div>
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-223.png" title="plot of chunk unnamed-chunk-22" alt="plot of chunk unnamed-chunk-22" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-223.png!</div>
 
 <h4>Exercise 18: Calculating variance-covariance matrix </h4>
 <div class="chunk" id="unnamed-chunk-23"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">V</span><span class="hl kwb">&lt;-</span><span class="hl kwd">vcv.phylo</span><span class="hl std">(tree.prun8)</span>
