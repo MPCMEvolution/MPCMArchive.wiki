@@ -122,7 +122,7 @@
 <div class="source"><pre class="knitr r"><span class="hl com">#some checks</span>
 <span class="hl kwd">is.ultrametric</span><span class="hl std">(rnd.tree)</span>
 </pre></div>
-<div class="output"><pre class="knitr r">## [1] FALSE
+<div class="output"><pre class="knitr r">## &#91;1&#93; FALSE
 </pre></div>
 <div class="source"><pre class="knitr r"><span class="hl kwd">is.ultrametric</span><span class="hl std">(tree0)</span>
 </pre></div>
