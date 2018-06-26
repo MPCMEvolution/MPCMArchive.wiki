@@ -171,10 +171,10 @@
 <span class="hl com">#Try ploting any of the above to see what it looks like</span>
 <span class="hl kwd">plot</span><span class="hl std">(</span><span class="hl kwd">ladderize</span><span class="hl std">(tree.prun7),</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">0.8</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-41.png" title="plot of chunk unnamed-chunk-4" alt="plot of chunk unnamed-chunk-4" class="plot" /></div><div class="rcode">
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-41.png" title="plot of chunk unnamed-chunk-4" alt="plot of chunk unnamed-chunk-4" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-41.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><span class="hl kwd">plot</span><span class="hl std">(</span><span class="hl kwd">ladderize</span><span class="hl std">(tree.prun8),</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">0.8</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-42.png" title="plot of chunk unnamed-chunk-4" alt="plot of chunk unnamed-chunk-4" class="plot" /></div></div>
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-42.png" title="plot of chunk unnamed-chunk-4" alt="plot of chunk unnamed-chunk-4" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-42.png!</div>
 
 <h4>Exercise 4: Moving branches</h4>
 <div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com">#Move a particular tip (Ateles_sp) to the root</span>
