@@ -75,9 +75,9 @@
 		<p style="padding-left: 30px;"><code>"phytools"</code> (Revell 2012) </p>
 	
 	<h4>Data</h4>
-		<p style="padding-left: 30px;"><strong>Primate phylogeny</strong> (<code>"primate_tree.phy"</code>), phylogeny in phylip format, phylogeny of primates from Arnold et al. (2010) "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch2/primate_tree.phy</p>
-		<p style="padding-left: 30px;"><strong>Species-specific trait data</strong> (<code>"primate_spec.txt"</code>), a tab separated text file, species-specific data for brain size and body size in primates "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch2/primate_spec.txt</p>
-		<p style="padding-left: 30px;"><strong>Sample of phylogenetic trees</strong> (<code>"bird_trees.tre"</code>), a block of phylogenies for birds from Jetz et al. (2012) in nexus format "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch2/bird_trees.tre</p>
+		<p style="padding-left: 30px;"><strong>Primate phylogeny</strong> (<code>"primate_tree.phy"</code>), phylogeny in phylip format, phylogeny of primates from Arnold et al. (2010) "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch2/primate_tree.phy - right click, Save as...</p>
+		<p style="padding-left: 30px;"><strong>Species-specific trait data</strong> (<code>"primate_spec.txt"</code>), a tab separated text file, species-specific data for brain size and body size in primates "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch2/primate_spec.txt - right click, Save as...</p>
+		<p style="padding-left: 30px;"><strong>Sample of phylogenetic trees</strong> (<code>"bird_trees.tre"</code>), a block of phylogenies for birds from Jetz et al. (2012) in nexus format "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch2/bird_trees.tre - right click, Save as...</p>
 		
 <h3><span style="text-decoration: underline;"><strong>Codes</strong></span></h3>
 	
