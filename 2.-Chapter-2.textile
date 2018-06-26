@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!--DOCTYPE html-->
 <html>
 <style type="text/css">
 .knitr.inline {
@@ -118,7 +118,7 @@
 <span class="hl kwd">plot</span><span class="hl std">(</span><span class="hl kwd">ladderize</span><span class="hl std">(tree0),</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">0.8</span><span class="hl std">)</span>
 <span class="hl kwd">title</span><span class="hl std">(</span><span class="hl str">&quot;Star phylogeny&quot;</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-3.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-3.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-3.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><span class="hl com">#some checks</span>
 <span class="hl kwd">is.ultrametric</span><span class="hl std">(rnd.tree)</span>
 </pre></div>
