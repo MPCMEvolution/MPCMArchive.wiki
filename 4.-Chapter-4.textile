@@ -704,10 +704,7 @@ fancyTree(tree,type="scattergram",X=X)
 
 <h3><i>Figure 4.10:</i></h3>
 
-<p>Figure 4.10 shows in panel (a) a traitgram with a discrete character history overlain. Data were simulated with a high
-rate of evolution on the red branches. Panel (b) shows a posterior density map from stochastic character mapping projected 
-onto a phylomorphospace plot. In this case, data were simulated with a higher evolutionary correlation on blue than red
-branches.</p>
+<p>Figure 4.10 shows in panel (a) a traitgram with a discrete character history overlain. Data were simulated with a high rate of evolution on the red branches. Panel (b) shows a posterior density map from stochastic character mapping projected onto a phylomorphospace plot. In this case, data were simulated with a higher evolutionary correlation on blue than red branches.</p>
 
 <pre><code class="r">set.seed(4)
 t1<-pbtree(n=26,scale=1)
