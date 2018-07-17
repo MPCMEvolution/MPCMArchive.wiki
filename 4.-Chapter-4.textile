@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 
-<!--<title>Figures for &ldquo;Chapter 4: Graphical Methods for Visualizing Comparative Data on Phylogenies&rdquo;</title>-->
+<!--><title>Figures for &ldquo;Chapter 4: Graphical Methods for Visualizing Comparative Data on Phylogenies&rdquo;</title><-->
 
 <script type="text/javascript">
 window.onload = function() {
@@ -202,9 +202,9 @@ hr {
 </head>
 
 <body>
-<!-- knit2html("Figures.Rmd","Figures.html") -->
-
 <h1>Chapter 4 – Graphical Methods for Visualizing Comparative Data on Phylogenies</h1>
+
+<!-- knit2html("Figures.Rmd","Figures.html") -->
 
 <h2><span style="text-decoration: underline;"><strong>Sources</strong></span></h2>
 	<h3><i>R packages</i></h3>
