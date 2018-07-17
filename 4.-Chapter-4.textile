@@ -694,8 +694,8 @@ plot(obj,type="fan",legend=5)
 trait on the diagonal, and bivariate phylomorphospaces in off-diagonal positions. Once again, this result uses simulation so
 results will vary.</p>
 
-<pre><code class="r">tree&lt;-pbtree(n=26,tip.label=LETTERS[26:1])
-V&lt;-matrix(c(1,0.5,0.2,0.0,
+<pre><code class="r">tree<-pbtree(n=26,tip.label=LETTERS[26:1])
+V<-matrix(c(1,0.5,0.2,0.0,
         0.5,1,0.7,0.2,
         0.2,0.7,1,0.1,
         0.0,0.2,0.1,1),4,4)
@@ -709,8 +709,8 @@ V
 ## [4,]  0.0  0.2  0.1  1.0
 </code></pre>
 
-<pre><code class="r">X&lt;-sim.corrs(tree,V)
-fancyTree(tree,type=&quot;scattergram&quot;,X=X)
+<pre><code class="r">X<-sim.corrs(tree,V)
+fancyTree(tree,type="scattergram",X=X)
 </code></pre>
 
 <p><img src="" alt="plot of chunk unnamed-chunk-9"/> </p>
@@ -723,35 +723,35 @@ onto a phylomorphospace plot. In this case, data were simulated with a higher ev
 branches.</p>
 
 <pre><code class="r">set.seed(4)
-t1&lt;-pbtree(n=26,scale=1)
-t1$tip.label&lt;-LETTERS
-Q&lt;-matrix(c(-1,1,1,-1),2,2)
-rownames(Q)&lt;-colnames(Q)&lt;-0:1
-t1&lt;-sim.history(t1,Q,anc=&quot;0&quot;)
+t1<-pbtree(n=26,scale=1)
+t1$tip.label<-LETTERS
+Q<-matrix(c(-1,1,1,-1),2,2)
+rownames(Q)<-colnames(Q)<-0:1
+t1<-sim.history(t1,Q,anc="0")
 </code></pre>
 
 <pre><code>## Done simulation(s).
 </code></pre>
 
-<pre><code class="r">colors&lt;-setNames(c(&quot;blue&quot;,&quot;red&quot;),0:1)
+<pre><code class="r">colors<-setNames(c("blue","red"),0:1)
 
 par(lend=2)
-x&lt;-sim.rates(t1,c(1,10))
+x<-sim.rates(t1,c(1,10))
 </code></pre>
 
 <pre><code>## names absent from sig2: assuming same order as $mapped.edge
 </code></pre>
 
 <pre><code class="r">par(mfcol=c(1,2))
-phenogram(t1,x,colors=colors,spread.labels=TRUE,lwd=3,spread.cost=c(1,0),ftype=&quot;i&quot;)
-title(main=&quot;(a)&quot;,adj=0)
+phenogram(t1,x,colors=colors,spread.labels=TRUE,lwd=3,spread.cost=c(1,0),ftype="i")
+title(main="(a)",adj=0)
 
-V&lt;-setNames(
+V<-setNames(
     list(matrix(c(1,0.8,0.8,1),2,2),matrix(c(2,0,0,2),2,2)),
     0:1)
-X&lt;-sim.corrs(t1,V)
-colnames(X)&lt;-paste(&quot;V&quot;,1:2,sep=&quot;&quot;)
-trees&lt;-make.simmap(t1,t1$states,nsim=100)
+X<-sim.corrs(t1,V)
+colnames(X)<-paste("V",1:2,sep="")
+trees<-make.simmap(t1,t1$states,nsim=100)
 </code></pre>
 
 <pre><code>## make.simmap is sampling character histories conditioned on the transition matrix
@@ -775,14 +775,14 @@ trees&lt;-make.simmap(t1,t1$states,nsim=100)
 <pre><code>## Done.
 </code></pre>
 
-<pre><code class="r">xx&lt;-densityMap(trees,plot=FALSE)
+<pre><code class="r">xx<-densityMap(trees,plot=FALSE)
 </code></pre>
 
 <pre><code>## sorry - this might take a while; please be patient
 </code></pre>
 
-<pre><code class="r">phylomorphospace(xx$tree,X,colors=xx$cols,lwd=3,node.by.map=TRUE,label=&quot;horizontal&quot;)
-title(main=&quot;(b)&quot;,adj=0)
+<pre><code class="r">phylomorphospace(xx$tree,X,colors=xx$cols,lwd=3,node.by.map=TRUE,label="horizontal")
+title(main="(b)",adj=0)
 </code></pre>
 
 <p><img src="" alt="plot of chunk unnamed-chunk-10"/> </p>
@@ -793,12 +793,12 @@ title(main=&quot;(b)&quot;,adj=0)
 this was created:</p>
 
 <pre><code class="r"># simulate tree &amp; data
-tree&lt;-pbtree(n=26,scale=100)
-tree$tip.label&lt;-LETTERS[26:1]
-lat&lt;-fastBM(tree,sig2=10,bounds=c(-90,90))
-long&lt;-fastBM(tree,sig2=80,bounds=c(-180,180))
+tree<-pbtree(n=26,scale=100)
+tree$tip.label<-LETTERS[26:1]
+lat<-fastBM(tree,sig2=10,bounds=c(-90,90))
+long<-fastBM(tree,sig2=80,bounds=c(-180,180))
 # now plot projection
-xx&lt;-phylo.to.map(tree,cbind(lat,long),plot=FALSE)
+xx<-phylo.to.map(tree,cbind(lat,long),plot=FALSE)
 </code></pre>
 
 <pre><code>## objective: 216
@@ -829,22 +829,22 @@ xx&lt;-phylo.to.map(tree,cbind(lat,long),plot=FALSE)
 </code></pre>
 
 <pre><code class="r">layout(matrix(c(1,2),2,1),heights=c(0.61,0.39))
-plot(xx,type=&quot;phylogram&quot;,asp=1.3,mar=c(0.1,0.5,3.1,0.1))
-title(main=&quot;(a)&quot;,adj=0)
-plot(xx,type=&quot;direct&quot;,asp=1.3,mar=c(0.1,0.5,3.1,0.1))
-title(main=&quot;(b)&quot;,adj=0)
+plot(xx,type="phylogram",asp=1.3,mar=c(0.1,0.5,3.1,0.1))
+title(main="(a)",adj=0)
+plot(xx,type="direct",asp=1.3,mar=c(0.1,0.5,3.1,0.1))
+title(main="(b)",adj=0)
 </code></pre>
 
 <p><img src="" alt="plot of chunk unnamed-chunk-11"/> </p>
 
 <h3><i>Figure 4.12:</i></h3>
 
-<p>Figure 4.12 helps illustrate the structure of an object of class <code>&quot;phylo&quot;</code> in memory in R. Here is how it was
+<p>Figure 4.12 helps illustrate the structure of an object of class <code>"phylo"</code> in memory in R. Here is how it was
 created:</p>
 
-<pre><code class="r">tree&lt;-list()
-class(tree)&lt;-&quot;phylo&quot;
-tree$edge&lt;-matrix(c(6,7,
+<pre><code class="r">tree<-list()
+class(tree)<-"phylo"
+tree$edge<-matrix(c(6,7,
             7,1,
             7,8,
             8,9,
@@ -852,13 +852,13 @@ tree$edge&lt;-matrix(c(6,7,
             9,3,
             8,4,
             6,5),8,2,byrow=TRUE)
-tree$Nnode&lt;-4
-tree$tip.label&lt;-LETTERS[1:5]
-tree$edge.length&lt;-c(4,8,5,1,2,2,3,12)
+tree$Nnode<-4
+tree$tip.label<-LETTERS[1:5]
+tree$edge.length<-c(4,8,5,1,2,2,3,12)
 
 library(plotrix)
-plotTree(tree,setEnv=TRUE,offset=1,fsize=1.5,ftype=&quot;i&quot;,ylim=c(0.5,5.5))
-lastPP&lt;-get(&quot;last_plot.phylo&quot;,envir=.PlotPhyloEnv)
+plotTree(tree,setEnv=TRUE,offset=1,fsize=1.5,ftype="i",ylim=c(0.5,5.5))
+lastPP<-get("last_plot.phylo",envir=.PlotPhyloEnv)
 boxed.labels(x=lastPP$xx,y=lastPP$yy,1:9,bg=grey(level=0.45),cex=1.6,xpad=2.0,
     ypad=1.5)
 </code></pre>
