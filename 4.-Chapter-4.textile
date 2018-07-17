@@ -253,8 +253,7 @@ plotTree(centrarchidae,type="fan",mar=rep(1,4))
 
 <h3><i>Figure 4.2:</i></h3>
 
-<p>Figure 4.2 illustrates, step-by-step, the algorithm for drawing a rightward-facing, square phylogram. 
-Here is the code illustrating how this figure was produced:</p>
+<p>Figure 4.2 illustrates, step-by-step, the algorithm for drawing a rightward-facing, square phylogram. Here is the code illustrating how this figure was produced:</p>
 
 <pre><code class="r">## preliminaries
 n<-length(tree$tip.label)
@@ -468,8 +467,7 @@ for(i in 1:n)
 
 <h3><i>Figure 4.3:</i></h3>
 
-<p>Figure 4.3 shows a single stochastic character map with the aggregate posterior probabilities 
-at all nodes from 100 stochastic character maps overlain. Here is how it was created:</p>
+<p>Figure 4.3 shows a single stochastic character map with the aggregate posterior probabilities at all nodes from 100 stochastic character maps overlain. Here is how it was created:</p>
 
 <pre><code class="r"># load anole 'ecomorph' tree
 data(anoletree)
@@ -504,12 +502,7 @@ add.simmap.legend(colors=cols,fsize=0.8,x=-max(nodeHeights(anoletree)),
 
 <h3><i>Figure 4.4:</i></h3>
 
-<p>Figure 4.4 has two parts. The first part shows a posterior density map of feeding mode on the 
-tree of elopomorph eels, and the second part shows the variance among stochastic character maps 
-for the same tree & trait. This exercise requires the files 
-<a href="http://www.phytools.org/MPCM/OPM/elopomorph.tre">elopomorph.tre</a> and 
-<a href="http://www.phytools.org/MPCM/OPM/elopomorph.csv">elophomorph.csv</a>. Here is how that figure 
-was created:</p>
+<p>Figure 4.4 has two parts. The first part shows a posterior density map of feeding mode on the tree of elopomorph eels, and the second part shows the variance among stochastic character maps for the same tree & trait. This exercise requires the files <a href="http://www.phytools.org/MPCM/OPM/elopomorph.tre">elopomorph.tre</a> and <a href="http://www.phytools.org/MPCM/OPM/elopomorph.csv">elophomorph.csv</a>. Here is how that figure was created:</p>
 
 <pre><code class="r">tree<-read.tree("elopomorph.tre")
 x<-as.matrix(read.csv("elopomorph.csv",row.names=1))[,1]
@@ -590,8 +583,7 @@ title(main="(b)",adj=0)
 
 <h3><i>Figure 4.5:</i></h3>
 
-<p>Figure 4.5 is a three-part illustration of one & two-dimensional traitgrams with simulated data. 
-Since I didn't save the seed, results will vary. Here is how it was created:</p>
+<p>Figure 4.5 is a three-part illustration of one & two-dimensional traitgrams with simulated data. Since I didn't save the seed, results will vary. Here is how it was created:</p>
 
 <pre><code class="r">tree<-pbtree(n=26)
 tree$tip.label<-LETTERS
@@ -612,10 +604,7 @@ title(main="(c)",adj=0,cex=3)
 
 <h3><i>Figure 4.6:</i></h3>
 
-<p>Figure 4.6 is a projection of the phylogeny into a two dimensional morphospace (aka. a 
-phylomorphospace) with the mapping of a multistate discrete ecological trait overlain. The
-tree and data are for Caribbean <i>Anolis</i> lizards. This exercise requires the file 
-<a href="http://www.phytools.org/MPCM/OPM/anole.data.csv">anole.data.csv</a>. Here is how it was created:</p>
+<p>Figure 4.6 is a projection of the phylogeny into a two dimensional morphospace (aka. a phylomorphospace) with the mapping of a multistate discrete ecological trait overlain. The tree and data are for Caribbean <i>Anolis</i> lizards. This exercise requires the file <a href="http://www.phytools.org/MPCM/OPM/anole.data.csv">anole.data.csv</a>. Here is how it was created:</p>
 
 <pre><code class="r">X<-read.csv("anole.data.csv",header=T,row.names=1)
 X<-as.matrix(X)
@@ -639,11 +628,7 @@ add.simmap.legend(colors=colors,prompt=FALSE,x=-1.5,y=1.1)
 
 <h3><i>Figure 4.7:</i></h3>
 
-<p>Figure 4.7 is a stochastic phylogeny and projection of that phylogeny into bivariate morphospace with
-a continuous color gradient showing time since the root overlain. The purpose of this visualization
-is to also convey temporal information in a phylomorphospace projection. This plot was created
-as follows (although I neglected to save the seed in the manuscript version, so this results will 
-differ from the published one):</p>
+<p>Figure 4.7 is a stochastic phylogeny and projection of that phylogeny into bivariate morphospace with a continuous color gradient showing time since the root overlain. The purpose of this visualization is to also convey temporal information in a phylomorphospace projection. This plot was created as follows (although I neglected to save the seed in the manuscript version, so this results will differ from the published one):</p>
 
 <pre><code class="r"># simulate a tree
 set.seed(1)
@@ -677,9 +662,7 @@ title(main="(b)",adj=0)
 
 <h3><i>Figure 4.8:</i></h3>
 
-<p>Figure 4.8 shows observed and reconstructed body size (snout-to-vent length, SVL) mapped onto a phylogeny of Greater
-Antillean <i>Anolis</i> lizard species. This exercise also requires the file 
-<a href="http://www.phytools.org/MPCM/OPM/anole.data.csv">anole.data.csv</a>.</p>
+<p>Figure 4.8 shows observed and reconstructed body size (snout-to-vent length, SVL) mapped onto a phylogeny of Greater Antillean <i>Anolis</i> lizard species. This exercise also requires the file <a href="http://www.phytools.org/MPCM/OPM/anole.data.csv">anole.data.csv</a>.</p>
 
 <pre><code class="r">X<-read.csv("anole.data.csv",header=TRUE,row.names=1)
 data(anoletree)
@@ -695,9 +678,7 @@ plot(obj,type="fan",legend=5)
 
 <h3><i>Figure 4.9:</i></h3>
 
-<p>Figure 4.9 shows a simlated four trait &ldquo;phylogenetic scatterplot matrix&rdquo; continuous character color mappings of each
-trait on the diagonal, and bivariate phylomorphospaces in off-diagonal positions. Once again, this result uses simulation so
-results will vary.</p>
+<p>Figure 4.9 shows a simlated four trait &ldquo;phylogenetic scatterplot matrix&rdquo; continuous character color mappings of each trait on the diagonal, and bivariate phylomorphospaces in off-diagonal positions. Once again, this result uses simulation so results will vary.</p>
 
 <pre><code class="r">tree<-pbtree(n=26,tip.label=LETTERS[26:1])
 V<-matrix(c(1,0.5,0.2,0.0,
@@ -796,8 +777,7 @@ title(main="(b)",adj=0)
 
 <h3><i>Figure 4.11:</i></h3>
 
-<p>Figure 4.11 shows two different projections of a tree onto a geographic map using simulated data. The following shows how
-this was created:</p>
+<p>Figure 4.11 shows two different projections of a tree onto a geographic map using simulated data. The following shows how this was created:</p>
 
 <pre><code class="r"># simulate tree & data
 tree<-pbtree(n=26,scale=100)
@@ -847,8 +827,7 @@ title(main="(b)",adj=0)
 
 <h3><i>Figure 4.12:</i></h3>
 
-<p>Figure 4.12 helps illustrate the structure of an object of class <code>"phylo"</code> in memory in R. Here is how it was
-created:</p>
+<p>Figure 4.12 helps illustrate the structure of an object of class <code>"phylo"</code> in memory in R. Here is how it was created:</p>
 
 <pre><code class="r">tree<-list()
 class(tree)<-"phylo"
