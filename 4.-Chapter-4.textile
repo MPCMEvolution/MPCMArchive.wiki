@@ -210,10 +210,10 @@ hr {
 	<h3><i>R packages</i></h3>
 		<p style="padding-left: 30px;"><code>"phytools"</code> (Revell 2012) </p>
 	<h3><i>Data</i></h3>	
-		<p style="padding-left: 30px;"><code>"Centrarchidae.tre"</code>, phylogenetic tree of sunfishes in Newick format</p>
-		<p style="padding-left: 30px;"><code>"elopomorph.tre"</code>, phylogenetic tree of Elopomorpha fishes in Newick format</p>
-		<p style="padding-left: 30px;"><code>"elopomorph.csv"</code>, character states of Elopomorpha fishes, comma-separated data file </p>
-		<p style="padding-left: 30px;"><code>"anole.data.csv"</code>, multistate discrete ecological trait data for Anolis lizards, comma-separated data file </p>
+		<p style="padding-left: 30px;"><code>"Centrarchidae.tre"</code>, phylogenetic tree of sunfishes in Newick format "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch4/Centrarchidae.tre <i>- right click, Save as...</i></p>
+		<p style="padding-left: 30px;"><code>"elopomorph.tre"</code>, phylogenetic tree of Elopomorpha fishes in Newick format "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch4/elopomorph.tre <i>- right click, Save as...</i></p>
+		<p style="padding-left: 30px;"><code>"elopomorph.csv"</code>, character states of Elopomorpha fishes, comma-separated data file "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch4/elopomorph.csv <i>- right click, Save as...</i></p>
+		<p style="padding-left: 30px;"><code>"anole.data.csv"</code>, multistate discrete ecological trait data for Anolis lizards, comma-separated data file "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch4/anole.data.csv <i>- right click, Save as...</i></p>
 
 <h2><span style="text-decoration: underline;"><strong>Codes</strong></span></h2>
 
