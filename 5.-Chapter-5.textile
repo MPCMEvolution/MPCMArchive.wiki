@@ -67,3 +67,49 @@
 
 <h1>Chapter 5 – A Primer on Phylogenetic Generalised Least Squares</h1>
 <hr>
+
+<h3>Phylogenetic Generalized Least Squares in R</h3>
+Here we give an example PGLS analysis using a tree and data from the ade4 package. We analyse the data using functions from the ape and nlme packages. There are several other ways to conduct PGLS analyses in R, most notably using the pgls function in the caper package. We choose to present an analysis using nlme as this is mature, general purpose software with useful "helper" functions, and it ships with the base R distribution.
+
+The first step in any analysis is to import your tree and data into R. For most purposes, the R functions read.table and read.tree from the ape package will suffice. Typical programming commands would be:
+
+<pre><code>library(ape)
+dat <- read.table("myDataFile.csv", header=TRUE, sep=",") # import a comma-delimited
+							# (csv) file with column headings
+tree <- read.tree("MyNewickTree.phy") # import a Newick format tree</code></pre>
+
+Where the data and tree files, myDataFile.csv and MyNewickTree.phy, are assumed to be in the user's working directory. Package ape also has a function for reading Nexus files, read.nexus, which is another popular tree file format. For demonstration purposes in this tutorial, we will use a tree and data from the ade4 package. Consider the following life history data and tree (including branch lengths) for 18 species of lizards:
+
+<pre><code>library(ade4) # source of example data and tree library(ape) # tree handling
+library(nlme) # regression modelling data(lizards)
+tree <- read.tree(text = lizards$hprA)
+dat <- lizards$traits[tree$tip.label, ] # sort data according to tree
+plot(tree, main = "Phylogeny for 18 Lizard Species", direction = "up", srt = -90, label.offset = 1)</code></pre>
+
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch5/unnamed-chunk-1.png!
+
+<pre><code>head(dat) # just the first few lines of data
+##    mean.L matur.L max.L hatch.L hatch.m clutch.S age.mat clutch.F
+## Sa   69.2      58    82    27.8   0.572      6.0      13      1.5
+## Sh   48.4      42    56    22.9   0.310      3.2       5      2.0
+## Tl  168.4     132   190    42.8   2.235     16.9      19      1.0
+## Mc   66.1      56    72    25.0   0.441      7.2      11      1.5
+## My   70.1      60    81    26.6   0.550      5.4      10      1.0
+## Ph   49.6      39    57    23.8   0.310      2.1       8      2.0</code></pre>
+
+Suppose we were interested in the regression of length at maturity on age at maturity. If we were to assume a Brownian motion model of evolution, then we could construct the phylogenetic correlation matrix implied by the tree, and then use that in a call to the gls function in the nlme package:
+
+<pre><code>mat <- vcv(tree, corr=TRUE) # construct matrix
+fit <- gls(matur.L ~ age.mat, correlation=corSymm(mat[lower.tri(mat)],fixed=TRUE), data=dat)</code></pre>
+
+There are several things to note:
+
+<ul><li>The vcv function computes a covariance matrix by default, and a correlation matrix with argument corr=TRUE.</li>
+<li>The gls function works like the other regression functions in R, except that it has a correlation argument.</li>
+<li>The lower triangle of the correlation matrix is passed to the corSymm function, which specifies a general symmetric correlation matrix. Since we are not estimating any parameters in this matrix, we set fixed=TRUE, telling gls that the correlation matrix is fixed for the duration of the parameter optimiza- tion.</li>
+<li>This analysis assumes that the tree is ultrametric, meaning that the tips of the tree all line up. They do in this case, but it is easy to imagine cases where this might not be so. (e.g. inclusion of extinct species or certain branch length transformations). The solution is to use the weights argument to gls:
+<pre><code>tip.heights <- diag(mat)
+fit <- gls(matur.L ~ age.mat, correlation = corSymm(mat[lower.tri(mat)], fixed = TRUE), weights = varFixed(~tip.heights), data = dat)</code></pre></li>
+
+</body>
+</html>
