@@ -290,7 +290,7 @@ Note that it is a mistake to first estimate λ for a trait, and then use it in a
 It is useful to know how the tree changes when di erent values of λ are applied to it. Below are six versions of the original tree after transformation. The code uses the vcv2phylo function from the ape package to convert back from a matrix to a tree:
 
 <pre><code>library(matrixcalc)
-source("vcv2phylo.R") # load in the code for vcv2phylo ()
+source("vcv2phylo.R") # load in the code for vcv2phylo "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch5/vcv2phylo.R <i>- right click, Save as...</i>
 ll <- seq(1, 0, by = -0.2)
 mats <- sapply(ll, function(x) corMatrix(Initialize(corPagel(x, phy = tree), data = dat)), simplify = FALSE)
 trees <- lapply(mats, vcv2phylo)
