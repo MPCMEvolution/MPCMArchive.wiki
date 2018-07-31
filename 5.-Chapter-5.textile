@@ -218,7 +218,49 @@ abline(v = fitPagel$modelStruct, col = "red")</code></pre>
 
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch5/unnamed-chunk-4.png!
 
+We can see that for starting values for λ less than about 0.7, numerical optimization will be drawn towards λ ≤ 0. Otherwise, the optimization will be drawn towards λ = 0:899. This value is indicated by the red line. With data for more species, we may be able to better estimate λ. This is a warning about the difficulty of parameter estimation with small sample sizes.
+
+We would like to construct a plot of the relationship between length at maturity and age at maturity, and include the trend line:
+
+<pre><code>with(dat3, plot(matur.L ~ age.mat, xlab = "Age at Maturity", ylab = "Length at Maturity", main = "Length at maturity versus nnage at maturity for 17 lizard species"))
+abline(fitPagel)</code></pre>
+
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch5/unnamed-chunk-5.png!
+
+Up until now we have concentrated on estimating λ as part of a regression analysis. We may also want to know the value of λ for a single trait. This is just a matter of fitting an intercept-only model. Here we do it for all the variables in the dataframe:
+
+<pre><code># set up matrix to hold the results
+mat <- matrix(NA, ncol=3, nrow=(dim(dat3)[2]), dimnames=list(variable=names(dat3), c("Lower" , "Estimate", "Upper")))
+
+for (i in 1:(dim(dat)[2])) { # loop through each variable
+  form <- formula(paste(names(dat)[i], " ~ 1")) # construct the model formula
+  this.fit <- gls(form, data=dat, correlation=corPagel(0.1, phy=tree), control=glsControl(opt="optim")) # fit the model
+  ints <- try(intervals(this.fit)$corStruct) # get lambda and confidence interval
+  # if there is an error, just get the point estimate and set the confidence limits to NA
+  if (inherits(ints, "try-error")) ints <- c(NA, coef(this.fit$modelStruct), NA)
+    mat[i,] <- ints # save the results in the matrix
+} # end loop
+## Lambda for each variable:
+mat
+
+##
+## variable       Lower  Estimate    Upper
+##   mean.L   0.9501762 0.9819832 1.013790
+##   matur.L  0.9382276 0.9779053 1.017583
+##   max.L    0.9570556 0.9853112 1.013567
+##   hatch.L  0.8832186 0.9582008 1.033183
+##   hatch.m  0.9780110 0.9929446 1.007878
+##   clutch.S 0.8927188 0.9636695 1.034620
+##   age.mat         NA 1.0005152       NA
+##   clutch.F        NA 1.0000167       NA</code></pre>
+
+There are a few things to note:
+
+<ul><li>We constructed the model formula "on the fly" using the formula and paste functions. This is a useful technique if you need to fit many different regressions using different combinations of response and/or explanatory variables.</li>
+<li>We used a call to glsControl to change the optimizer for the fit. Sometimes this can improve convergence.</li>
+<li>We used the try function to catch errors. Sometimes a point estimate for λ can be obtained, but if the associated variance-covariance matrix is not positive-definite, it will not be possible to estimate confidence limits (and there will be an error). Hence we told R that if there was an error, just report the point estimate for λ and leave the confidence limits as NA, ie missing values.</li></ul>
+
+Estimates of λ for all the variables are very close to one, indicating considerable phylogenetic "signal" in these variables.
 
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch5/unnamed-chunk-6.png!
 
