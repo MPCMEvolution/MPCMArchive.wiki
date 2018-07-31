@@ -262,7 +262,42 @@ There are a few things to note:
 
 Estimates of λ for all the variables are very close to one, indicating considerable phylogenetic "signal" in these variables.
 
+Rarely, there will be information external to the data relating to the value of λ. That is, λ may be known. It is easy to use a pre-specified value for λ. Simply pass it to the corPagel function with the value argument, along with the argument fixed=TRUE:
+
+<pre><code>new.lambda <- 0.7 # pre-specified lambda value
+fitPagel4 <- gls(matur.L ~ age.mat, correlation = corPagel(value = new.lambda, fixed = TRUE, phy = tree3), data = dat3)
+fitPagel4
+
+## Generalized least squares fit by REML
+##   Model: matur.L ~ age.mat
+##   Data: dat3
+##   Log-restricted-likelihood: -66.15628
+##
+## Coefficients:
+## (Intercept)     age.mat
+##    9.886470    4.531729
+##
+## Correlation Structure: corPagel
+##  Formula: ~1
+##  Parameter estimate(s):
+## lambda
+##    0.7
+## Degrees of freedom: 17 total; 15 residual
+## Residual standard error: 18.73424</code></pre>
+
+Note that it is a mistake to first estimate λ for a trait, and then use it in a subsequent analysis of the same data set. This is because the (restricted) maximum likelihood estimate of λ for a single trait may be a poor estimate of λ when applied to the residuals of a more complex model, such as a regression model. It makes sense to estimate λ and the regression parameters together so that the λ that is estimated is the (restricted) maximum likelihood estimator for the full data and model.
+
+It is useful to know how the tree changes when di erent values of λ are applied to it. Below are six versions of the original tree after transformation. The code uses the vcv2phylo function from the ape package to convert back from a matrix to a tree:
+
+<pre><code>library(matrixcalc)
+source("vcv2phylo.R") # load in the code for vcv2phylo ll <- seq(1, 0, by = -0.2)
+mats <- sapply(ll, function(x) corMatrix(Initialize(corPagel(x, phy = tree), data = dat)), simplify = FALSE)
+trees <- lapply(mats, vcv2phylo) class(trees) <- "multiPhylo" par(mfrow = c(2, 3), mar = rep(1, 4))
+for (i in 1:length(ll)) plot(trees[[i]], main = substitute(paste(lambda, " = ", ll), list(ll = ll[i])), direction = "upwards", show.tip.label = FALSE)</code></pre>
+
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch5/unnamed-chunk-6.png!
+
+We can see that λ = 1 is just the original tree. Decreasing values of λ lengthen the terminal branches and compress the internal branches. λ = 0 shrinks all the internal branches to length zero, producing a star phylogeny. It is left as an exercise for the reader to show the effect of other single-parameter transformations on the tree.
 
 </body>
 </html>
