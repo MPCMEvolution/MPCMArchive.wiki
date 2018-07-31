@@ -130,7 +130,91 @@ qqline(res)</code></pre>
 
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch5/unnamed-chunk-2.png!
 
+Note that the plots look pretty good, except for perhaps one outlier. We could re-examine the original data to see if there was a mistake or something unusual about that species. One option is then to exclude that species from the analysis. Re-running the analysis without the outlier (species "Pg"):
+
+<pre><code>res[which.max(res)] # species with largest residual (outlier)
+
+##       Pg
+## 3.762375
+
+dat3 <- dat[-which(rownames(dat) == "Pg"),]
+tree3 <- drop.tip(tree, "Pg")
+fit3 <- gls(matur.L ~ age.mat, correlation=corBrownian(phy=tree3), data=dat3)</code></pre>
+
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch5/unnamed-chunk-3.png!
+
+Both plots look a lot better. Now we can get some summary information about the model:
+
+<pre><code>summary(fit3)
+
+## Generalized least squares fit by REML
+##   Model: matur.L ~ age.mat
+##   Data: dat3
+##        AIC      BIC    logLik
+##   138.6185 140.7426 -66.30924
+##
+## Correlation Structure: corBrownian
+##  Formula: ~1
+##  Parameter estimate(s):
+## numeric(0)
+##
+## Coefficients:
+##                 Value Std.Error  t-value p-value
+## (Intercept) 27.615859 21.545175 1.281765  0.2194
+## age.mat      2.902111  1.436332 2.020501  0.0616
+##
+##  Correlation:
+##         (Intr)
+## age.mat -0.727
+##
+## Standardized residuals:
+##        Min         Q1        Med         Q3        Max
+## -0.5714836 -0.3228441 -0.1222878  0.1507580  1.7015545
+##
+## Residual standard error: 28.94061
+## Degrees of freedom: 17 total; 15 residual</code></pre>
+
+We see that the slope of the relationship between length at maturity and and age at maturity is 2.902, and this is not quite significant with p = 0.0616. This means that for every unit increase in age at maturity, there is an associated increase of 3 units in length at maturity. Later maturing species are longer at maturity.
+
+Perhaps we are concerned about the amount of phylogenetic "signal" in our data. The observed data may not have evolved under a Brownian motion model. (NB: All models are wrong.) Instead, we may include an extra parameter in the correlation matrix to effectively account for error in branch-length estimation. Our new matrix is then a function of the tree and this new parameter: <i>NewMatrix = f(tree; parameter)</i>. Package <b>ape</b> supplies four single-parameter correlation structures for use with function gls. These are <b>corPagel</b>, <b>corGrafen</b>, <b>corMartins</b> and <b>corBlomberg</b>. Each correlation structure constructs the correlation matrix in a different way. The simplest is <b>corPagel</b>, where there is a parameter ( λ ) that multiplies the off-diagonals of the Brownian motion correlation matrix. λ can range from zero (no phylogenetic signal, equivalent to a "star" phylogeny), to one (consistent with Brownian motion). Intermediate values imply that the data support a model that is somewhere between a "star" phylogeny and Brownian motion. λ represents the amount of phylogenetic "signal" in the data, conditional on the tree. In a regression context, we can use the method of (restricted) maximum likelihood to simultaneously fit the regression model and estimate λ, which represents the phylogenetic signal in the residuals. We can also get a confidence interval for λ and perform tests of the hypotheses λ = 0 and λ = 1.
+
+<pre><code>fitPagel <- gls(matur.L ~ age.mat, correlation=corPagel(value=0.8, phy=tree3), data=dat3)
+intervals(fitPagel, which="var-cov")
+
+## Approximate 95% confidence intervals
+##
+##  Correlation structure:
+##            lower      est.    upper
+## lambda 0.4899848 0.8989786 1.307972
+## attr(,"label")
+## [1] "Correlation structure:"
+##
+##  Residual standard error:
+##    lower     est.    upper
+## 11.76031 21.88207 40.71533</code></pre>
+
+We can get direct tests of the hypotheses λ = 0 (independence) and λ = 1 (Brownian motion) by fitting models that are forced to have λ = 0 (independence) and λ = 1 (Brownian motion) and then comparing them with a likelihood ratio χ<sup>2</sup> test.
+
+<pre><code>fitPagel0 <- gls(matur.L ~ age.mat, correlation = corPagel(value = 0, phy = tree3, fixed = TRUE), data = dat3) # independence
+fitPagel1 <- gls(matur.L ~ age.mat, correlation = corPagel(value = 1, phy = tree3, fixed = TRUE), data = dat3) # Brownian motion
+anova(fitPagel, fitPagel0)
+
+##           Model df      AIC      BIC    logLik   Test   L.Ratio p-value
+## fitPagel      1  4 140.1607 142.9929 -66.08034
+## fitPagel0     2  3 137.8167 139.9409 -65.90837 1 vs 2 0.3439463  0.5576
+
+anova(fitPagel, fitPagel1)
+
+##           Model df      AIC      BIC    logLik   Test   L.Ratio p-value
+## fitPagel      1  4 140.1607 142.9929 -66.08034
+## fitPagel1     2  3 138.6185 140.7426 -66.30924 1 vs 2 0.4577861  0.4987</code></pre>
+
+We see that the likelihood ratio χ2 tests comparing our "free-floating" model with a model that has λ fixed at zero or one have p-values of 0.5576 and 0.4987, respectively. Thus, we cannot reject the null hypothesis of "independent residuals" or Brownian motion. Why then does the confidence interval on λ not include zero? Correct estimation of λ is difficult with such a small sample size. This can be seen by running the gls analysis with different starting values for λ. The optimal λ converges to values that are either 0.899 or less than zero. One can get an impression of the estimation of by plotting the model likelihood for various xed values of λ:
+
+<pre><code>lambda <- seq(0, 1, length.out = 500)
+lik <- sapply(lambda, function(lambda) logLik(gls(matur.L ~ age.mat, correlation = corPagel(value = lambda, phy = tree3, fixed = TRUE), data = dat3)))
+plot(lik ~ lambda, type = "l", main = expression(paste("Likelihood Plot for ", lambda)), ylab = "Log Likelihood", xlab = expression(lambda))
+abline(v = fitPagel$modelStruct, col = "red")</code></pre>
 
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch5/unnamed-chunk-4.png!
 
