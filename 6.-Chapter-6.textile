@@ -106,7 +106,8 @@
 <span class="hl com">#plot the tree:</span>
 <span class="hl kwd">plot.phylo</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">=fict.phylo,</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">0.7</span><span class="hl std">,</span> <span class="hl kwc">direction</span><span class="hl std">=</span><span class="hl str">&quot;upwards&quot;</span><span class="hl std">,</span> <span class="hl kwc">no.margin</span><span class="hl std">=</span><span class="hl num">TRUE</span><span class="hl std">)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-1.png" title="plot of chunk unnamed-chunk-1" alt="plot of chunk unnamed-chunk-1" class="plot" /></div></div>
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-1.png!
+<!--</div><div class="rimage default"><img src="figure/unnamed-chunk-1.png" title="plot of chunk unnamed-chunk-1" alt="plot of chunk unnamed-chunk-1" class="plot" /></div></div>-->
 
 		<p>Getting started with the traits data:</p>
 <div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com">#read data with characters of the fictitious species:</span>
@@ -143,13 +144,19 @@
 <span class="hl com">#inspect the distributions of the quantitative predictor variables:</span>
 <span class="hl kwd">hist</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">group.size)</span><span class="hl com">#looks okay (not heavily skewed, no outliers)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-31.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-31.png!
+<!--</div><div class="rimage default"><img src="figure/unnamed-chunk-31.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">-->
+
 <div class="source"><pre class="knitr r"><span class="hl kwd">hist</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">hr.size)</span><span class="hl com">#looks okay (not heavily skewed, no outliers)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-32.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-32.png!
+<!--</div><div class="rimage default"><img src="figure/unnamed-chunk-32.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">-->
+
 <div class="source"><pre class="knitr r"><span class="hl kwd">hist</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">body.size)</span><span class="hl com">#is pretty skewed;</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-33.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-33.png!
+<!--</div><div class="rimage default"><img src="figure/unnamed-chunk-33.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">-->
+
 <div class="source"><pre class="knitr r"><span class="hl com">#to avoid influential cases check whether 'body.size' looks more symmetrical after a log-transformation:</span>
 <span class="hl com">#first check whether the minimum is &gt;0 (which it should be for a variable like body size):</span>
 <span class="hl kwd">min</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">body.size)</span><span class="hl com">#it is</span>
@@ -158,12 +165,16 @@
 </pre></div>
 <div class="source"><pre class="knitr r"><span class="hl kwd">hist</span><span class="hl std">(</span><span class="hl kwd">log</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">body.size))</span><span class="hl com">#looks okay</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-34.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-34.png!
+<!--</div><div class="rimage default"><img src="figure/unnamed-chunk-34.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">-->
+
 <div class="source"><pre class="knitr r"><span class="hl com">#get log-transformed body size into the data frame 'covariates':</span>
 <span class="hl std">covariates</span><span class="hl opt">$</span><span class="hl std">log.body.size</span><span class="hl kwb">=</span><span class="hl kwd">log</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">body.size)</span>
 <span class="hl kwd">hist</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">longevity)</span><span class="hl com">#looks okay (not heavily skewed, no outliers)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-35.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-35.png!
+<!--</div><div class="rimage default"><img src="figure/unnamed-chunk-35.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">-->
+
 <div class="source"><pre class="knitr r"><span class="hl com">#inspect the frequency distribution of the factor 'mating.system':</span>
 <span class="hl kwd">table</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">mating.system)</span>
 </pre></div>
@@ -218,7 +229,8 @@
 <div class="source"><pre class="knitr r"><span class="hl com">#finally, inspect the distribution of the response:</span>
 <span class="hl kwd">hist</span><span class="hl std">(sel.covariates</span><span class="hl opt">$</span><span class="hl std">brain.size)</span><span class="hl com">#looks okay (not heavily skewed, no outliers)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-36.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div></div>
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-36.png!
+<!--</div><div class="rimage default"><img src="figure/unnamed-chunk-36.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div></div>-->
 		
 		<p>Dealing with collinearity:</p>
 <div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">lm.res</span><span class="hl kwb">=</span><span class="hl kwd">lm</span><span class="hl std">(brain.size</span> <span class="hl opt">~</span> <span class="hl std">group.size</span> <span class="hl opt">+</span> <span class="hl std">hr.size</span> <span class="hl opt">+</span> <span class="hl std">longevity</span> <span class="hl opt">+</span> <span class="hl std">log.body.size</span> <span class="hl opt">+</span> <span class="hl std">mating.system,</span> <span class="hl kwc">data</span><span class="hl std">=sel.covariates)</span>
@@ -273,18 +285,23 @@
 <span class="hl com">#option 1, inspect a histogram:</span>
 <span class="hl kwd">hist</span><span class="hl std">(full</span><span class="hl opt">$</span><span class="hl std">phyres)</span><span class="hl com">#looks pretty good (i.e., pretty normally distributed)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-61.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div><div class="rcode">
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-61.png!
+<!--</div><div class="rimage default"><img src="figure/unnamed-chunk-61.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div><div class="rcode">-->
+
 <div class="source"><pre class="knitr r"><span class="hl com">#option 2, quantile-quantile (QQ) plot (allows easier assessment of whether the assumption of normally distributed </span>
 <span class="hl com">#residuals is fulfilled):</span>
 <span class="hl kwd">qqnorm</span><span class="hl std">(full</span><span class="hl opt">$</span><span class="hl std">phyres)</span>
 <span class="hl kwd">qqline</span><span class="hl std">(full</span><span class="hl opt">$</span><span class="hl std">phyres)</span><span class="hl com">#looks pretty good</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-62.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div><div class="rcode">
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-62.png!
+<!--</div><div class="rimage default"><img src="figure/unnamed-chunk-62.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div><div class="rcode">-->
+
 <div class="source"><pre class="knitr r"><span class="hl com">#note that if the assumption is fulfilled all points fall close to the line</span>
 <span class="hl com">#inspect phylogenetic residuals for homogeneity:</span>
 <span class="hl kwd">plot</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">=</span><span class="hl kwd">fitted</span><span class="hl std">(full),</span> <span class="hl kwc">y</span><span class="hl std">=full</span><span class="hl opt">$</span><span class="hl std">phyres,</span> <span class="hl kwc">pch</span><span class="hl std">=</span><span class="hl num">19</span><span class="hl std">)</span><span class="hl com">#looks pretty good</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-63.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div><div class="rcode">
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-63.png!
+<!--</div><div class="rimage default"><img src="figure/unnamed-chunk-63.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div><div class="rcode">-->
 <div class="source"><pre class="knitr r"><span class="hl com">#note that in this latter plot no pattern whatsoever should be discernible</span>
 <span class="hl com">#it is also possible to get the three diagnostics plots at once using the function diagnostics.plot provided </span>
 <span class="hl com">#in the file pgls_check_fncs.r</span>
@@ -296,7 +313,8 @@
 <div class="source"><pre class="knitr r"><span class="hl com">#then the diagnostics plots can be got using:</span>
 <span class="hl kwd">diagnostics.plot</span><span class="hl std">(full)</span>
 </pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-64.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div></div>
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-64.png!
+<!--</div><div class="rimage default"><img src="figure/unnamed-chunk-64.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div></div>-->
 
 		<p>Absence of Influential cases is evaluated by excluding taxa, one at a time, from the data, rerunning the model and comparing the estimates derived with those obtained for the full data set. For convenience I programmed a function doing this. Its sole argument is a PGLS-model result obtained using the function pgls of the package caper. It returns a named list comprising the following objects:</p>
 		<p>summary: matrix with one row for each estimated model coefficient and one column for each of the estimate obtained for the full data set as well as the minimum and maximum of the estimates revealed after the case-wise deletion of taxa.</p>
