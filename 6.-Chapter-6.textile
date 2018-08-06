@@ -75,11 +75,11 @@
 		<p style="padding-left: 30px;"><code>"caper"</code> (Orme et al. 2013) </p>
 	
 	<h4>Data</h4>
-		<p style="padding-left: 30px;"><strong>Phylogenic tree</strong> (<code>"fict_phylo.nex"</code>), Nexus file</p> "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch6/fict_phylo.nex <i>- right click, Save as...</i>
-		<p style="padding-left: 30px;"><strong>Trait data</strong> (<code>"covariates.txt"</code>), tab-separated txt-file</p> "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch6/covariates.txt <i>- right click, Save as...</i>
+		<p style="padding-left: 30px;"><strong>Phylogenic tree</strong> (<code>"fict_phylo.nex"</code>), Nexus file "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch6/fict_phylo.nex <i>- right click, Save as...</i></p>
+		<p style="padding-left: 30px;"><strong>Trait data</strong> (<code>"covariates.txt"</code>), tab-separated txt-file "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch6/covariates.txt <i>- right click, Save as...</i></p>
 
 		<h4>Functions</h4>
-		<p style="padding-left: 30px;"><strong>Functions used in the practical</strong> (<code>"pgls_check_fncs.r"</code>), r file</p> "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch6/pgls_check_fncs.r <i>- right click, Save as...</i>
+		<p style="padding-left: 30px;"><strong>Functions used in the practical</strong> (<code>"pgls_check_fncs.r"</code>), r file "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch6/pgls_check_fncs.r <i>- right click, Save as...</i></p>
 		
 <h3><span style="text-decoration: underline;"><strong>Codes</strong></span></h3>
 	<h4>Codes</h4>
