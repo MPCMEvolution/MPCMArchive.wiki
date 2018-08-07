@@ -646,7 +646,7 @@ plot(consensus.tree)
 </code></pre></div>
 </div></div>
 
-<p>Note the absence of branch lengths. For more details see discussion on this issue in r-sig.phylo: https://stat.ethz.ch/pipermail/r-sig-phylo/2012-November/002432.html</p>
+<p>Note the absence of branch lengths. For more details see discussion on "this issue":https://stat.ethz.ch/pipermail/r-sig-phylo/2012-November/002432.html in r-sig.phylo.</p>
 
 <h4>Exercise 16: Saving/exporting trees in different formats</h4>
 <p>To write a nexus file with a particular tree; in this case one tree from the list of bird trees from Jetz et al. (2012)</p>
