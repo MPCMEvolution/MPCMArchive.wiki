@@ -1,6 +1,5 @@
 <h1>Chapter 2 – Working with the Tree of Life in Comparative Studies: How to Build and Tailor Phylogenies to Interspecific Datasets</h1>
 <hr>
-
 <!--DOCTYPE html-->
 <html>
 <style type="text/css">
