@@ -70,7 +70,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<!--<title>Chapter 6: Statistical Issues and Assumptions of Phylogenetic Generalised Least Squares - Book MPCM Evolution 2014</title>-->
 <body>
-<h3><span style="text-decoration: underline;"><strong>Sources</strong></span></h3>
+<h3><span style="text-decoration: underline;"><strong>Sources</strong></h3>
 	<h4>R packages</h4>
 		<p style="padding-left: 30px;"><code>"ape"</code> (Paradis et al. 2004) </p>
 		<p style="padding-left: 30px;"><code>"car"</code> (Fox & Weisberg 2011) </p>
@@ -83,238 +83,238 @@
 		<h4>Functions</h4>
 		<p style="padding-left: 30px;"><strong>Functions used in the practical</strong> (<code>"pgls_check_fncs.r"</code>), r file "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch6/pgls_check_fncs.r <i>- right click, Save as...</i></p>
 		
-<h3><span style="text-decoration: underline;"><strong>Codes</strong></span></h3>
+<h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>
 	<h4>Codes</h4>
 		<p>The data set used as an example throughout is fictitious to avoid confusion with real data (and to have all the properties desired for the purpose of this practical). It consists of a phylogeny comprising 100 taxa. The phylogeny is a real one, in the nexus format, and taken from the primate tree (version 3) of the 10kTrees website (http://10ktrees.fas.harvard.edu/; Arnold et al. 2010). The names are altered, though, to avoid confusion with real data. The traits are fictitious, too.</p>
 		<p>The model aims at investigating the effects of group size, home range size, longevity and mating system on brain size. Body size should be controlled for because of the allometric relation between body size and brain size.</p>
 		<p>Getting started with the phylogenetic tree:</p>
-<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com">#load library ape:</span>
-<span class="hl kwd">library</span><span class="hl std">(ape)</span>
-<span class="hl com">#read the phylogeny into an R object (you will need to set the appropriate working directory first using setwd()):</span>
-<span class="hl std">fict.phylo</span><span class="hl kwb">=</span><span class="hl kwd">read.nexus</span><span class="hl std">(</span><span class="hl str">&quot;fict_phylo.nex&quot;</span><span class="hl std">)</span>
-<span class="hl com">#inspect the resulting object:</span>
-<span class="hl kwd">str</span><span class="hl std">(fict.phylo)</span>
-</pre></div>
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>#load library ape:
+library(ape)
+#read the phylogeny into an R object (you will need to set the appropriate working directory first using setwd()):
+fict.phylo=read.nexus(&quot;fict_phylo.nex&quot;)
+#inspect the resulting object:
+str(fict.phylo)
+</code></pre></div>
 
-<div class="output"><pre class="knitr r">## List of 4
+<div class="output"><pre class="knitr r"><code>## List of 4
 ##  $ edge       : int &#91;1:197, 1:2&#93; 101 102 103 104 105 106 107 108 109 110 ...
 ##  $ edge.length: num &#91;1:197&#93; 4.16 22.03 16.81 8.59 6.54 ...
 ##  $ Nnode      : int 98
 ##  $ tip.label  : chr &#91;1:100&#93; "Sucehtipocrec_siralugobla" "Sucehtipocrec_suhpec" "Sucehtipocrec_itseohl" "Sucehtipocrec_anom" ...
 ##  - attr(*, "class")= chr "phylo"
-##  - attr(*, "order")= chr "cladewise"</pre></div>
+##  - attr(*, "order")= chr "cladewise"</code></pre></div>
 
-<div class="source"><pre class="knitr r"><span class="hl com">#&gt;= 'fict.phylo' is a tree with 100 tips and 98 internal nodes</span>
-<span class="hl com">#plot the tree:</span>
-<span class="hl kwd">plot.phylo</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">=fict.phylo,</span> <span class="hl kwc">cex</span><span class="hl std">=</span><span class="hl num">0.7</span><span class="hl std">,</span> <span class="hl kwc">direction</span><span class="hl std">=</span><span class="hl str">&quot;upwards&quot;</span><span class="hl std">,</span> <span class="hl kwc">no.margin</span><span class="hl std">=</span><span class="hl num">TRUE</span><span class="hl std">)</span>
-</pre></div>
+<div class="source"><pre class="knitr r"><code>#&gt;= 'fict.phylo' is a tree with 100 tips and 98 internal nodes
+#plot the tree:
+plot.phylo(x=fict.phylo, cex=0.7, direction=&quot;upwards&quot;, no.margin=TRUE)
+</code></pre></div>
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-1.png!
 <!--</div><div class="rimage default"><img src="figure/unnamed-chunk-1.png" title="plot of chunk unnamed-chunk-1" alt="plot of chunk unnamed-chunk-1" class="plot" /></div></div>-->
 
 		<p>Getting started with the traits data:</p>
-<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com">#read data with characters of the fictitious species:</span>
-<span class="hl std">covariates</span><span class="hl kwb">=</span><span class="hl kwd">read.table</span><span class="hl std">(</span><span class="hl kwc">file</span><span class="hl std">=</span><span class="hl str">&quot;covariates.txt&quot;</span><span class="hl std">,</span> <span class="hl kwc">header</span><span class="hl std">=T,</span> <span class="hl kwc">sep</span><span class="hl std">=</span><span class="hl str">&quot;\t&quot;</span><span class="hl std">)</span>
-<span class="hl com">#inspect the resulting object:</span>
-<span class="hl kwd">str</span><span class="hl std">(covariates)</span>
-</pre></div>
+<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><code>#read data with characters of the fictitious species:
+covariates=read.table(file=&quot;covariates.txt&quot;, header=T, sep=&quot;\t&quot;)
+#inspect the resulting object:
+str(covariates)
+</code></pre></div>
 
-<div class="output"><pre class="knitr r">## 'data.frame':	100 obs. of  7 variables:
+<div class="output"><pre class="knitr r"><code>## 'data.frame':	100 obs. of  7 variables:
 ##  $ species      : Factor w/ 100 levels "Acacam_anaeknot",..: 70 71 69 66 67 68 59 58 72 51 ...
 ##  $ group.size   : num  9.4 9 5.8 7.8 3.4 3.9 5.8 5.7 2.5 26.9 ...
 ##  $ hr.size      : num  37.1 32.8 31.5 29.7 32.2 ...
 ##  $ body.size    : num  1.89 1.13 1.11 0.96 1.02 1.06 2.25 1.4 0.87 5.6 ...
 ##  $ longevity    : num  38.5 37.9 40.3 43.3 43.4 ...
 ##  $ mating.system: Factor w/ 4 levels "multiF.multiM",..: 4 2 4 2 2 3 4 1 2 1 ...
-##  $ brain.size   : num  14.21 11.52 8.62 8.17 7.24 ...</pre></div>
+##  $ brain.size   : num  14.21 11.52 8.62 8.17 7.24 ...</code></pre></div>
 
-<div class="source"><pre class="knitr r"><span class="hl com">#=&gt; 'covariates' is a data frame with 100 observations (rows) and 7 variables (columns)</span>
-<span class="hl com">#four of the variables are quantitative predictors, namely, 'group.size', 'hr.size' (home range size), </span>
-<span class="hl com">#'body.size', and 'longevity', one ('mating.system') is a factor (qualitative or categorical predictor) </span>
-<span class="hl com">#with four levels</span>
-<span class="hl com">#the response is 'brain.size'</span>
-</pre></div>
+<div class="source"><pre class="knitr r"><code>#=&gt; 'covariates' is a data frame with 100 observations (rows) and 7 variables (columns)
+#four of the variables are quantitative predictors, namely, 'group.size', 'hr.size' (home range size), 
+#'body.size', and 'longevity', one ('mating.system') is a factor (qualitative or categorical predictor) 
+#with four levels
+#the response is 'brain.size'
+</code></pre></div>
 </div></div>
 
 		<p>Inspect and prepare the data frame with the traits:</p>
-<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com">#check whether there are any missing values in 'covariates':</span>
-<span class="hl kwd">sum</span><span class="hl std">(</span><span class="hl kwd">is.na</span><span class="hl std">(covariates))</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## &#91;1&#93; 0
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#=&gt; the data set is complete (if it were not, one should keep only those rows that are free of missing values </span>
-<span class="hl com">#in the variables needed)</span>
-<span class="hl com">#inspect the distributions of the quantitative predictor variables:</span>
-<span class="hl kwd">hist</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">group.size)</span><span class="hl com">#looks okay (not heavily skewed, no outliers)</span>
-</pre></div>
+<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><code>#check whether there are any missing values in 'covariates':
+sum(is.na(covariates))
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## &#91;1&#93; 0
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#=&gt; the data set is complete (if it were not, one should keep only those rows that are free of missing values 
+#in the variables needed)
+#inspect the distributions of the quantitative predictor variables:
+hist(covariates$group.size)#looks okay (not heavily skewed, no outliers)
+</code></pre></div>
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-31.png!
 <!--</div><div class="rimage default"><img src="figure/unnamed-chunk-31.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">-->
 
-<div class="source"><pre class="knitr r"><span class="hl kwd">hist</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">hr.size)</span><span class="hl com">#looks okay (not heavily skewed, no outliers)</span>
-</pre></div>
+<div class="source"><pre class="knitr r"><code>hist(covariates$hr.size)#looks okay (not heavily skewed, no outliers)
+</code></pre></div>
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-32.png!
 <!--</div><div class="rimage default"><img src="figure/unnamed-chunk-32.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">-->
 
-<div class="source"><pre class="knitr r"><span class="hl kwd">hist</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">body.size)</span><span class="hl com">#is pretty skewed;</span>
-</pre></div>
+<div class="source"><pre class="knitr r"><code>hist(covariates$body.size)#is pretty skewed;
+</code></pre></div>
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-33.png!
 <!--</div><div class="rimage default"><img src="figure/unnamed-chunk-33.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">-->
 
-<div class="source"><pre class="knitr r"><span class="hl com">#to avoid influential cases check whether 'body.size' looks more symmetrical after a log-transformation:</span>
-<span class="hl com">#first check whether the minimum is &gt;0 (which it should be for a variable like body size):</span>
-<span class="hl kwd">min</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">body.size)</span><span class="hl com">#it is</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## &#91;1&#93; 0.16
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl kwd">hist</span><span class="hl std">(</span><span class="hl kwd">log</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">body.size))</span><span class="hl com">#looks okay</span>
-</pre></div>
+<div class="source"><pre class="knitr r"><code>#to avoid influential cases check whether 'body.size' looks more symmetrical after a log-transformation:
+#first check whether the minimum is &gt;0 (which it should be for a variable like body size):
+min(covariates$body.size)#it is
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## &#91;1&#93; 0.16
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>hist(log(covariates$body.size))#looks okay
+</code></pre></div>
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-34.png!
 <!--</div><div class="rimage default"><img src="figure/unnamed-chunk-34.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">-->
 
-<div class="source"><pre class="knitr r"><span class="hl com">#get log-transformed body size into the data frame 'covariates':</span>
-<span class="hl std">covariates</span><span class="hl opt">$</span><span class="hl std">log.body.size</span><span class="hl kwb">=</span><span class="hl kwd">log</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">body.size)</span>
-<span class="hl kwd">hist</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">longevity)</span><span class="hl com">#looks okay (not heavily skewed, no outliers)</span>
-</pre></div>
+<div class="source"><pre class="knitr r"><code>#get log-transformed body size into the data frame 'covariates':
+covariates$log.body.size=log(covariates$body.size)
+hist(covariates$longevity)#looks okay (not heavily skewed, no outliers)
+</code></pre></div>
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-35.png!
 <!--</div><div class="rimage default"><img src="figure/unnamed-chunk-35.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div><div class="rcode">-->
 
-<div class="source"><pre class="knitr r"><span class="hl com">#inspect the frequency distribution of the factor 'mating.system':</span>
-<span class="hl kwd">table</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">mating.system)</span>
-</pre></div>
+<div class="source"><pre class="knitr r"><code>#inspect the frequency distribution of the factor 'mating.system':
+table(covariates$mating.system)
+</code></pre></div>
 
-<div class="output"><pre class="knitr r">## 
+<div class="output"><pre class="knitr r"><code>## 
 ## multiF.multiM   multiF.uniM   multiM.uniF     uniM.uniF 
-##            30            33             2            35</pre></div>
+##            30            33             2            35</code></pre></div>
 
-<div class="source"><pre class="knitr r"><span class="hl com">#one level ('multiM.uniF') is represented by only two species; this is somewhat problematic because the two species</span>
-<span class="hl com">#are likely to be particularly influential and at the same time probably not a very good representation of this</span>
-<span class="hl com">#mating system</span>
-<span class="hl com">#=&gt; omit them from the data:</span>
-<span class="hl std">sel.covariates</span><span class="hl kwb">=</span><span class="hl kwd">subset</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">=covariates, mating.system</span><span class="hl opt">!=</span><span class="hl str">&quot;multiM.uniF&quot;</span><span class="hl std">)</span>
-<span class="hl com">#check whether this was effective:</span>
-<span class="hl kwd">nrow</span><span class="hl std">(sel.covariates)</span><span class="hl com">#reveals 98; two rows have been dropped</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## &#91;1&#93; 98
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#frequently it is a good idea to get rid of levels of factors not present in the data any more; </span>
-<span class="hl com">#to achieve this use:</span>
-<span class="hl std">sel.covariates</span><span class="hl kwb">=</span><span class="hl kwd">droplevels</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">=sel.covariates)</span>
-<span class="hl com">#after having omitted species from 'covariates' one needs to also drop them from the phylogenetic tree</span>
-<span class="hl com">#before doing so one should check whether the names of the taxa included in the tree and the data are spelled </span>
-<span class="hl com">#identically:</span>
-<span class="hl kwd">length</span><span class="hl std">(</span><span class="hl kwd">levels</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">species))</span><span class="hl com">#number of different species in 'covariates' is 100</span>
-</pre></div>
+<div class="source"><pre class="knitr r"><code>#one level ('multiM.uniF') is represented by only two species; this is somewhat problematic because the two species
+#are likely to be particularly influential and at the same time probably not a very good representation of this
+#mating system
+#=&gt; omit them from the data:
+sel.covariates=subset(x=covariates, mating.system!=&quot;multiM.uniF&quot;)
+#check whether this was effective:
+nrow(sel.covariates)#reveals 98; two rows have been dropped
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## &#91;1&#93; 98
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#frequently it is a good idea to get rid of levels of factors not present in the data any more; 
+#to achieve this use:
+sel.covariates=droplevels(x=sel.covariates)
+#after having omitted species from 'covariates' one needs to also drop them from the phylogenetic tree
+#before doing so one should check whether the names of the taxa included in the tree and the data are spelled 
+#identically:
+length(levels(covariates$species))#number of different species in 'covariates' is 100
+</code></pre></div>
 
-<div class="output"><pre class="knitr r">## &#91;1&#93; 100</pre></div>
+<div class="output"><pre class="knitr r"><code>## &#91;1&#93; 100</code></pre></div>
 
-<div class="source"><pre class="knitr r"><span class="hl kwd">length</span><span class="hl std">(fict.phylo</span><span class="hl opt">$</span><span class="hl std">tip.label)</span><span class="hl com">#number of species in 'fict.phylo' is 100</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## &#91;1&#93; 100
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl kwd">length</span><span class="hl std">(</span><span class="hl kwd">intersect</span><span class="hl std">(</span><span class="hl kwd">levels</span><span class="hl std">(covariates</span><span class="hl opt">$</span><span class="hl std">species), fict.phylo</span><span class="hl opt">$</span><span class="hl std">tip.label))</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## &#91;1&#93; 100
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#the intersection of the two is also 100 (typos, missing species, etc. would lead to a smaller number)</span>
-<span class="hl com">#now drop those species from the tree which are no more in the data:</span>
-<span class="hl std">sel.tree</span><span class="hl kwb">=</span><span class="hl kwd">drop.tip</span><span class="hl std">(</span><span class="hl kwc">phy</span><span class="hl std">=fict.phylo,</span> <span class="hl kwc">tip</span><span class="hl std">=fict.phylo</span><span class="hl opt">$</span><span class="hl std">tip.label&#91;</span><span class="hl opt">!</span><span class="hl std">fict.phylo</span><span class="hl opt">$</span><span class="hl std">tip.label</span><span class="hl opt">%in%</span><span class="hl kwd">as.character</span><span class="hl std">(sel.covariates</span><span class="hl opt">$</span><span class="hl std">species)&#93;,</span> <span class="hl kwc">rooted</span><span class="hl std">=T)</span>
-<span class="hl com">#inspect the resulting tree:</span>
-<span class="hl kwd">str</span><span class="hl std">(sel.tree)</span><span class="hl com">#96 nodes are left</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## List of 4
+<div class="source"><pre class="knitr r"><code>length(fict.phylo$tip.label)#number of species in 'fict.phylo' is 100
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## &#91;1&#93; 100
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>length(intersect(levels(covariates$species), fict.phylo$tip.label))
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## &#91;1&#93; 100
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#the intersection of the two is also 100 (typos, missing species, etc. would lead to a smaller number)
+#now drop those species from the tree which are no more in the data:
+sel.tree=drop.tip(phy=fict.phylo, tip=fict.phylo$tip.label&#91;!fict.phylo$tip.label%in%as.character(sel.covariates$species)&#93;, rooted=T)
+#inspect the resulting tree:
+str(sel.tree)#96 nodes are left
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## List of 4
 ##  $ edge       : int &#91;1:193, 1:2&#93; 99 100 101 102 103 104 105 106 107 108 ...
 ##  $ edge.length: num &#91;1:193&#93; 4.16 22.03 16.81 8.59 6.54 ...
 ##  $ Nnode      : int 96
 ##  $ tip.label  : chr &#91;1:98&#93; "Sucehtipocrec_siralugobla" "Sucehtipocrec_suhpec" "Sucehtipocrec_itseohl" "Sucehtipocrec_anom" ...
 ##  - attr(*, "class")= chr "phylo"
 ##  - attr(*, "order")= chr "cladewise"
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#finally, inspect the distribution of the response:</span>
-<span class="hl kwd">hist</span><span class="hl std">(sel.covariates</span><span class="hl opt">$</span><span class="hl std">brain.size)</span><span class="hl com">#looks okay (not heavily skewed, no outliers)</span>
-</pre></div>
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#finally, inspect the distribution of the response:
+hist(sel.covariates$brain.size)#looks okay (not heavily skewed, no outliers)
+</code></pre></div>
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-36.png!
 <!--</div><div class="rimage default"><img src="figure/unnamed-chunk-36.png" title="plot of chunk unnamed-chunk-3" alt="plot of chunk unnamed-chunk-3" class="plot" /></div></div>-->
 		
 		<p>Dealing with collinearity:</p>
-<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">lm.res</span><span class="hl kwb">=</span><span class="hl kwd">lm</span><span class="hl std">(brain.size</span> <span class="hl opt">~</span> <span class="hl std">group.size</span> <span class="hl opt">+</span> <span class="hl std">hr.size</span> <span class="hl opt">+</span> <span class="hl std">longevity</span> <span class="hl opt">+</span> <span class="hl std">log.body.size</span> <span class="hl opt">+</span> <span class="hl std">mating.system,</span> <span class="hl kwc">data</span><span class="hl std">=sel.covariates)</span>
-<span class="hl kwd">library</span><span class="hl std">(car)</span>
-</pre></div>
-<div class="message"><pre class="knitr r">## Loading required package: MASS
+<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><code>lm.res=lm(brain.size ~ group.size + hr.size + longevity + log.body.size + mating.system, data=sel.covariates)
+library(car)
+</code></pre></div>
+<div class="message"><pre class="knitr r"><code>## Loading required package: MASS
 ## Loading required package: nnet
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl kwd">vif</span><span class="hl std">(</span><span class="hl kwc">mod</span><span class="hl std">=lm.res)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##                 GVIF Df GVIF^(1/(2*Df))
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>vif(mod=lm.res)
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##                 GVIF Df GVIF^(1/(2*Df))
 ## group.size     2.576  1           1.605
 ## hr.size       11.963  1           3.459
 ## longevity      2.598  1           1.612
 ## log.body.size 11.640  1           3.412
 ## mating.system  1.055  2           1.013
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#=&gt; reveals two pretty large Generalized Variance Inflation Factors (column GVIF) for home range and body size</span>
-<span class="hl com">#(a value of 10 or larger is commonly considered indicative of a problem)</span>
-<span class="hl com">#from the initial model I would drop home range size since brain size arguably is the more important predictor </span>
-<span class="hl com">#(but later I'd check the results of two additional models, one including both predictors in addition to all others,</span>
-<span class="hl com">#and one in which home range size substitutes body size)</span>
-<span class="hl com">#check whether the collinearity issue is removed when longevity is removed from the model:</span>
-<span class="hl std">lm.res</span><span class="hl kwb">=</span><span class="hl kwd">lm</span><span class="hl std">(brain.size</span> <span class="hl opt">~</span> <span class="hl std">group.size</span> <span class="hl opt">+</span> <span class="hl std">longevity</span> <span class="hl opt">+</span> <span class="hl std">log.body.size</span> <span class="hl opt">+</span> <span class="hl std">mating.system,</span> <span class="hl kwc">data</span><span class="hl std">=sel.covariates)</span>
-<span class="hl kwd">vif</span><span class="hl std">(</span><span class="hl kwc">mod</span><span class="hl std">=lm.res)</span><span class="hl com">#it is</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##                GVIF Df GVIF^(1/(2*Df))
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#=&gt; reveals two pretty large Generalized Variance Inflation Factors (column GVIF) for home range and body size
+#(a value of 10 or larger is commonly considered indicative of a problem)
+#from the initial model I would drop home range size since brain size arguably is the more important predictor 
+#(but later I'd check the results of two additional models, one including both predictors in addition to all others,
+#and one in which home range size substitutes body size)
+#check whether the collinearity issue is removed when longevity is removed from the model:
+lm.res=lm(brain.size ~ group.size + longevity + log.body.size + mating.system, data=sel.covariates)
+vif(mod=lm.res)#it is
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##                GVIF Df GVIF^(1/(2*Df))
 ## group.size    2.488  1           1.577
 ## longevity     2.371  1           1.540
 ## log.body.size 1.406  1           1.186
 ## mating.system 1.019  2           1.005
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		<p>Fitting the PGLS model using the function pgls of the package caper (Orme et al. 2013):</p>
-<div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com">#the function pgls needs the data and the tree to be comprised in a single object which can be achieved using </span>
-<span class="hl com">#the function comparative.data of the package caper:</span>
-<span class="hl kwd">library</span><span class="hl std">(caper)</span>
-</pre></div>
-<div class="message"><pre class="knitr r">## Loading required package: mvtnorm
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl std">test.data</span><span class="hl kwb">=</span><span class="hl kwd">comparative.data</span><span class="hl std">(</span><span class="hl kwc">phy</span><span class="hl std">=sel.tree,</span> <span class="hl kwc">data</span><span class="hl std">=sel.covariates,</span> <span class="hl kwc">names.col</span><span class="hl std">=species,</span> <span class="hl kwc">vcv</span><span class="hl std">=</span><span class="hl num">TRUE</span><span class="hl std">,</span> <span class="hl kwc">na.omit</span><span class="hl std">=</span><span class="hl num">FALSE</span><span class="hl std">,</span> <span class="hl kwc">warn.dropped</span><span class="hl std">=</span><span class="hl num">TRUE</span><span class="hl std">)</span>
-<span class="hl com">#now the PGLS model can be fitted:</span>
-<span class="hl std">full</span><span class="hl kwb">=</span><span class="hl kwd">pgls</span><span class="hl std">(brain.size</span> <span class="hl opt">~</span> <span class="hl std">group.size</span> <span class="hl opt">+</span> <span class="hl std">longevity</span> <span class="hl opt">+</span> <span class="hl std">log.body.size</span> <span class="hl opt">+</span> <span class="hl std">mating.system,</span> <span class="hl kwc">data</span><span class="hl std">=test.data,</span> <span class="hl kwc">lambda</span><span class="hl std">=</span><span class="hl str">&quot;ML&quot;</span><span class="hl std">)</span>
-<span class="hl com">#note that the argument lambda=&quot;ML&quot; means that lambda, the scaling parameter of the variance-covariance matrix, </span>
-<span class="hl com">#is estimated (using Maximum Likelihood; one could also set it to a fixed value, e.g., 1 or 0)</span>
-</pre></div>
+<div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><code>#the function pgls needs the data and the tree to be comprised in a single object which can be achieved using 
+#the function comparative.data of the package caper:
+library(caper)
+</code></pre></div>
+<div class="message"><pre class="knitr r"><code>## Loading required package: mvtnorm
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>test.data=comparative.data(phy=sel.tree, data=sel.covariates, names.col=species, vcv=TRUE, na.omit=FALSE, warn.dropped=TRUE)
+#now the PGLS model can be fitted:
+full=pgls(brain.size ~ group.size + longevity + log.body.size + mating.system, data=test.data, lambda=&quot;ML&quot;)
+#note that the argument lambda=&quot;ML&quot; means that lambda, the scaling parameter of the variance-covariance matrix, 
+#is estimated (using Maximum Likelihood; one could also set it to a fixed value, e.g., 1 or 0)
+</code></pre></div>
 </div></div>
 
 		<p>Checking assumptions about the residuals:</p>
-<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com">#inspect phylogenetic residuals for normality:</span>
-<span class="hl com">#option 1, inspect a histogram:</span>
-<span class="hl kwd">hist</span><span class="hl std">(full</span><span class="hl opt">$</span><span class="hl std">phyres)</span><span class="hl com">#looks pretty good (i.e., pretty normally distributed)</span>
-</pre></div>
+<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code>#inspect phylogenetic residuals for normality:
+#option 1, inspect a histogram:
+hist(full$phyres)#looks pretty good (i.e., pretty normally distributed)
+</code></pre></div>
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-61.png!
 <!--</div><div class="rimage default"><img src="figure/unnamed-chunk-61.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div><div class="rcode">-->
 
-<div class="source"><pre class="knitr r"><span class="hl com">#option 2, quantile-quantile (QQ) plot (allows easier assessment of whether the assumption of normally distributed </span>
-<span class="hl com">#residuals is fulfilled):</span>
-<span class="hl kwd">qqnorm</span><span class="hl std">(full</span><span class="hl opt">$</span><span class="hl std">phyres)</span>
-<span class="hl kwd">qqline</span><span class="hl std">(full</span><span class="hl opt">$</span><span class="hl std">phyres)</span><span class="hl com">#looks pretty good</span>
-</pre></div>
+<div class="source"><pre class="knitr r"><code>#option 2, quantile-quantile (QQ) plot (allows easier assessment of whether the assumption of normally distributed 
+#residuals is fulfilled):
+qqnorm(full$phyres)
+qqline(full$phyres)#looks pretty good
+</code></pre></div>
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-62.png!
 <!--</div><div class="rimage default"><img src="figure/unnamed-chunk-62.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div><div class="rcode">-->
 
-<div class="source"><pre class="knitr r"><span class="hl com">#note that if the assumption is fulfilled all points fall close to the line</span>
-<span class="hl com">#inspect phylogenetic residuals for homogeneity:</span>
-<span class="hl kwd">plot</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">=</span><span class="hl kwd">fitted</span><span class="hl std">(full),</span> <span class="hl kwc">y</span><span class="hl std">=full</span><span class="hl opt">$</span><span class="hl std">phyres,</span> <span class="hl kwc">pch</span><span class="hl std">=</span><span class="hl num">19</span><span class="hl std">)</span><span class="hl com">#looks pretty good</span>
-</pre></div>
+<div class="source"><pre class="knitr r"><code>#note that if the assumption is fulfilled all points fall close to the line
+#inspect phylogenetic residuals for homogeneity:
+plot(x=fitted(full), y=full$phyres, pch=19)#looks pretty good
+</code></pre></div>
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-63.png!
 <!--</div><div class="rimage default"><img src="figure/unnamed-chunk-63.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div><div class="rcode">-->
-<div class="source"><pre class="knitr r"><span class="hl com">#note that in this latter plot no pattern whatsoever should be discernible</span>
-<span class="hl com">#it is also possible to get the three diagnostics plots at once using the function diagnostics.plot provided </span>
-<span class="hl com">#in the file pgls_check_fncs.r</span>
-<span class="hl com">#this requires to first 'source' the file (to make the functions in it available in R):</span>
-<span class="hl kwd">source</span><span class="hl std">(</span><span class="hl str">&quot;pgls_check_fncs.r&quot;</span><span class="hl std">)</span><span class="hl com">#(you will need to specify the right 'working directory')</span>
-</pre></div>
-<div class="message"><pre class="knitr r">## Loading required package: geiger
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#then the diagnostics plots can be got using:</span>
-<span class="hl kwd">diagnostics.plot</span><span class="hl std">(full)</span>
-</pre></div>
+<div class="source"><pre class="knitr r"><code>#note that in this latter plot no pattern whatsoever should be discernible
+#it is also possible to get the three diagnostics plots at once using the function diagnostics.plot provided 
+#in the file pgls_check_fncs.r
+#this requires to first 'source' the file (to make the functions in it available in R):
+source(&quot;pgls_check_fncs.r&quot;)#(you will need to specify the right 'working directory')
+</code></pre></div>
+<div class="message"><pre class="knitr r"><code>## Loading required package: geiger
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#then the diagnostics plots can be got using:
+diagnostics.plot(full)
+</code></pre></div>
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch6/unnamed-chunk-64.png!
 <!--</div><div class="rimage default"><img src="figure/unnamed-chunk-64.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div></div>-->
 
@@ -324,51 +324,51 @@
 		<p>estimates: matrix with one row for each taxon and one column for each of the estimates obtained after the of the respective taxon. This matrix one will need to inspect in more detail in case the model appeared to be unstable (as indicated by the output in 'summary') and one wants to identify the taxa responsible for this.</p>
 		<p>SEs: the same as 'estimates' but depicting the standard errors (in the context of 'normal' linear models the stability of standard errors is usually not considered; but for those interested I provide them).</p>
 		<p>params: the same as 'estimates' but for the scaling parameters kappa, lambda, and delta. Note that all the three are always included although at most only one of them was estimated as part of the pgls.</p>
-<div class="chunk" id="unnamed-chunk-7"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com">#to use the function I provide, the file 'pgls_check_fncs.r' needs to be 'sourced':</span>
-<span class="hl kwd">source</span><span class="hl std">(</span><span class="hl str">&quot;pgls_check_fncs.r&quot;</span><span class="hl std">)</span><span class="hl com">#(you will need to specify the right 'working directory')</span>
-<span class="hl com">#call the function with the object that resulted from the call of the function pgls (note that this might take </span>
-<span class="hl com">#quite some time depending on the size of the data set; you might need to be patient and must not get worried</span>
-<span class="hl com">#if 'nothing happens'; in case of the model considered here it takes some 3 minutes on my notebook);</span>
-<span class="hl std">stability.ests</span><span class="hl kwb">=</span><span class="hl kwd">influence.pgls</span><span class="hl std">(</span><span class="hl kwc">pgls.res</span><span class="hl std">=full)</span>
-<span class="hl com">#inspect the results:</span>
-<span class="hl com">#begin with a check for how many taxa the function pgls failed to converge:</span>
-<span class="hl std">stability.ests</span><span class="hl opt">$</span><span class="hl std">taxa.failed</span><span class="hl com">#for no taxon the function pgls failed to converge</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## &#91;1&#93; 0
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#probably the summary is the most interesting then:</span>
-<span class="hl kwd">round</span><span class="hl std">(stability.ests</span><span class="hl opt">$</span><span class="hl std">summary,</span> <span class="hl kwc">digits</span><span class="hl std">=</span><span class="hl num">3</span><span class="hl std">)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##                            orig    min    max
+<div class="chunk" id="unnamed-chunk-7"><div class="rcode"><div class="source"><pre class="knitr r"><code>#to use the function I provide, the file 'pgls_check_fncs.r' needs to be 'sourced':
+source(&quot;pgls_check_fncs.r&quot;)#(you will need to specify the right 'working directory')
+#call the function with the object that resulted from the call of the function pgls (note that this might take 
+#quite some time depending on the size of the data set; you might need to be patient and must not get worried
+#if 'nothing happens'; in case of the model considered here it takes some 3 minutes on my notebook);
+stability.ests=influence.pgls(pgls.res=full)
+#inspect the results:
+#begin with a check for how many taxa the function pgls failed to converge:
+stability.ests$taxa.failed#for no taxon the function pgls failed to converge
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## &#91;1&#93; 0
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#probably the summary is the most interesting then:
+round(stability.ests$summary, digits=3)
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##                            orig    min    max
 ## (Intercept)               6.414  5.983  6.820
 ## group.size                0.600  0.589  0.622
 ## longevity                -0.028 -0.039 -0.016
 ## log.body.size             5.051  4.951  5.137
 ## mating.systemmultiF.uniM -0.061 -0.135  0.019
 ## mating.systemuniM.uniF    0.025 -0.051  0.096
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#looks good with the exception of the two estimates obtained for mating system (which show even uncertainty </span>
-<span class="hl com">#regarding their sign; though they are pretty close to zero anyways; but compare with those obtained for longevity)</span>
-<span class="hl com">#note that the function round only serves in getting convenient looking output, it can and occasionally has to be </span>
-<span class="hl com">#dropped or called with another number of digits</span>
-<span class="hl com">#also inspect stability for the scaling parameter:</span>
-<span class="hl kwd">round</span><span class="hl std">(</span><span class="hl kwd">apply</span><span class="hl std">(</span><span class="hl kwc">X</span><span class="hl std">=stability.ests</span><span class="hl opt">$</span><span class="hl std">params,</span> <span class="hl kwc">MARGIN</span><span class="hl std">=</span><span class="hl num">2</span><span class="hl std">,</span> <span class="hl kwc">FUN</span><span class="hl std">=range),</span> <span class="hl kwc">digits</span><span class="hl std">=</span><span class="hl num">3</span><span class="hl std">)</span><span class="hl com"># the model is very stable with regard to it</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##      kappa lambda delta
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#looks good with the exception of the two estimates obtained for mating system (which show even uncertainty 
+#regarding their sign; though they are pretty close to zero anyways; but compare with those obtained for longevity)
+#note that the function round only serves in getting convenient looking output, it can and occasionally has to be 
+#dropped or called with another number of digits
+#also inspect stability for the scaling parameter:
+round(apply(X=stability.ests$params, MARGIN=2, FUN=range), digits=3)# the model is very stable with regard to it
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##      kappa lambda delta
 ## &#91;1,&#93;     1      1     1
 ## &#91;2,&#93;     1      1     1
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#(note that only one of them, namely lambda, was actually estimated here)</span>
-<span class="hl com">#the respective estimate for the full data set can be obtained from the respective model output, here</span>
-<span class="hl std">full</span><span class="hl opt">$</span><span class="hl std">param</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##  kappa lambda  delta 
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#(note that only one of them, namely lambda, was actually estimated here)
+#the respective estimate for the full data set can be obtained from the respective model output, here
+full$param
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##  kappa lambda  delta 
 ##      1      1      1
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#in case the individual estimates and standard errors are of interest use (potentially without rounding)</span>
-<span class="hl kwd">round</span><span class="hl std">(stability.ests</span><span class="hl opt">$</span><span class="hl std">estimates,</span> <span class="hl kwc">digits</span><span class="hl std">=</span><span class="hl num">3</span><span class="hl std">)</span><span class="hl com">#shows the estimates obtained for each individual taxon exluded</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##                              (Intercept) group.size longevity
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#in case the individual estimates and standard errors are of interest use (potentially without rounding)
+round(stability.ests$estimates, digits=3)#shows the estimates obtained for each individual taxon exluded
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##                              (Intercept) group.size longevity
 ## Sucehtipocrec_siralugobla          6.444      0.598    -0.028
 ## Sucehtipocrec_suhpec               6.432      0.595    -0.026
 ## Sucehtipocrec_itseohl              6.450      0.600    -0.030
@@ -665,10 +665,10 @@
 ## Rumeloto_sutaduacissarc                       0.040
 ## Rumeloto_iittenrag                            0.022
 ## Suisrat_sunacnab                              0.025
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl kwd">round</span><span class="hl std">(stability.ests</span><span class="hl opt">$</span><span class="hl std">SEs,</span> <span class="hl kwc">digits</span><span class="hl std">=</span><span class="hl num">3</span><span class="hl std">)</span><span class="hl com">#shows the standard errors obtained for each individual taxon exluded</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##                              (Intercept) group.size longevity
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>round(stability.ests$SEs, digits=3)#shows the standard errors obtained for each individual taxon exluded
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##                              (Intercept) group.size longevity
 ## Sucehtipocrec_siralugobla          1.985      0.042     0.036
 ## Sucehtipocrec_suhpec               1.986      0.043     0.037
 ## Sucehtipocrec_itseohl              1.986      0.042     0.037
@@ -965,19 +965,20 @@
 ## Rumeloto_sutaduacissarc                       0.227
 ## Rumeloto_iittenrag                            0.227
 ## Suisrat_sunacnab                              0.217
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#note that in these latter two outputs the rows for species where the function pgls failed to converge would comprise NAs</span>
-</pre></div>
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#note that in these latter two outputs the rows for species where the function pgls failed to converge would comprise NAs
+</code></pre></div>
 </div></div>
 		
 		
 		<p>Full null model comparison to establish the significance of the test predictors as a whole:</p>
-<div class="chunk" id="unnamed-chunk-8"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com">#run null model comprising only the control predictor 'body size':</span>
-<span class="hl std">null</span><span class="hl kwb">=</span><span class="hl kwd">pgls</span><span class="hl std">(brain.size</span><span class="hl opt">~</span><span class="hl std">log.body.size,</span> <span class="hl kwc">data</span><span class="hl std">=test.data,</span> <span class="hl kwc">lambda</span><span class="hl std">=</span><span class="hl str">&quot;ML&quot;</span><span class="hl std">)</span>
-<span class="hl com">#compare null and full model using a an F-test:</span>
-<span class="hl kwd">anova</span><span class="hl std">(null, full,</span> <span class="hl kwc">test</span><span class="hl std">=</span><span class="hl str">&quot;F&quot;</span><span class="hl std">)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## Analysis of Variance Table
+<div class="chunk" id="unnamed-chunk-8"><div class="rcode"><div class="source"><pre class="knitr r"><code>#run null model comprising only the control predictor 'body size':
+null=pgls(brain.size~log.body.size, data=test.data, lambda=&quot;ML&quot;)
+#compare null and full model using a an F-test:
+anova(null, full, test=&quot;F&quot;)
+</code></pre></div>
+
+<div class="output"><pre class="knitr r"><code>## Analysis of Variance Table
 ## pgls: lambda = 1.00, delta = 1.00, kappa = 1.00
 ## 
 ## Model 1: brain.size ~ log.body.size
@@ -987,32 +988,33 @@
 ## 2     92 12.6  4      33.2 60.5 <2e-16 ***
 ## ---
 ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#is clearly significant; the test predictors as a whole have an impact on brain size</span>
-</pre></div>
+</code></pre></div>
+
+<div class="source"><pre class="knitr r"><code>#is clearly significant; the test predictors as a whole have an impact on brain size
+</code></pre></div>
 </div></div>
 		
 		<p>Inference about individual terms:</p>
-<div class="chunk" id="unnamed-chunk-9"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">summary</span><span class="hl std">(full)</span><span class="hl opt">$</span><span class="hl std">coefficients</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##                          Estimate Std. Error t value Pr(>|t|)
+<div class="chunk" id="unnamed-chunk-9"><div class="rcode"><div class="source"><pre class="knitr r"><code>summary(full)$coefficients
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##                          Estimate Std. Error t value Pr(>|t|)
 ## (Intercept)               6.41428    1.98015  3.2393 0.001668
 ## group.size                0.59996    0.04228 14.1916 0.000000
 ## longevity                -0.02835    0.03640 -0.7789 0.438050
 ## log.body.size             5.05064    0.29809 16.9432 0.000000
 ## mating.systemmultiF.uniM -0.06138    0.20222 -0.3035 0.762185
 ## mating.systemuniM.uniF    0.02497    0.21600  0.1156 0.908205
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#reveals the test predictor group size to have a positive and significant impact on brain size, </span>
-<span class="hl com">#and longevity to be non-significant</span>
-<span class="hl com">#furthermore, as expected the control predictor body size has a clearly significant positive impact on brain size.</span>
-<span class="hl com">#The predictor mating system is represented by two dummy variables; to get an overall p-value for this factor</span>
-<span class="hl com">#first run a model lacking mating system but comprising all other terms present in the full model:</span>
-<span class="hl std">red</span><span class="hl kwb">=</span><span class="hl kwd">pgls</span><span class="hl std">(brain.size</span> <span class="hl opt">~</span> <span class="hl std">group.size</span> <span class="hl opt">+</span> <span class="hl std">longevity</span> <span class="hl opt">+</span> <span class="hl std">log.body.size,</span> <span class="hl kwc">data</span><span class="hl std">=test.data,</span> <span class="hl kwc">lambda</span><span class="hl std">=</span><span class="hl str">&quot;ML&quot;</span><span class="hl std">)</span>
-<span class="hl com">#then compare it with the full model using an F-test:</span>
-<span class="hl kwd">anova</span><span class="hl std">(red, full,</span> <span class="hl kwc">test</span><span class="hl std">=</span><span class="hl str">&quot;F&quot;</span><span class="hl std">)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## Analysis of Variance Table
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#reveals the test predictor group size to have a positive and significant impact on brain size, 
+#and longevity to be non-significant
+#furthermore, as expected the control predictor body size has a clearly significant positive impact on brain size.
+#The predictor mating system is represented by two dummy variables; to get an overall p-value for this factor
+#first run a model lacking mating system but comprising all other terms present in the full model:
+red=pgls(brain.size ~ group.size + longevity + log.body.size, data=test.data, lambda=&quot;ML&quot;)
+#then compare it with the full model using an F-test:
+anova(red, full, test=&quot;F&quot;)
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## Analysis of Variance Table
 ## pgls: lambda = 1.00, delta = 1.00, kappa = 1.00
 ## 
 ## Model 1: brain.size ~ group.size + longevity + log.body.size
@@ -1020,19 +1022,19 @@
 ##   Res.Df  RSS Df Sum of Sq    F Pr(>F)
 ## 1     94 12.7                         
 ## 2     92 12.6  2    0.0349 0.13   0.88
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#reveals that mating system has no significant impact on the response</span>
-</pre></div>
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#reveals that mating system has no significant impact on the response
+</code></pre></div>
 </div></div>
 		
 		<p>Dealing further with colliearity</p>
 		<p>Above it appeared that the test predictor home range size and the control predictor longevity were pretty collinear. To explore this issue a little further, one could fit an additional model including both predictors (and also all other terms present in the original model) and also a model in which home range size replaces body size.</p>
-<div class="chunk" id="unnamed-chunk-10"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com">#fit a model with both body size and home range size included:</span>
-<span class="hl std">full.with.hr.bo</span><span class="hl kwb">=</span><span class="hl kwd">pgls</span><span class="hl std">(brain.size</span> <span class="hl opt">~</span> <span class="hl std">group.size</span> <span class="hl opt">+</span> <span class="hl std">longevity</span> <span class="hl opt">+</span> <span class="hl std">log.body.size</span> <span class="hl opt">+</span> <span class="hl std">mating.system</span> <span class="hl opt">+</span> <span class="hl std">hr.size,</span> <span class="hl kwc">data</span><span class="hl std">=test.data,</span> <span class="hl kwc">lambda</span><span class="hl std">=</span><span class="hl str">&quot;ML&quot;</span><span class="hl std">)</span>
-<span class="hl com">#inspect the derived estimates:</span>
-<span class="hl kwd">round</span><span class="hl std">(</span><span class="hl kwd">summary</span><span class="hl std">(full.with.hr.bo)</span><span class="hl opt">$</span><span class="hl std">coefficients,</span> <span class="hl kwc">digits</span><span class="hl std">=</span><span class="hl num">3</span><span class="hl std">)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##                          Estimate Std. Error t value Pr(>|t|)
+<div class="chunk" id="unnamed-chunk-10"><div class="rcode"><div class="source"><pre class="knitr r"><code>#fit a model with both body size and home range size included:
+full.with.hr.bo=pgls(brain.size ~ group.size + longevity + log.body.size + mating.system + hr.size, data=test.data, lambda=&quot;ML&quot;)
+#inspect the derived estimates:
+round(summary(full.with.hr.bo)$coefficients, digits=3)
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##                          Estimate Std. Error t value Pr(>|t|)
 ## (Intercept)                 5.238      2.280   2.297    0.024
 ## group.size                  0.606      0.043  14.213    0.000
 ## longevity                  -0.026      0.036  -0.703    0.484
@@ -1040,38 +1042,38 @@
 ## mating.systemmultiF.uniM   -0.062      0.202  -0.307    0.760
 ## mating.systemuniM.uniF      0.007      0.217   0.032    0.975
 ## hr.size                     0.030      0.029   1.039    0.302
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#and compare them with those obtained for the original full model:</span>
-<span class="hl kwd">round</span><span class="hl std">(</span><span class="hl kwd">summary</span><span class="hl std">(full)</span><span class="hl opt">$</span><span class="hl std">coefficients,</span> <span class="hl kwc">digits</span><span class="hl std">=</span><span class="hl num">3</span><span class="hl std">)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##                          Estimate Std. Error t value Pr(>|t|)
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#and compare them with those obtained for the original full model:
+round(summary(full)$coefficients, digits=3)
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##                          Estimate Std. Error t value Pr(>|t|)
 ## (Intercept)                 6.414      1.980   3.239    0.002
 ## group.size                  0.600      0.042  14.192    0.000
 ## longevity                  -0.028      0.036  -0.779    0.438
 ## log.body.size               5.051      0.298  16.943    0.000
 ## mating.systemmultiF.uniM   -0.061      0.202  -0.304    0.762
 ## mating.systemuniM.uniF      0.025      0.216   0.116    0.908
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#the effect of body size did not change much, and home range size does not seem to have an obvious impact</span>
-<span class="hl com">#fit an additional model including home range but not body size:</span>
-<span class="hl std">full.with.hr</span><span class="hl kwb">=</span><span class="hl kwd">pgls</span><span class="hl std">(brain.size</span> <span class="hl opt">~</span> <span class="hl std">group.size</span> <span class="hl opt">+</span> <span class="hl std">longevity</span> <span class="hl opt">+</span> <span class="hl std">mating.system</span> <span class="hl opt">+</span> <span class="hl std">hr.size,</span> <span class="hl kwc">data</span><span class="hl std">=test.data,</span> <span class="hl kwc">lambda</span><span class="hl std">=</span><span class="hl str">&quot;ML&quot;</span><span class="hl std">)</span>
-<span class="hl com">#inspect the derived estimates:</span>
-<span class="hl kwd">round</span><span class="hl std">(</span><span class="hl kwd">summary</span><span class="hl std">(full.with.hr)</span><span class="hl opt">$</span><span class="hl std">coefficients,</span> <span class="hl kwc">digits</span><span class="hl std">=</span><span class="hl num">3</span><span class="hl std">)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##                          Estimate Std. Error t value Pr(>|t|)
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#the effect of body size did not change much, and home range size does not seem to have an obvious impact
+#fit an additional model including home range but not body size:
+full.with.hr=pgls(brain.size ~ group.size + longevity + mating.system + hr.size, data=test.data, lambda=&quot;ML&quot;)
+#inspect the derived estimates:
+round(summary(full.with.hr)$coefficients, digits=3)
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##                          Estimate Std. Error t value Pr(>|t|)
 ## (Intercept)                -3.171      2.819  -1.125    0.264
 ## group.size                  0.642      0.058  10.999    0.000
 ## longevity                   0.005      0.051   0.097    0.923
 ## mating.systemmultiF.uniM   -0.160      0.316  -0.507    0.613
 ## mating.systemuniM.uniF     -0.103      0.337  -0.306    0.760
 ## hr.size                     0.246      0.024  10.360    0.000
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com">#this latter model reveals home range to have a clear (i.e., significant) positive impact on brain size</span>
-</pre></div>
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>#this latter model reveals home range to have a clear (i.e., significant) positive impact on brain size
+</code></pre></div>
 </div></div>
 		<p>From this last section of code I would conclude that it might well be that home range size and brain size are indeed correlated, but the current data do not allow to reliably tease apart the effects of home range size and body size on brain size.</p>
 		
-<h3><span style="text-decoration: underline;"><strong>References</strong></span></h3>
+<h3><span style="text-decoration: underline;"><strong>References</strong></h3>
 	<ul>
 	<li>Arnold C, Matthews LJ & Nunn CL. 2010. The 10kTrees Website: A New Online Resource for Primate Phylogeny. Evolutionary Anthropology 19, 114-118.</li>
 	<li>Fox J & Weisberg S. 2011. An R Companion to Applied Regression. Second edition. Sage, Thousand Oaks, CA.</li>
