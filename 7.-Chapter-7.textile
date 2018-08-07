@@ -77,17 +77,18 @@
 		<p style="padding-left: 30px;"><code>"MCMCglmm"</code> (Hadfield 2010) </p>
 	
 		<h4>Data</h4>
-		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> 					(<code>"primate_ind.txt"</code>, a tab separated text file), with more than one observation for the 		majority of species, individual-specific data<p>
+		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> 					(<code>"primate_ind.txt"</code>, a tab separated text file), with more than one observation for the majority of species, individual-specific data</p>
 	
 	<h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>
 		<h4>Data input</h4>
-		<p>Import, transform and check individual specific data:<p>
+		<p>Import, transform and check individual specific data:</p>
 	
 <div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.ind = read.table("primate_ind.txt", sep = "\t", header = TRUE)
 data.ind$lg_body = log(data.ind$body)
 data.ind$lg_brain = log(data.ind$brain)
 str(data.ind)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## 'data.frame':	894 obs. of  5 variables:
 ##  $ species : Factor w/ 86 levels "Allenopithecus_nigroviridis",..: 1 2 3 3 3 3 3 3 3 3 ...
 ##  $ body    : num  2920 826 777 2310 4309 ...
@@ -96,10 +97,9 @@ str(data.ind)
 ##  $ lg_brain: num  4.04 3.81 3.75 3.95 3.99 ...
 </code></pre></div>
 </div></div>
-
 	
 		<h4>rptR</h4>
-		<p>May not compatible with the most recent version of <strong>R</strong> (need earlier releases to 		run the scripts below) <p>
+		<p>May not compatible with the most recent version of <strong>R</strong> (need earlier releases to 		run the scripts below) </p>
 <div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><code>library(rptR, quietly = T)
 rpt(data.ind$lg_brain, data.ind$species, datatype = "Gaussian", method = "REML")
 </code></pre></div>
@@ -130,7 +130,7 @@ rpt(data.ind$lg_brain, data.ind$species, datatype = "Gaussian", method = "REML")
 
 		
 		<h4>lme4</h4>
-		<p>To estimate repeatability directly from a mixed model<p>
+		<p>To estimate repeatability directly from a mixed model</p>
 <div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><code>library(lme4, quietly = T)
 mod = lmer(lg_brain ~ 1 + (1 | species), data.ind)
 attr(lme4::VarCorr(mod)$species, "stddev")^2/(attr(lme4::VarCorr(mod)$species, 
@@ -142,7 +142,7 @@ attr(lme4::VarCorr(mod)$species, "stddev")^2/(attr(lme4::VarCorr(mod)$species,
 </code></pre></div>
 </div></div>
 		
-		<p>To obtain P value based on randomization<p>
+		<p>To obtain P value based on randomization</p>
 <div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><code>null = c()
 for (i in 1:1000) {
     species_random = sample(data.ind$species, length(data.ind$species))
@@ -156,7 +156,7 @@ sum(null > 0.05)/length(null)
 </div></div>
 
 		
-		<p>To get 95% confidence intervals based on parametric bootstrap<p>
+		<p>To get 95% confidence intervals based on parametric bootstrap</p>
 <div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code>rvalues <- numeric()
 for (i in 1:1000) {
     y = simulate(mod)
@@ -298,7 +298,7 @@ str(tree)
 		
 		<h4>Data</h4>
 		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> (<code>"primate_spec.txt"</code>, a tab separated text file), species-specific data obtained from the exercises above, includes information on within-species sampling (sample sizes, variances and standard errors</p>
-		<p style="padding-left: 30px;"><strong>phylogeny</strong> (<code>"primate_tree.phy"</code>, in phylip format) is taken from 10kTrees (Arnold et al 2010) and tailored to the data at hand<p>
+		<p style="padding-left: 30px;"><strong>phylogeny</strong> (<code>"primate_tree.phy"</code>, in phylip format) is taken from 10kTrees (Arnold et al 2010) and tailored to the data at hand</p>
 		
 		<h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>		
 		
@@ -419,7 +419,7 @@ legend(x = "bottomright", legend = c(paste("w.ols, AIC = ", round(AIC(w.ols),
 	
 		<h4>Data</h4>
 		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> (<code>"primate_ind.txt"</code>, a tab separated text file), with more than one observation for the majority of species, individual-specific data</p>
-		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> (<code>"primate_spec.txt"</code>, a tab separated text file), species-specific data obtained from the exercises above, includes information on within-species sampling (sample sizes, variances and standard errors<p>
+		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> (<code>"primate_spec.txt"</code>, a tab separated text file), species-specific data obtained from the exercises above, includes information on within-species sampling (sample sizes, variances and standard errors</p>
 		<p style="padding-left: 30px;"><strong>phylogeny</strong> (<code>"primate_tree.phy"</code>, in phylip format) is taken from 10kTrees (Arnold et al 2010) and tailored to the data at hand</p>
 	
 	<h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>
@@ -601,7 +601,7 @@ phylosig(tree, brain, test = T, se = brain_se)
 				
 		<h4>Data</h4>
 		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> (<code>"primate_ind.txt"</code>, a tab separated text file), with more than one observation for the majority of species, individual-specific data</p>
-		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> (<code>"primate_spec.txt"</code>, a tab separated text file), species-specific data obtained from the exercises above, includes information on within-species sampling (sample sizes, variances and standard errors<p>
+		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> (<code>"primate_spec.txt"</code>, a tab separated text file), species-specific data obtained from the exercises above, includes information on within-species sampling (sample sizes, variances and standard errors</p>
 		<p style="padding-left: 30px;"><strong>phylogeny</strong> (<code>"primate_tree.phy"</code>, in phylip format) is taken from 10kTrees (Arnold et al 2010) and tailored to the data at hand</p>
 		
 	<h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>
