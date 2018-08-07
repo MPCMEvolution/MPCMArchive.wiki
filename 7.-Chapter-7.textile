@@ -194,10 +194,11 @@ mean(Rvalue)
 </div></div>
 		
 	<h3><span style="text-decoration: underline;"><strong>References</strong></h3>
-		
-	<ul><li>Bates D, Maechler M, Bolker B (2011) lme4: Linear mixed-effects models using S4 classes. R package version 0.999375-42/r1414.</li>
+	<ul>
+	<li>Bates D, Maechler M, Bolker B (2011) lme4: Linear mixed-effects models using S4 classes. R package version 0.999375-42/r1414.</li>
 	<li>Hadfield JD (2010) MCMC methods for multi-response generalized linear mixed models: the MCMCglmm R package. Journal of Statistical Software 33: 1-22</li>
-	<li>Nakagawa S, Schielzeth H (2010) Repeatability for Gaussian and non-Gaussian data: a practical guide for biologists. Biological Reviews 85: 935-956</li></ul>
+	<li>Nakagawa S, Schielzeth H (2010) Repeatability for Gaussian and non-Gaussian data: a practical guide for biologists. Biological Reviews 85: 935-956</li>
+	</ul>
 
 <hr>
 <h2>2) Data Preparation</h2>
