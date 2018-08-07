@@ -281,7 +281,7 @@ str(tree)
 <div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code>plot(tree, cex = 0.6, no.margin = T)
 </code></pre></div>
 </div><!--<div class="rimage default"><img src="figure/unnamed-chunk-6.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div></div>-->
-!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch4/unnamed-chunk-1.png!
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch7/unnamed-chunk-6.png!
 
 <h3><span style="text-decoration: underline;"><strong>References</strong></h3>
 	<ul>
@@ -398,8 +398,8 @@ legend(x = "bottomright", legend = c(paste("w.ols, AIC = ", round(AIC(w.ols),
     2)), paste("pgls, AIC = ", round(AIC(pgls), 2)), paste("w.pgls, AIC = ",
     round(AIC(w.pgls), 2))), lty = 1, col = c("red", "blue", "green"))
 </code></pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-4.png" title="plot of chunk unnamed-chunk-4" alt="plot of chunk unnamed-chunk-4" class="plot" /></div></div>
-
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-4.png" title="plot of chunk unnamed-chunk-4" alt="plot of chunk unnamed-chunk-4" class="plot" /></div></div>-->
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch7/unnamed-chunk-4.png!
 		
 		<p> The best model is the phylogenetic model that does not consider weights. The weighted model overemphasizes the influence of the difference in sample sizes. Note the high repeatability of both traits, which already indicate that adjusting for unequal sampling is not important.</p>
 		
@@ -458,7 +458,8 @@ legend(x = "bottomright", legend = c(paste("var = ", round(mean(fittedB[21:101,
     (dim(fittedB)[2] - 1)]), 2)), paste("MCRA = ", round(mean(fittedB[21:101,
     3]), 2)), paste("sigma^2 = ", round(mean(fittedB[21:101, 2]), 2))))
 </code></pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-1.png" title="plot of chunk unnamed-chunk-1" alt="plot of chunk unnamed-chunk-1" class="plot" /></div></div>
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-1.png" title="plot of chunk unnamed-chunk-1" alt="plot of chunk unnamed-chunk-1" class="plot" /></div></div>-->
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch7/unnamed-chunk-1.png!
 
 		<p>The cicles are species-specific means as can be calculated from the raw individual-specific data by using their arithemtic means or Bayesian MCMC-based estimates that incorporate phylogenetic constraints. Legend on the bottom right shows the assumed common intraspecific variance, trait value at the root of the phylogeny and evolutionary rate.</p>
 		
@@ -491,7 +492,8 @@ abline(a = 0, b = 1, col = "red")
 legend(x = "bottomright", legend = c(paste("MCRA = ", round(mean(fittedB[21:101,
     3]), 2)), paste("sigma^2 = ", round(mean(fittedB[21:101, 2]), 2))))
 </code></pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-2.png" title="plot of chunk unnamed-chunk-2" alt="plot of chunk unnamed-chunk-2" class="plot" /></div></div>
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-2.png" title="plot of chunk unnamed-chunk-2" alt="plot of chunk unnamed-chunk-2" class="plot" /></div></div>-->
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch7/unnamed-chunk-2.png!
 
 		<p>The cicles are species-specific means as can be calculated from the raw individual-specific data by using their arithemtic means or Bayesian MCMC-based estimates that incorporate phylogenetic constraints. Legend on the bottom right shows trait value at the root of the phylogeny and evolutionary rate. Within-species variance is assumed to be different across species.</p>
 		
