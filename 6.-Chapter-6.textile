@@ -85,7 +85,7 @@
 		
 <h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>
 	<h4>Codes</h4>
-		<p>The data set used as an example throughout is fictitious to avoid confusion with real data (and to have all the properties desired for the purpose of this practical). It consists of a phylogeny comprising 100 taxa. The phylogeny is a real one, in the nexus format, and taken from the primate tree (version 3) of the 10kTrees website (http://10ktrees.fas.harvard.edu/; Arnold et al. 2010). The names are altered, though, to avoid confusion with real data. The traits are fictitious, too.</p>
+		<p>The data set used as an example throughout is fictitious to avoid confusion with real data (and to have all the properties desired for the purpose of this practical). It consists of a phylogeny comprising 100 taxa. The phylogeny is a real one, in the nexus format, and taken from the primate tree (version 3) of the "10kTrees website":http://10ktrees.fas.harvard.edu/ (Arnold et al. 2010). The names are altered, though, to avoid confusion with real data. The traits are fictitious, too.</p>
 		<p>The model aims at investigating the effects of group size, home range size, longevity and mating system on brain size. Body size should be controlled for because of the allometric relation between body size and brain size.</p>
 		<p>Getting started with the phylogenetic tree:</p>
 <div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>#load library ape:
