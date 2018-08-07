@@ -67,6 +67,7 @@
 </style>
 </head>
 <body>
+<hr>
 <h2>1) Repeatability</h2>
 <hr>
 	<h3><span style="text-decoration: underline;"><strong>Sources</strong></span></h3>
@@ -200,8 +201,8 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 	<li>Nakagawa S, Schielzeth H (2010) Repeatability for Gaussian and non-Gaussian data: a practical guide for biologists. Biological Reviews 85: 935-956</li>
 
 </ul>
-<hr>
 
+<hr>
 <h2>2) Data Preparation</h2>
 <hr>
 	<h3><span style="text-decoration: underline;"><strong>Sources</strong></span></h3>
@@ -290,7 +291,7 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 	<li>Paradis E, Claude J, Strimmer K (2004) APE: analyses of phylogenetics and evolution in R language. Bioinformatics 20: 289-290.</li>
 	</ul>
 
-
+<hr>
 <h2>3) Weighted regression</h2>
 <hr>
 	<h3><span style="text-decoration: underline;"><strong>Sources</strong></span></h3>		
@@ -412,7 +413,7 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 	<li>Pinheiro J, Bates D, DebRoy S, Sarkar D, R Development Core Team (2012) nlme: Linear and Nonlinear Mixed Effects Models. R package version 3.1-104.</li>
 	</ul>
 
-
+<hr>
 <h2>4) Fitting univariate evolutionary models with intraspecific varaince to estimate species-specific traits (means and variances), ancestral states, evolutionary rate and phylogenetic signal</h2>
 <hr>
 	<h3><span style="text-decoration: underline;"><strong>Sources</strong></span></h3>
@@ -587,7 +588,7 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 	<li>Revell LJ (2012) Phytools: an R package for phylogenetic comparative biology (and other things). Methods Ecol Evol 3: 217-223.</li>
 	</ul>		
 
-
+<hr>
 <h2>5) Studying correlated evolution in multivariate phylogenetic regression models by incorporating within-species variance</h2>
 <hr>
 	<h3><span style="text-decoration: underline;"><strong>Sources</strong></span></h3>
