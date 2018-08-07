@@ -637,6 +637,7 @@ plot(consensus.tree)
 </div><!--<div class="rimage default"><img src="figure/unnamed-chunk-20.png" title="plot of chunk unnamed-chunk-20" alt="plot of chunk unnamed-chunk-20" class="plot" /></div>-->!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch2/unnamed-chunk-20.png!<div class="rcode">
 <div class="source"><pre class="knitr r"><code>str(consensus.tree)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## List of 3
 ##  $ edge     : int [1:270, 1:2] 149 150 151 152 153 154 155 156 157 158 ...
 ##  $ tip.label: chr [1:148] "Phasianus_colchicus" "Perdix_perdix" "Alectoris_rufa" "Cygnus_columbianus" ...
@@ -644,6 +645,7 @@ plot(consensus.tree)
 ##  - attr(*, "class")= chr "phylo"
 </code></pre></div>
 </div></div>
+
 <p>Note the absence of branch lengths. For more details see discussion on this issue in r-sig.phylo: https://stat.ethz.ch/pipermail/r-sig-phylo/2012-November/002432.html</p>
 
 <h4>Exercise 16: Saving/exporting trees in different formats</h4>
