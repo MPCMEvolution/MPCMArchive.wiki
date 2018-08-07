@@ -280,8 +280,8 @@ str(tree)
 		<p>To plot phylogeny:</p>
 <div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code>plot(tree, cex = 0.6, no.margin = T)
 </code></pre></div>
-</div><div class="rimage default"><img src="figure/unnamed-chunk-6.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div></div>
-
+</div><!--<div class="rimage default"><img src="figure/unnamed-chunk-6.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div></div>-->
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch4/unnamed-chunk-1.png!
 
 <h3><span style="text-decoration: underline;"><strong>References</strong></h3>
 	<ul>
