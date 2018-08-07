@@ -68,12 +68,12 @@
 </head>
 <body>
 <h4>Data</h4>
-		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> (<code>"primate_ind.txt"</code>, a tab separated text file), with more than one observation for the majority of species, individual-specific data</p>
-		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> (<code>"primate_spec.txt"</code>, a tab separated text file), species-specific data obtained from the exercises above, includes information on within-species sampling (sample sizes, variances and standard errors</p>
-		<p style="padding-left: 30px;"><strong>phylogeny</strong> (<code>"primate_tree.phy"</code>, in phylip format) is taken from 10kTrees (Arnold et al 2010) and tailored to the data at hand</p>
+		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> (<code>"primate_ind.txt"</code>, a tab separated text file), with more than one observation for the majority of species, individual-specific data "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch7/primate_ind.txt <i>- right click, Save as...</i></p>
+		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> (<code>"primate_spec.txt"</code>, a tab separated text file), species-specific data obtained from the exercises above, includes information on within-species sampling (sample sizes, variances and standard errors "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch7/primate_spec.txt <i>- right click, Save as...</i></p>
+		<p style="padding-left: 30px;"><strong>phylogeny</strong> (<code>"primate_tree.phy"</code>, in phylip format) is taken from 10kTrees (Arnold et al 2010) and tailored to the data at hand "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch7/primate_tree.phy <i>- right click, Save as...</i></p>
 
 <h4>Function</h4>
-		<p style="padding-left: 30px;"><strong>GLSME function</strong> (<code>"GLSME.R"</code>, source file), GLSME function by K. Bartoszek's</p>
+		<p style="padding-left: 30px;"><strong>GLSME function</strong> (<code>"GLSME.R"</code>, source file), GLSME function by K. Bartoszek "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch7/GLSME.R <i>- right click, Save as...</i></p>
 
 <hr>
 <h2>1) Repeatability</h2>
