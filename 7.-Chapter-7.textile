@@ -83,7 +83,7 @@
 		<h4>Data input</h4>
 		<p>Import, transform and check individual specific data:<p>
 	
-<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.ind = read.table(&quot;primate_ind.txt&quot;, sep = &quot;\t&quot;, header = <span class="hl kwa">TRUE)
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.ind = read.table("primate_ind.txt", sep = "\t", header = TRUE)
 data.ind$lg_body = log(data.ind$body)
 data.ind$lg_brain = log(data.ind$brain)
 str(data.ind)
@@ -101,8 +101,9 @@ str(data.ind)
 		<h4>rptR</h4>
 		<p>May not compatible with the most recent version of <strong>R</strong> (need earlier releases to 		run the scripts below) <p>
 <div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><code>library(rptR, quietly = T)
-rpt(data.ind$lg_brain, data.ind$species, datatype = &quot;Gaussian&quot;, method = &quot;REML&quot;)
+rpt(data.ind$lg_brain, data.ind$species, datatype = "Gaussian", method = "REML")
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## 
 ## Repeatability calculation using the LMM.REML method
 ## 
@@ -113,9 +114,8 @@ rpt(data.ind$lg_brain, data.ind$species, datatype = &quot;Gaussian&quot;, method
 ##      0.001 []
 </code></pre></div>
 </div></div>
-
 		
-<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><code>rpt(data.ind$lg_body, data.ind$species, datatype = &quot;Gaussian&quot;, method = &quot;ANOVA&quot;)
+<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><code>rpt(data.ind$lg_body, data.ind$species, datatype = "Gaussian", method = "ANOVA")
 </code></pre></div>
 <div class="output"><pre class="knitr r"><code>## 
 ## Repeatability calculation using the ANOVA method
@@ -133,23 +133,23 @@ rpt(data.ind$lg_brain, data.ind$species, datatype = &quot;Gaussian&quot;, method
 		<p>To estimate repeatability directly from a mixed model<p>
 <div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><code>library(lme4, quietly = T)
 mod = lmer(lg_brain ~ 1 + (1 | species), data.ind)
-attr(lme4::VarCorr(mod)$species, &quot;stddev&quot;)^2/(attr(lme4::VarCorr(mod)$species, 
-    &quot;stddev&quot;)^2 + attr(lme4::VarCorr(mod), &quot;sc&quot;)^2)
+attr(lme4::VarCorr(mod)$species, "stddev")^2/(attr(lme4::VarCorr(mod)$species, 
+    "stddev")^2 + attr(lme4::VarCorr(mod), "sc")^2)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## (Intercept) 
 ##      0.9854
 </code></pre></div>
 </div></div>
-
 		
 		<p>To obtain P value based on randomization<p>
 <div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><code>null = c()
-<span class="hl kwa">for (i <span class="hl kwa">in 1:1000) {
+for (i in 1:1000) {
     species_random = sample(data.ind$species, length(data.ind$species))
     null[i] = anova(lmer(lg_brain ~ 1 + (1 | species_random), data.ind), mod, 
-        test = &quot;Chisq&quot;)$Pr[2]
+        test = "Chisq")$Pr[2]
 }
-sum(null &gt; 0.05)/length(null)
+sum(null > 0.05)/length(null)
 </code></pre></div>
 <div class="output"><pre class="knitr r"><code>## [1] 0
 </code></pre></div>
@@ -157,24 +157,24 @@ sum(null &gt; 0.05)/length(null)
 
 		
 		<p>To get 95% confidence intervals based on parametric bootstrap<p>
-<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code>rvalues &lt;- numeric()
-<span class="hl kwa">for (i <span class="hl kwa">in 1:1000) {
+<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code>rvalues <- numeric()
+for (i in 1:1000) {
     y = simulate(mod)
-    mboot &lt;- lmer(y[, 1] ~ 1 + (1 | species), data.ind)
-    rvalues[i] = attr(lme4::VarCorr(mboot)$species, &quot;stddev&quot;)^2/(attr(lme4::VarCorr(mboot)$species, 
-        &quot;stddev&quot;)^2 + attr(lme4::VarCorr(mboot), &quot;sc&quot;)^2)
+    mboot <- lmer(y[, 1] ~ 1 + (1 | species), data.ind)
+    rvalues[i] = attr(lme4::VarCorr(mboot)$species, "stddev")^2/(attr(lme4::VarCorr(mboot)$species, 
+        "stddev")^2 + attr(lme4::VarCorr(mboot), "sc")^2)
 }
 quantile(rvalues, c(0.025, 0.975))
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>##   2.5%  97.5% 
 ## 0.9798 0.9891
 </code></pre></div>
 </div></div>
-
 		
 		<h4>MCMCglmm</h4>
 <div class="chunk" id="unnamed-chunk-7"><div class="rcode"><div class="source"><pre class="knitr r"><code>library(MCMCglmm, quietly = T)
-prior &lt;- list(R = list(V = 1, nu = 0.002), G = list(G1 = list(V = 1, nu = 0.002)))
+prior <- list(R = list(V = 1, nu = 0.002), G = list(G1 = list(V = 1, nu = 0.002)))
 mod.mcmc = MCMCglmm(lg_body ~ 1, random = ~species, data = data.ind, prior = prior, 
     verbose = F)
 Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
@@ -187,20 +187,17 @@ mean(Rvalue)
 		
 <div class="chunk" id="unnamed-chunk-8"><div class="rcode"><div class="source"><pre class="knitr r"><code>quantile(Rvalue, c(0.025, 0.975))
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>##   2.5%  97.5% 
 ## 0.8086 0.8896
 </code></pre></div>
 </div></div>
-
 		
 	<h3><span style="text-decoration: underline;"><strong>References</strong></h3>
 		
-	<ul>
-	<li>Bates D, Maechler M, Bolker B (2011) lme4: Linear mixed-effects models using S4 classes. R package version 0.999375-42/r1414.</li>
+	<ul><li>Bates D, Maechler M, Bolker B (2011) lme4: Linear mixed-effects models using S4 classes. R package version 0.999375-42/r1414.</li>
 	<li>Hadfield JD (2010) MCMC methods for multi-response generalized linear mixed models: the MCMCglmm R package. Journal of Statistical Software 33: 1-22</li>
-	<li>Nakagawa S, Schielzeth H (2010) Repeatability for Gaussian and non-Gaussian data: a practical guide for biologists. Biological Reviews 85: 935-956</li>
-
-</ul>
+	<li>Nakagawa S, Schielzeth H (2010) Repeatability for Gaussian and non-Gaussian data: a practical guide for biologists. Biological Reviews 85: 935-956</li></ul>
 
 <hr>
 <h2>2) Data Preparation</h2>
@@ -215,16 +212,16 @@ mean(Rvalue)
 		
 	<h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>
 		<p>To obtain species-specific data (means and variances) from individual-specific data</p>
-<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.ind = read.table(&quot;primate_ind.txt&quot;, sep = &quot;\t&quot;, header = TRUE)
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.ind = read.table("primate_ind.txt", sep = "\t", header = TRUE)
 body_mean = tapply(data.ind$body, data.ind$species, mean)
 brain_mean = tapply(data.ind$brain, data.ind$species, mean)
 body_N = tapply(data.ind$body, data.ind$species, length)
 brain_N = tapply(data.ind$brain, data.ind$species, length)
 body_var = tapply(data.ind$body, data.ind$species, var)
 brain_var = tapply(data.ind$brain, data.ind$species, var)
-se &lt;- <span class="hl kwa">function(x) sqrt(var(x)/length(x))
-body_se &lt;- tapply(data.ind$body, data.ind$species, se)
-brain_se &lt;- tapply(data.ind$brain, data.ind$species, se)
+se <- function(x) sqrt(var(x)/length(x))
+body_se <- tapply(data.ind$body, data.ind$species, se)
+brain_se <- tapply(data.ind$brain, data.ind$species, se)
 </code></pre></div>
 </div></div>
 
@@ -243,16 +240,16 @@ brain_var.adj = (brain_cv.pool * brain_mean)^2
 
 		
 		<p>To log-transform data</p>
+
 <div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><code>lg.body_var.adj = log(body_var.adj/(body_mean^2) + 1)
-<span class="hl com"># note that this gives the same value for all species use the following
-<span class="hl com"># instead:
+# note that this gives the same value for all species use the following
+# instead:
 lg.body_var.adj = log(body_se.adj^2/(body_mean^2) + 1)
 lg.body = log(body_mean) - 0.5 * lg.body_var.adj
 lg.brain_var.adj = log(brain_se.adj^2/(brain_mean^2) + 1)
 lg.brain = log(brain_mean) - 0.5 * lg.brain_var.adj
 </code></pre></div>
 </div></div>
-
 		
 		<p>To create data frame at the species level</p>
 <div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.spec = data.frame(row.names = 1:length(body_mean), species = row.names(body_mean),
@@ -265,9 +262,10 @@ lg.brain = log(brain_mean) - 0.5 * lg.brain_var.adj
 					
 		<p>To import and check phylogeny:</p>
 <div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><code>library(ape)
-tree = read.tree(&quot;primate_tree.phy&quot;)
+tree = read.tree("primate_tree.phy")
 str(tree)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## List of 4
 ##  $ edge       : int [1:170, 1:2] 87 88 89 90 91 92 92 93 94 95 ...
 ##  $ Nnode      : int 85
@@ -277,7 +275,6 @@ str(tree)
 ##  - attr(*, "order")= chr "cladewise"
 </code></pre></div>
 </div></div>
-
 	
 		<p>To plot phylogeny:</p>
 <div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code>plot(tree, cex = 0.6, no.margin = T)
@@ -306,14 +303,14 @@ str(tree)
 		<h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>		
 		
 		<h4>Ordinary least-square models without accounting for phylogeny</h4>
-<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.spec = read.table(&quot;primate_spec.txt&quot;, sep = &quot;\t&quot;, header = TRUE)
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.spec = read.table("primate_spec.txt", sep = "\t", header = TRUE)
 w.ols = lm(lg.brain ~ lg.body, data.spec, weights = brain_N)
 </code></pre></div>
 </div></div>
 
-		<p>or<p>
+		<p>or</p>
 <div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><code>library(nlme, quietly = T)
-w.ols = gls(lg.brain ~ lg.body, weights = ~1/brain_N, data.spec, method = &quot;ML&quot;)
+w.ols = gls(lg.brain ~ lg.body, weights = ~1/brain_N, data.spec, method = "ML")
 summary(w.ols)
 </code></pre></div>
 <div class="output"><pre class="knitr r"><code>## Generalized least squares fit by maximum likelihood
@@ -343,17 +340,17 @@ summary(w.ols)
 ## Degrees of freedom: 86 total; 84 residual
 </code></pre></div>
 </div></div>
-
 		
 		<h4>Phylogenetic least-square models with weights</h4>
+
 <div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><code>library(ape)
-tree = read.tree(&quot;primate_tree.phy&quot;)
-bm.tree &lt;- corBrownian(phy = tree)
-<span class="hl com"># need species as row names:
+tree = read.tree("primate_tree.phy")
+bm.tree <- corBrownian(phy = tree)
+# need species as row names:
 row.names(data.spec) = data.spec$species
-<span class="hl com"># pgls without weight:
+# pgls without weight:
 pgls = gls(lg.brain ~ lg.body, correlation = bm.tree, data.spec)
-<span class="hl com"># pgls with weight:
+# pgls with weight:
 w.pgls = gls(lg.brain ~ lg.body, weights = ~1/brain_N, correlation = bm.tree,
     data.spec)
 summary(w.pgls)
@@ -389,17 +386,16 @@ summary(w.pgls)
 ## Degrees of freedom: 86 total; 84 residual
 </code></pre></div>
 </div></div>
-
 		
 		<h4>Plotting the results</h4>
 <div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><code>plot(data.spec$lg.body, data.spec$lg.brain, pch = 1, cex = 0.6 * sqrt(data.spec$brain_N),
-    xlab = &quot;log(body size)&quot;, ylab = &quot;log(brain size)&quot;)
-abline(w.ols, col = &quot;red&quot;)
-abline(pgls, col = &quot;blue&quot;)
-abline(w.pgls, col = &quot;green&quot;)
-legend(x = &quot;bottomright&quot;, legend = c(paste(&quot;w.ols, AIC = &quot;, round(AIC(w.ols),
-    2)), paste(&quot;pgls, AIC = &quot;, round(AIC(pgls), 2)), paste(&quot;w.pgls, AIC = &quot;,
-    round(AIC(w.pgls), 2))), lty = 1, col = c(&quot;red&quot;, &quot;blue&quot;, &quot;green&quot;))
+    xlab = "log(body size)", ylab = "log(brain size)")
+abline(w.ols, col = "red")
+abline(pgls, col = "blue")
+abline(w.pgls, col = "green")
+legend(x = "bottomright", legend = c(paste("w.ols, AIC = ", round(AIC(w.ols),
+    2)), paste("pgls, AIC = ", round(AIC(pgls), 2)), paste("w.pgls, AIC = ",
+    round(AIC(w.pgls), 2))), lty = 1, col = c("red", "blue", "green"))
 </code></pre></div>
 </div><div class="rimage default"><img src="figure/unnamed-chunk-4.png" title="plot of chunk unnamed-chunk-4" alt="plot of chunk unnamed-chunk-4" class="plot" /></div></div>
 
@@ -429,13 +425,13 @@ legend(x = &quot;bottomright&quot;, legend = c(paste(&quot;w.ols, AIC = &quot;, 
 	<h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>
 		<h4>Estimating species-specific means and variances, ancestral states and evolutionary rates by using Bayesian MCMC</h4>
 		<p>Model assuming common variance</p>
-<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.ind = read.table(&quot;primate_ind.txt&quot;, sep = &quot;\t&quot;, header = TRUE)
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.ind = read.table("primate_ind.txt", sep = "\t", header = TRUE)
 library(ape)
-tree = read.tree(&quot;primate_tree.phy&quot;)
+tree = read.tree("primate_tree.phy")
 brain = c(data.ind$brain)
 names(brain) = data.ind$species
 library(phytools, quietly = T)
-fittedB = fitBayes(tree, brain, ngen = 10000, method = &quot;reduced&quot;)
+fittedB = fitBayes(tree, brain, ngen = 10000, method = "reduced")
 </code></pre></div>
 <div class="message"><pre class="knitr r"><code>## Control parameters (set by user or default):
 </code></pre></div>
@@ -455,11 +451,11 @@ fittedB = fitBayes(tree, brain, ngen = 10000, method = &quot;reduced&quot;)
 </code></pre></div>
 <div class="source"><pre class="knitr r"><code>est.means = colMeans(fittedB[21:101, c(-1, -2, -3, -(dim(fittedB)[2] - 1), -dim(fittedB)[2])])
 art.means = tapply(data.ind$brain, data.ind$species, mean)
-plot(art.means, est.means[names(art.means)], xlab = &quot;Arithmetic means&quot;, ylab = &quot;Bayesian estimates of means&quot;)
-abline(a = 0, b = 1, col = &quot;red&quot;)
-legend(x = &quot;bottomright&quot;, legend = c(paste(&quot;var = &quot;, round(mean(fittedB[21:101,
-    (dim(fittedB)[2] - 1)]), 2)), paste(&quot;MCRA = &quot;, round(mean(fittedB[21:101,
-    3]), 2)), paste(&quot;sigma^2 = &quot;, round(mean(fittedB[21:101, 2]), 2))))
+plot(art.means, est.means[names(art.means)], xlab = "Arithmetic means", ylab = "Bayesian estimates of means")
+abline(a = 0, b = 1, col = "red")
+legend(x = "bottomright", legend = c(paste("var = ", round(mean(fittedB[21:101,
+    (dim(fittedB)[2] - 1)]), 2)), paste("MCRA = ", round(mean(fittedB[21:101,
+    3]), 2)), paste("sigma^2 = ", round(mean(fittedB[21:101, 2]), 2))))
 </code></pre></div>
 </div><div class="rimage default"><img src="figure/unnamed-chunk-1.png" title="plot of chunk unnamed-chunk-1" alt="plot of chunk unnamed-chunk-1" class="plot" /></div></div>
 
@@ -467,10 +463,11 @@ legend(x = &quot;bottomright&quot;, legend = c(paste(&quot;var = &quot;, round(m
 		<p></p>
 		
 		<p>Model assuming heterogeneous variance</p>
-<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><code>fittedB = fitBayes(tree, brain, ngen = 10000, method = &quot;full&quot;)
+<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><code>fittedB = fitBayes(tree, brain, ngen = 10000, method = "full")
 </code></pre></div>
 <div class="message"><pre class="knitr r"><code>## Control parameters (set by user or default):
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## List of 8
 ##  $ sig2   : num 1249
 ##  $ a      : num 93.7
@@ -484,14 +481,15 @@ legend(x = &quot;bottomright&quot;, legend = c(paste(&quot;var = &quot;, round(m
 ##   ..- attr(*, "names")= chr [1:174] "" "" "" "" ...
 ##  $ sample : num 100
 </code></pre></div>
+
 <div class="message"><pre class="knitr r"><code>## Starting MCMC...
 ## Done MCMC.
 </code></pre></div>
 <div class="source"><pre class="knitr r"><code>est.means = colMeans(fittedB[21:101, 4:((dim(fittedB)[2] - 4)/2 + 3)])
-plot(art.means, est.means[names(art.means)], xlab = &quot;Arithmetic means&quot;, ylab = &quot;Bayesian estimates of means&quot;)
-abline(a = 0, b = 1, col = &quot;red&quot;)
-legend(x = &quot;bottomright&quot;, legend = c(paste(&quot;MCRA = &quot;, round(mean(fittedB[21:101,
-    3]), 2)), paste(&quot;sigma^2 = &quot;, round(mean(fittedB[21:101, 2]), 2))))
+plot(art.means, est.means[names(art.means)], xlab = "Arithmetic means", ylab = "Bayesian estimates of means")
+abline(a = 0, b = 1, col = "red")
+legend(x = "bottomright", legend = c(paste("MCRA = ", round(mean(fittedB[21:101,
+    3]), 2)), paste("sigma^2 = ", round(mean(fittedB[21:101, 2]), 2))))
 </code></pre></div>
 </div><div class="rimage default"><img src="figure/unnamed-chunk-2.png" title="plot of chunk unnamed-chunk-2" alt="plot of chunk unnamed-chunk-2" class="plot" /></div></div>
 
@@ -500,11 +498,12 @@ legend(x = &quot;bottomright&quot;, legend = c(paste(&quot;MCRA = &quot;, round(
 <h4>Estimating phylogenetic signal</h4>		
 		<p>Without implementing measurement errors</p>
 		<p>Blomberg's K</p>
-<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.spec = read.table(&quot;primate_spec.txt&quot;, sep = &quot;\t&quot;, header = TRUE)
+<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.spec = read.table("primate_spec.txt", sep = "\t", header = TRUE)
 library(ape)
-tree = read.tree(&quot;primate_tree.phy&quot;)
+tree = read.tree("primate_tree.phy")
 phylosig(tree, brain, test = T)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## $K
 ## [1] 0.3145
 ## 
@@ -512,11 +511,11 @@ phylosig(tree, brain, test = T)
 ## [1] 0.045
 </code></pre></div>
 </div></div>
-
 		
 		<p>Pagel's lambda</p>
-<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><code>phylosig(tree, brain, method = &quot;lambda&quot;, test = T)
+<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><code>phylosig(tree, brain, method = "lambda", test = T)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## $lambda
 ## [1] 1.012
 ## 
@@ -530,7 +529,6 @@ phylosig(tree, brain, test = T)
 ## [1] 7.47e-10
 </code></pre></div>
 </div></div>
-
 		
 		<p>By implementing measurement errors</p>
 		<p>Blomberg' K</p>
@@ -538,6 +536,7 @@ phylosig(tree, brain, test = T)
 names(brain_se) = data.spec$species
 phylosig(tree, brain, test = T, se = brain_se)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## $K
 ## [1] 0.3237
 ## 
@@ -551,11 +550,11 @@ phylosig(tree, brain, test = T, se = brain_se)
 ## [1] -536.6
 </code></pre></div>
 </div></div>
-
 	
-	<p>Pagel's lambda<p>
-<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code>phylosig(tree, brain, method = &quot;lambda&quot;, test = T, se = brain_se)
+	<p>Pagel's lambda</p>
+<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code>phylosig(tree, brain, method = "lambda", test = T, se = brain_se)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## $lambda
 ## [1] 1.012
 ## 
@@ -578,8 +577,6 @@ phylosig(tree, brain, test = T, se = brain_se)
 ## [1] 1.037e-10
 </code></pre></div>
 </div></div>
-
-		
 		
 <h3><span style="text-decoration: underline;"><strong>References</strong></h3>
 	<ul>
@@ -612,12 +609,13 @@ phylosig(tree, brain, test = T, se = brain_se)
 		<p>When measurement error is ignored</p>
 <div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>library(ape)
 library(nlme)
-data.spec = read.table(&quot;primate_spec.txt&quot;, sep = &quot;\t&quot;, header = TRUE)
-tree = read.tree(&quot;primate_tree.phy&quot;)
+data.spec = read.table("primate_spec.txt", sep = "\t", header = TRUE)
+tree = read.tree("primate_tree.phy")
 row.names(data.spec) = data.spec$species
 pgls.nlme = gls(lg.brain ~ lg.body, data.spec, correlation = corBrownian(phy = tree))
 summary(pgls.nlme)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## Generalized least squares fit by REML
 ##   Model: lg.brain ~ lg.body 
 ##   Data: data.spec 
@@ -646,13 +644,13 @@ summary(pgls.nlme)
 ## Degrees of freedom: 86 total; 84 residual
 </code></pre></div>
 </div></div>
-
 		
 		<p>When considering measurement error (on the predictor)</p>
 <div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><code>pglsME.nlme = gls(lg.brain ~ lg.body, data.spec, correlation = corBrownian(phy = tree),
     weights = varFixed(~lg.body_var.adj))
 summary(pglsME.nlme)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## Generalized least squares fit by REML
 ##   Model: lg.brain ~ lg.body 
 ##   Data: data.spec 
@@ -684,7 +682,6 @@ summary(pglsME.nlme)
 ## Degrees of freedom: 86 total; 84 residual
 </code></pre></div>
 </div></div>
-
 		
 		<h4>MERegPHYSIG (outputs from the program)</h4>
 		<p>When measurement error is ignored</p>
@@ -772,13 +769,14 @@ summary(pglsME.nlme)
 		<h4>phytools</h4>
 		<p>When measurement error is ignored</p>
 <div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><code>library(phytools)
-data.spec = read.table(&quot;primate_spec.txt&quot;, sep = &quot;\t&quot;, header = TRUE)
-tree = read.tree(&quot;primate_tree.phy&quot;)
+data.spec = read.table("primate_spec.txt", sep = "\t", header = TRUE)
+tree = read.tree("primate_tree.phy")
 pgls.Ives(tree = tree, X = setNames(data.spec$lg.body, data.spec$species), y = setNames(data.spec$lg.brain,
     data.spec$species), Vx = setNames(rep(0, length(tree$tip)), data.spec$species),
     Vy = setNames(rep(0, length(tree$tip)), data.spec$species), Cxy = setNames(rep(0,
         length(tree$tip)), data.spec$species))
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## $beta
 ## [1] 0.6108 0.3123
 ## 
@@ -802,15 +800,14 @@ pgls.Ives(tree = tree, X = setNames(data.spec$lg.body, data.spec$species), y = s
 </code></pre></div>
 </div></div>
 
-
 <p>The convergence is often sensitive to starting conditions. It may be more straightforward to repeat the above procedure several times (10-100) and select the results with the highest likelihood:</p>
 <div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><code>res = c()
-<span class="hl kwa">for (k <span class="hl kwa">in 1:100) {
+for (k in 1:100) {
     mod = try(pgls.Ives(tree = tree, X = setNames(data.spec$lg.body, data.spec$species),
         y = setNames(data.spec$lg.brain, data.spec$species), Vx = setNames(rep(0,
             length(tree$tip)), data.spec$species), Vy = setNames(rep(0, length(tree$tip)),
             data.spec$species), Cxy = setNames(rep(0, length(tree$tip)), data.spec$species)))
-    <span class="hl kwa">if (class(mod) != &quot;try-error&quot;) {
+    if (class(mod) != "try-error") {
         int = mod$beta[1]
         slope = mod$beta[2]
         lik = mod$logL
@@ -827,16 +824,14 @@ res[which(res[, 6] == max(subset(res, conv == 0)[, 6])), ]
 </code></pre></div>
 </div></div>
 
-
-
 <p> When considering measurement error (on both the response and predictor, but without within-species covariance)</p>
 <div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><code>res = c()
-<span class="hl kwa">for (k <span class="hl kwa">in 1:100) {
+for (k in 1:100) {
     mod = try(pgls.Ives(tree = tree, X = setNames(data.spec$lg.body, data.spec$species),
         y = setNames(data.spec$lg.brain, data.spec$species), Vx = setNames(data.spec$lg.body_var.adj,
             data.spec$species), Vy = setNames(data.spec$lg.brain_var.adj, data.spec$species),
         Cxy = setNames(rep(0, length(tree$tip)), data.spec$species)))
-    <span class="hl kwa">if (class(mod) != &quot;try-error&quot;) {
+    if (class(mod) != "try-error") {
         int = mod$beta[1]
         slope = mod$beta[2]
         lik = mod$logL
@@ -853,18 +848,16 @@ res[which(res[, 6] == max(subset(res, conv == 0)[, 6])), ]
 </code></pre></div>
 </div></div>
 
-
-
 		<h4>GLSME</h4>
 		<p>When both measurement error and phylogeny are ignored (GLS)</p>
-<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code><span class="hl com"># functions are stored in a source file (available from K. Bartoszek's
-<span class="hl com"># website)
-source(&quot;~/Dropbox/comparative book/website/OPMs/chap_7_Garamszegi/GLSME.R&quot;)
-data.spec = read.table(&quot;primate_spec.txt&quot;, sep = &quot;\t&quot;, header = TRUE)
+<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code># functions are stored in a source file (available from K. Bartoszek's
+# website)
+source("~/Dropbox/comparative book/website/OPMs/chap_7_Garamszegi/GLSME.R")
+data.spec = read.table("primate_spec.txt", sep = "\t", header = TRUE)
 row.names(data.spec) = data.spec$species
-tree = read.tree(&quot;primate_tree.phy&quot;)
+tree = read.tree("primate_tree.phy")
 gls.glsme = GLSME(y = data.spec$lg.brain, D = cbind(rep(1, length(data.spec$lg.body)),
-    data.spec$lg.body), Vt = 1, Ve = 0, Vd = list(&quot;F&quot;, &quot;F&quot;), Vu = 0)
+    data.spec$lg.body), Vt = 1, Ve = 0, Vd = list("F", "F"), Vu = 0)
 gls.glsme
 </code></pre></div>
 <div class="output"><pre class="knitr r"><code>## $GLSestimate
@@ -913,17 +906,18 @@ gls.glsme
 ## [1] 0.2561
 </code></pre></div>
 </div></div>
-
 		
 		<p>When measurement error is ignored but phylogeny is accounted for (PGLS)</p>
-<div class="chunk" id="unnamed-chunk-7"><div class="rcode"><div class="source"><pre class="knitr r"><code><span class="hl com"># the order of species in the data should be the same as the order of
-<span class="hl com"># species in the VCV matrix, thus the dataset should be resorted as
-<span class="hl com"># data.spec[tree$tip.label,]!
+
+<div class="chunk" id="unnamed-chunk-7"><div class="rcode"><div class="source"><pre class="knitr r"><code># the order of species in the data should be the same as the order of
+# species in the VCV matrix, thus the dataset should be resorted as
+# data.spec[tree$tip.label,]!
 pgls.glsme = GLSME(y = data.spec[tree$tip.label, ]$lg.brain, D = cbind(rep(1,
     length(data.spec$lg.body)), data.spec[tree$tip.label, ]$lg.body), Vt = vcv(tree),
-    Ve = 0, Vd = list(&quot;F&quot;, &quot;F&quot;), Vu = 0)
+    Ve = 0, Vd = list("F", "F"), Vu = 0)
 pgls.glsme
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## $GLSestimate
 ##       [,1]
 ## [1,] 1.218
@@ -970,22 +964,23 @@ pgls.glsme
 ## [1] 0.009235
 </code></pre></div>
 </div></div>
-
 		
 		<p>When both measurement error and phylogeny are accounted for (considering measurement error (on both the response and predictor, but without within-species covariance) </p>
-<div class="chunk" id="unnamed-chunk-8"><div class="rcode"><div class="source"><pre class="knitr r"><code><span class="hl com"># again, the order of species in the data should be the same as the order of
-<span class="hl com"># species in the VCV matrix, thus the dataset should be resorted as
-<span class="hl com"># data.spec[tree$tip.label,]! in addition, note that when there is a
-<span class="hl com"># measurement error in the predictors, these are treated as 'random effects'
-<span class="hl com"># (as specified by the non zero entry in the Vd matrix), and they will be
-<span class="hl com"># centered on their means by default (it can be switched off by setting
-<span class="hl com"># CenterPredictor=FALSE)
+
+<div class="chunk" id="unnamed-chunk-8"><div class="rcode"><div class="source"><pre class="knitr r"><code># again, the order of species in the data should be the same as the order of
+# species in the VCV matrix, thus the dataset should be resorted as
+# data.spec[tree$tip.label,]! in addition, note that when there is a
+# measurement error in the predictors, these are treated as 'random effects'
+# (as specified by the non zero entry in the Vd matrix), and they will be
+# centered on their means by default (it can be switched off by setting
+# CenterPredictor=FALSE)
 pglsME.glsme = GLSME(y = data.spec[tree$tip.label, ]$lg.brain, D = cbind(rep(1,
     length(data.spec$lg.body)), data.spec[tree$tip.label, ]$lg.body), Vt = vcv(tree),
-    Ve = diag(data.spec[tree$tip.label, ]$lg.brain_var.adj), Vd = list(&quot;F&quot;,
-        vcv(tree)), Vu = list(&quot;F&quot;, diag(data.spec[tree$tip.label, ]$lg.body_var.adj)))
+    Ve = diag(data.spec[tree$tip.label, ]$lg.brain_var.adj), Vd = list("F",
+        vcv(tree)), Vu = list("F", diag(data.spec[tree$tip.label, ]$lg.body_var.adj)))
 pglsME.glsme
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## $GLSestimate
 ##        [,1]
 ## [1,] 3.3610
@@ -1031,59 +1026,66 @@ pglsME.glsme
 ## $ResponseVarianceConstantEstimate
 ## [1] 0.0112
 </code></pre></div>
-<div class="source"><pre class="knitr r"><code><span class="hl com"># as a consequence of centering, the estimated intercept corresponds to
-<span class="hl com"># b0+b1*mean(data.spec$lg.body) from model data.spec$lg.brain =
-<span class="hl com"># b0+b1*mean(data.spec$lg.body) + b1*(data.spec$lg.body-
-<span class="hl com"># mean(data.spec$lg.body)). Therefore, the intercept of interests can be
-<span class="hl com"># obtained as:
+
+<div class="source"><pre class="knitr r"><code># as a consequence of centering, the estimated intercept corresponds to
+# b0+b1*mean(data.spec$lg.body) from model data.spec$lg.brain =
+# b0+b1*mean(data.spec$lg.body) + b1*(data.spec$lg.body-
+# mean(data.spec$lg.body)). Therefore, the intercept of interests can be
+# obtained as:
 pglsME.glsme$BiasCorrectedGLSestimate[1] - pglsME.glsme$BiasCorrectedGLSestimate[2] *
     mean(data.spec$lg.body)
 </code></pre></div>
 <div class="output"><pre class="knitr r"><code>## [1] 0.06225
 </code></pre></div>
-<div class="source"><pre class="knitr r"><code><span class="hl com"># from which, the slope of interest is:
+<div class="source"><pre class="knitr r"><code># from which, the slope of interest is:
 pglsME.glsme$BiasCorrectedGLSestimate[2]
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## [1] 0.4173
 </code></pre></div>
-<div class="source"><pre class="knitr r"><code><span class="hl com"># taking into account estimation error after the bias correction, the slope
-<span class="hl com"># falls within the error range of:
+
+<div class="source"><pre class="knitr r"><code># taking into account estimation error after the bias correction, the slope
+# falls within the error range of:
 slope_range = rbind(pglsME.glsme$BiasCorrectedGLSestimate[2] - pglsME.glsme$errorBiasCorrectedGLSestim[2],
     pglsME.glsme$BiasCorrectedGLSestimate[2] + pglsME.glsme$errorBiasCorrectedGLSestim[2])
 slope_range
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>##        [,1]
 ## [1,] 0.3561
 ## [2,] 0.4784
 </code></pre></div>
-<div class="source"><pre class="knitr r"><code><span class="hl com"># the standard error of the intercept can be computed based on the variance
-<span class="hl com"># of the noncentered intercept estimate (T. Hansen and K. Bartoszek pers.
-<span class="hl com"># comm.):
+
+<div class="source"><pre class="knitr r"><code># the standard error of the intercept can be computed based on the variance
+# of the noncentered intercept estimate (T. Hansen and K. Bartoszek pers.
+# comm.):
 int_var = pglsME.glsme$errorBiasCorrectedGLSestim[1]^2 + pglsME.glsme$errorBiasCorrectedGLSestim[2]^2 *
     mean(data.spec$lg.body)^2
 sqrt(int_var)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## [1] 0.6859
 </code></pre></div>
-<div class="source"><pre class="knitr r"><code><span class="hl com"># from this the error range around the non-centred intercept can be given:
+
+<div class="source"><pre class="knitr r"><code># from this the error range around the non-centred intercept can be given:
 intercept_range = rbind(pglsME.glsme$BiasCorrectedGLSestimate[1] - pglsME.glsme$BiasCorrectedGLSestimate[2] *
     mean(data.spec$lg.body) - sqrt(int_var), pglsME.glsme$BiasCorrectedGLSestimate[1] -
     pglsME.glsme$BiasCorrectedGLSestimate[2] * mean(data.spec$lg.body) + sqrt(int_var))
 intercept_range
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>##         [,1]
 ## [1,] -0.6237
 ## [2,]  0.7481
 </code></pre></div>
 </div></div>
-
 		
 		<h4>MCMCglmm</h4>
 		<p> To prepare the dataset, we need to generate a column named 'animal'</p>
 <div class="chunk" id="unnamed-chunk-9"><div class="rcode"><div class="source"><pre class="knitr r"><code>library(MCMCglmm)
-data.spec = read.table(&quot;primate_spec.txt&quot;, sep = &quot;\t&quot;, header = TRUE)
-data.ind = read.table(&quot;primate_ind.txt&quot;, sep = &quot;\t&quot;, header = TRUE)
-tree = read.tree(&quot;primate_tree.phy&quot;)
+data.spec = read.table("primate_spec.txt", sep = "\t", header = TRUE)
+data.ind = read.table("primate_ind.txt", sep = "\t", header = TRUE)
+tree = read.tree("primate_tree.phy")
 data.spec$animal = data.spec$species
 data.ind$animal = data.ind$species
 </code></pre></div>
@@ -1091,11 +1093,12 @@ data.ind$animal = data.ind$species
 
 		
 		<p>When measurement error is ignored, and species-specific data are used (equivalent with PGLS)</p>
-<div class="chunk" id="unnamed-chunk-10"><div class="rcode"><div class="source"><pre class="knitr r"><code>prior &lt;- list(R = list(V = 1, nu = 0.002), G = list(G1 = list(V = 1, nu = 0.002)))
+<div class="chunk" id="unnamed-chunk-10"><div class="rcode"><div class="source"><pre class="knitr r"><code>prior <- list(R = list(V = 1, nu = 0.002), G = list(G1 = list(V = 1, nu = 0.002)))
 mcmc = MCMCglmm(lg.brain ~ lg.body, random = ~animal, data = data.spec, pedigree = tree,
-    prior = prior, verbose = F, family = &quot;gaussian&quot;, nodes = &quot;TIPS&quot;)
+    prior = prior, verbose = F, family = "gaussian", nodes = "TIPS")
 summary(mcmc)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## 
 ##  Iterations = 3001:12991
 ##  Thinning interval  = 10
@@ -1122,31 +1125,32 @@ summary(mcmc)
 ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 </code></pre></div>
 </div></div>
-
 		
 		<p>When measurement error is considered on the predictor variable, and individual-specific data are used (phylogenetic mixed model)</p>
-<div class="chunk" id="unnamed-chunk-11"><div class="rcode"><div class="source"><pre class="knitr r"><code><span class="hl com"># we need within-subject centering to do this (van de Pol and Wright 2009),
-<span class="hl com"># the approprate data transformation:
+
+<div class="chunk" id="unnamed-chunk-11"><div class="rcode"><div class="source"><pre class="knitr r"><code># we need within-subject centering to do this (van de Pol and Wright 2009),
+# the approprate data transformation:
 data.ind$lg.body = log(data.ind$body)
 data.ind$lg.brain = log(data.ind$brain)
 means = tapply(X = data.ind$lg.body, INDEX = data.ind$species, FUN = mean)
 N = tapply(X = data.ind$lg.body, INDEX = data.ind$species, FUN = length)
 mean.vector = vector()
-<span class="hl kwa">for (k <span class="hl kwa">in 1:length(means)) {
+for (k in 1:length(means)) {
     mean.set = rep(means[k], N[k])
     mean.vector = rbind(mean.vector, as.data.frame(mean.set))
 }
 data.ind$body_av = mean.vector[, 1]
-data.ind$body_centr &lt;- data.ind$lg.body - data.ind$body_av
+data.ind$body_centr <- data.ind$lg.body - data.ind$body_av
 
-<span class="hl com"># the model based on individual-specific data
+# the model based on individual-specific data
 prior2 = list(G = list(G1 = list(V = 1, nu = 0.02), G2 = list(V = 1, nu = 0.02)),
     R = list(V = 1, nu = 0.02))
 mcmc.ind.centr = MCMCglmm(lg.brain ~ body_centr + body_av, random = ~animal +
     species, data = data.ind, pedigree = tree, prior = prior2, verbose = F,
-    family = &quot;gaussian&quot;, nodes = &quot;TIPS&quot;)
+    family = "gaussian", nodes = "TIPS")
 summary(mcmc.ind.centr)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## 
 ##  Iterations = 3001:12991
 ##  Thinning interval  = 10
@@ -1179,7 +1183,6 @@ summary(mcmc.ind.centr)
 ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 </code></pre></div>
 </div></div>
-
 		<p>The slope for 'body_av' that gives the interspecific slope that is controlled for phylogeny and within-species variance in body mass (predictor).</p>
 		<p>See more exercises with <code>"MCMCglmm"</code> in the OPM for chapter 11</p>
 		
