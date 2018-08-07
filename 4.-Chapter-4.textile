@@ -1,3 +1,5 @@
+<h1>Chapter 4 – Graphical Methods for Visualizing Comparative Data on Phylogenies</h1>
+<hr>
 <!--DOCTYPE html-->
 <html>
 <head>
@@ -202,8 +204,6 @@ hr {
 </head>
 
 <body>
-<h1>Chapter 4 – Graphical Methods for Visualizing Comparative Data on Phylogenies</h1>
-<hr>
 <!-- knit2html("Figures.Rmd","Figures.html") -->
 
 <h2><span style="text-decoration: underline;"><strong>Sources</strong></span></h2>
