@@ -1,3 +1,5 @@
+<h1>Chapter 6 – Statistical Issues and Assumptions of Phylogenetic Generalized Least Squares</h1>
+<hr>
 <!--DOCTYPE html-->
 <html>
 <html lang="en-US" prefix="og: http://ogp.me/ns#">
@@ -68,7 +70,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<!--<title>Chapter 6: Statistical Issues and Assumptions of Phylogenetic Generalised Least Squares - Book MPCM Evolution 2014</title>-->
 <body>
-<h1>Chapter 6 – Statistical Issues and Assumptions of Phylogenetic Generalized Least Squares</h1><hr><h3><span style="text-decoration: underline;"><strong>Sources</strong></span></h3>
+<h3><span style="text-decoration: underline;"><strong>Sources</strong></span></h3>
 	<h4>R packages</h4>
 		<p style="padding-left: 30px;"><code>"ape"</code> (Paradis et al. 2004) </p>
 		<p style="padding-left: 30px;"><code>"car"</code> (Fox & Weisberg 2011) </p>
