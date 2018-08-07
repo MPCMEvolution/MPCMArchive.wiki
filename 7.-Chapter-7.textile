@@ -67,6 +67,14 @@
 </style>
 </head>
 <body>
+<h4>Data</h4>
+		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> (<code>"primate_ind.txt"</code>, a tab separated text file), with more than one observation for the majority of species, individual-specific data</p>
+		<p style="padding-left: 30px;"><strong>brain size and body size on primates</strong> (<code>"primate_spec.txt"</code>, a tab separated text file), species-specific data obtained from the exercises above, includes information on within-species sampling (sample sizes, variances and standard errors</p>
+		<p style="padding-left: 30px;"><strong>phylogeny</strong> (<code>"primate_tree.phy"</code>, in phylip format) is taken from 10kTrees (Arnold et al 2010) and tailored to the data at hand</p>
+
+<h4>Function</h4>
+		<p style="padding-left: 30px;"><strong>GLSME function</strong> (<code>"GLSME.R"</code>, source file), GLSME function by K. Bartoszek's</p>
+
 <hr>
 <h2>1) Repeatability</h2>
 <hr>
@@ -853,7 +861,7 @@ res[which(res[, 6] == max(subset(res, conv == 0)[, 6])), ]
 		<p>When both measurement error and phylogeny are ignored (GLS)</p>
 <div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code># functions are stored in a source file (available from K. Bartoszek's
 # website)
-source("~/Dropbox/comparative book/website/OPMs/chap_7_Garamszegi/GLSME.R")
+source("GLSME.R")
 data.spec = read.table("primate_spec.txt", sep = "\t", header = TRUE)
 row.names(data.spec) = data.spec$species
 tree = read.tree("primate_tree.phy")
