@@ -83,27 +83,27 @@
 		<h4>Data input</h4>
 		<p>Import, transform and check individual specific data:<p>
 	
-<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r">data.ind = <span class="hl kwd">read.table</span>(<span class="hl str">&quot;primate_ind.txt&quot;</span>, sep = <span class="hl str">&quot;\t&quot;</span>, header = <span class="hl kwa">TRUE</span>)
-data.ind$lg_body = <span class="hl kwd">log</span>(data.ind$body)
-data.ind$lg_brain = <span class="hl kwd">log</span>(data.ind$brain)
-<span class="hl kwd">str</span>(data.ind)
-</pre></div>
-<div class="output"><pre class="knitr r">## 'data.frame':	894 obs. of  5 variables:
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.ind = read.table</span>(&quot;primate_ind.txt&quot;</span>, sep = &quot;\t&quot;</span>, header = <span class="hl kwa">TRUE</span>)
+data.ind$lg_body = log</span>(data.ind$body)
+data.ind$lg_brain = log</span>(data.ind$brain)
+str</span>(data.ind)
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## 'data.frame':	894 obs. of  5 variables:
 ##  $ species : Factor w/ 86 levels "Allenopithecus_nigroviridis",..: 1 2 3 3 3 3 3 3 3 3 ...
 ##  $ body    : num  2920 826 777 2310 4309 ...
 ##  $ brain   : num  57 45 42.5 52 54.2 ...
 ##  $ lg_body : num  7.98 6.72 6.66 7.75 8.37 ...
 ##  $ lg_brain: num  4.04 3.81 3.75 3.95 3.99 ...
-</pre></div>
+</code></pre></div>
 </div></div>
 
 	
 		<h4>rptR</h4>
 		<p>May not compatible with the most recent version of <strong>R</strong> (need earlier releases to 		run the scripts below) <p>
-<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">library</span>(rptR, quietly = T)
-<span class="hl kwd">rpt</span>(data.ind$lg_brain, data.ind$species, datatype = <span class="hl str">&quot;Gaussian&quot;</span>, method = <span class="hl str">&quot;REML&quot;</span>)
-</pre></div>
-<div class="output"><pre class="knitr r">## 
+<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><code>library</span>(rptR, quietly = T)
+rpt</span>(data.ind$lg_brain, data.ind$species, datatype = &quot;Gaussian&quot;</span>, method = &quot;REML&quot;</span>)
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## 
 ## Repeatability calculation using the LMM.REML method
 ## 
 ## R  = 0.985
@@ -111,13 +111,13 @@ data.ind$lg_brain = <span class="hl kwd">log</span>(data.ind$brain)
 ## CI = [0.979, 0.989]
 ## P  = 0 []
 ##      0.001 []
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
-<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">rpt</span>(data.ind$lg_body, data.ind$species, datatype = <span class="hl str">&quot;Gaussian&quot;</span>, method = <span class="hl str">&quot;ANOVA&quot;</span>)
-</pre></div>
-<div class="output"><pre class="knitr r">## 
+<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><code>rpt</span>(data.ind$lg_body, data.ind$species, datatype = &quot;Gaussian&quot;</span>, method = &quot;ANOVA&quot;</span>)
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## 
 ## Repeatability calculation using the ANOVA method
 ## 
 ## R  = 0.884
@@ -125,71 +125,71 @@ data.ind$lg_brain = <span class="hl kwd">log</span>(data.ind$brain)
 ## CI = [0.851, 0.917]
 ## P  = 0 []
 ##      0.001 []
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
 		<h4>lme4</h4>
 		<p>To estimate repeatability directly from a mixed model<p>
-<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">library</span>(lme4, quietly = T)
-mod = <span class="hl kwd">lmer</span>(lg_brain ~ 1 + (1 | species), data.ind)
-<span class="hl kwd">attr</span>(lme4::<span class="hl kwd">VarCorr</span>(mod)$species, <span class="hl str">&quot;stddev&quot;</span>)^2/(<span class="hl kwd">attr</span>(lme4::<span class="hl kwd">VarCorr</span>(mod)$species, 
-    <span class="hl str">&quot;stddev&quot;</span>)^2 + <span class="hl kwd">attr</span>(lme4::<span class="hl kwd">VarCorr</span>(mod), <span class="hl str">&quot;sc&quot;</span>)^2)
-</pre></div>
-<div class="output"><pre class="knitr r">## (Intercept) 
+<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><code>library</span>(lme4, quietly = T)
+mod = lmer</span>(lg_brain ~ 1 + (1 | species), data.ind)
+attr</span>(lme4::VarCorr</span>(mod)$species, &quot;stddev&quot;</span>)^2/(attr</span>(lme4::VarCorr</span>(mod)$species, 
+    &quot;stddev&quot;</span>)^2 + attr</span>(lme4::VarCorr</span>(mod), &quot;sc&quot;</span>)^2)
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## (Intercept) 
 ##      0.9854
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
 		<p>To obtain P value based on randomization<p>
-<div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r">null = <span class="hl kwd">c</span>()
-<span class="hl kwd"><span class="hl kwa">for</span></span> (i <span class="hl kwa">in</span> 1:1000) {
-    species_random = <span class="hl kwd">sample</span>(data.ind$species, <span class="hl kwd">length</span>(data.ind$species))
-    null[i] = <span class="hl kwd">anova</span>(<span class="hl kwd">lmer</span>(lg_brain ~ 1 + (1 | species_random), data.ind), mod, 
-        test = <span class="hl str">&quot;Chisq&quot;</span>)$Pr[2]
+<div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><code>null = c</span>()
+<span class="hl kwa">for</span></span> (i <span class="hl kwa">in</span> 1:1000) {
+    species_random = sample</span>(data.ind$species, length</span>(data.ind$species))
+    null[i] = anova</span>(lmer</span>(lg_brain ~ 1 + (1 | species_random), data.ind), mod, 
+        test = &quot;Chisq&quot;</span>)$Pr[2]
 }
-<span class="hl kwd">sum</span>(null &gt; 0.05)/<span class="hl kwd">length</span>(null)
-</pre></div>
-<div class="output"><pre class="knitr r">## [1] 0
-</pre></div>
+sum</span>(null &gt; 0.05)/length</span>(null)
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## [1] 0
+</code></pre></div>
 </div></div>
 
 		
 		<p>To get 95% confidence intervals based on parametric bootstrap<p>
-<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r">rvalues &lt;- <span class="hl kwd">numeric</span>()
-<span class="hl kwd"><span class="hl kwa">for</span></span> (i <span class="hl kwa">in</span> 1:1000) {
-    y = <span class="hl kwd">simulate</span>(mod)
-    mboot &lt;- <span class="hl kwd">lmer</span>(y[, 1] ~ 1 + (1 | species), data.ind)
-    rvalues[i] = <span class="hl kwd">attr</span>(lme4::<span class="hl kwd">VarCorr</span>(mboot)$species, <span class="hl str">&quot;stddev&quot;</span>)^2/(<span class="hl kwd">attr</span>(lme4::<span class="hl kwd">VarCorr</span>(mboot)$species, 
-        <span class="hl str">&quot;stddev&quot;</span>)^2 + <span class="hl kwd">attr</span>(lme4::<span class="hl kwd">VarCorr</span>(mboot), <span class="hl str">&quot;sc&quot;</span>)^2)
+<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code>rvalues &lt;- numeric</span>()
+<span class="hl kwa">for</span></span> (i <span class="hl kwa">in</span> 1:1000) {
+    y = simulate</span>(mod)
+    mboot &lt;- lmer</span>(y[, 1] ~ 1 + (1 | species), data.ind)
+    rvalues[i] = attr</span>(lme4::VarCorr</span>(mboot)$species, &quot;stddev&quot;</span>)^2/(attr</span>(lme4::VarCorr</span>(mboot)$species, 
+        &quot;stddev&quot;</span>)^2 + attr</span>(lme4::VarCorr</span>(mboot), &quot;sc&quot;</span>)^2)
 }
-<span class="hl kwd">quantile</span>(rvalues, <span class="hl kwd">c</span>(0.025, 0.975))
-</pre></div>
-<div class="output"><pre class="knitr r">##   2.5%  97.5% 
+quantile</span>(rvalues, c</span>(0.025, 0.975))
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##   2.5%  97.5% 
 ## 0.9798 0.9891
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
 		<h4>MCMCglmm</h4>
-<div class="chunk" id="unnamed-chunk-7"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">library</span>(MCMCglmm, quietly = T)
-prior &lt;- <span class="hl kwd">list</span>(R = <span class="hl kwd">list</span>(V = 1, nu = 0.002), G = <span class="hl kwd">list</span>(G1 = <span class="hl kwd">list</span>(V = 1, nu = 0.002)))
-mod.mcmc = <span class="hl kwd">MCMCglmm</span>(lg_body ~ 1, random = ~species, data = data.ind, prior = prior, 
+<div class="chunk" id="unnamed-chunk-7"><div class="rcode"><div class="source"><pre class="knitr r"><code>library</span>(MCMCglmm, quietly = T)
+prior &lt;- list</span>(R = list</span>(V = 1, nu = 0.002), G = list</span>(G1 = list</span>(V = 1, nu = 0.002)))
+mod.mcmc = MCMCglmm</span>(lg_body ~ 1, random = ~species, data = data.ind, prior = prior, 
     verbose = F)
 Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
-<span class="hl kwd">mean</span>(Rvalue)
-</pre></div>
-<div class="output"><pre class="knitr r">## [1] 0.8513
-</pre></div>
+mean</span>(Rvalue)
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## [1] 0.8513
+</code></pre></div>
 </div></div>
 
 		
-<div class="chunk" id="unnamed-chunk-8"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">quantile</span>(Rvalue, <span class="hl kwd">c</span>(0.025, 0.975))
-</pre></div>
-<div class="output"><pre class="knitr r">##   2.5%  97.5% 
+<div class="chunk" id="unnamed-chunk-8"><div class="rcode"><div class="source"><pre class="knitr r"><code>quantile</span>(Rvalue, c</span>(0.025, 0.975))
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##   2.5%  97.5% 
 ## 0.8086 0.8896
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
@@ -215,73 +215,73 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 		
 	<h3><span style="text-decoration: underline;"><strong>Codes</strong></span></h3>
 		<p>To obtain species-specific data (means and variances) from individual-specific data</p>
-<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">data.ind</span> <span class="hl kwb">=</span> <span class="hl kwd">read.table</span><span class="hl std">(</span><span class="hl str">&quot;primate_ind.txt&quot;</span><span class="hl std">,</span> <span class="hl kwc">sep</span> <span class="hl std">=</span> <span class="hl str">&quot;\t&quot;</span><span class="hl std">,</span> <span class="hl kwc">header</span> <span class="hl std">=</span> <span class="hl num">TRUE</span><span class="hl std">)</span>
-<span class="hl std">body_mean</span> <span class="hl kwb">=</span> <span class="hl kwd">tapply</span><span class="hl std">(data.ind</span><span class="hl opt">$</span><span class="hl std">body, data.ind</span><span class="hl opt">$</span><span class="hl std">species, mean)</span>
-<span class="hl std">brain_mean</span> <span class="hl kwb">=</span> <span class="hl kwd">tapply</span><span class="hl std">(data.ind</span><span class="hl opt">$</span><span class="hl std">brain, data.ind</span><span class="hl opt">$</span><span class="hl std">species, mean)</span>
-<span class="hl std">body_N</span> <span class="hl kwb">=</span> <span class="hl kwd">tapply</span><span class="hl std">(data.ind</span><span class="hl opt">$</span><span class="hl std">body, data.ind</span><span class="hl opt">$</span><span class="hl std">species, length)</span>
-<span class="hl std">brain_N</span> <span class="hl kwb">=</span> <span class="hl kwd">tapply</span><span class="hl std">(data.ind</span><span class="hl opt">$</span><span class="hl std">brain, data.ind</span><span class="hl opt">$</span><span class="hl std">species, length)</span>
-<span class="hl std">body_var</span> <span class="hl kwb">=</span> <span class="hl kwd">tapply</span><span class="hl std">(data.ind</span><span class="hl opt">$</span><span class="hl std">body, data.ind</span><span class="hl opt">$</span><span class="hl std">species, var)</span>
-<span class="hl std">brain_var</span> <span class="hl kwb">=</span> <span class="hl kwd">tapply</span><span class="hl std">(data.ind</span><span class="hl opt">$</span><span class="hl std">brain, data.ind</span><span class="hl opt">$</span><span class="hl std">species, var)</span>
-<span class="hl std">se</span> <span class="hl kwb">&lt;-</span> <span class="hl kwa">function</span><span class="hl std">(</span><span class="hl kwc">x</span><span class="hl std">)</span> <span class="hl kwd">sqrt</span><span class="hl std">(</span><span class="hl kwd">var</span><span class="hl std">(x)</span><span class="hl opt">/</span><span class="hl kwd">length</span><span class="hl std">(x))</span>
-<span class="hl std">body_se</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">tapply</span><span class="hl std">(data.ind</span><span class="hl opt">$</span><span class="hl std">body, data.ind</span><span class="hl opt">$</span><span class="hl std">species, se)</span>
-<span class="hl std">brain_se</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">tapply</span><span class="hl std">(data.ind</span><span class="hl opt">$</span><span class="hl std">brain, data.ind</span><span class="hl opt">$</span><span class="hl std">species, se)</span>
-</pre></div>
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.ind</span> =</span> read.table</span>(</span>&quot;primate_ind.txt&quot;</span>,</span> sep</span> =</span> &quot;\t&quot;</span>,</span> header</span> =</span> TRUE</span>)</span>
+body_mean</span> =</span> tapply</span>(data.ind</span>$</span>body, data.ind</span>$</span>species, mean)</span>
+brain_mean</span> =</span> tapply</span>(data.ind</span>$</span>brain, data.ind</span>$</span>species, mean)</span>
+body_N</span> =</span> tapply</span>(data.ind</span>$</span>body, data.ind</span>$</span>species, length)</span>
+brain_N</span> =</span> tapply</span>(data.ind</span>$</span>brain, data.ind</span>$</span>species, length)</span>
+body_var</span> =</span> tapply</span>(data.ind</span>$</span>body, data.ind</span>$</span>species, var)</span>
+brain_var</span> =</span> tapply</span>(data.ind</span>$</span>brain, data.ind</span>$</span>species, var)</span>
+se</span> &lt;-</span> <span class="hl kwa">function</span>(</span>x</span>)</span> sqrt</span>(</span>var</span>(x)</span>/</span>length</span>(x))</span>
+body_se</span> &lt;-</span> tapply</span>(data.ind</span>$</span>body, data.ind</span>$</span>species, se)</span>
+brain_se</span> &lt;-</span> tapply</span>(data.ind</span>$</span>brain, data.ind</span>$</span>species, se)</span>
+</code></pre></div>
 </div></div>
 
 		
 		<p>To calculate measurement errors based on pooled CV</p>
-<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">body_cv</span> <span class="hl kwb">=</span> <span class="hl kwd">sqrt</span><span class="hl std">(body_var)</span><span class="hl opt">/</span><span class="hl std">body_mean</span>
-<span class="hl std">body_cv.pool</span> <span class="hl kwb">=</span> <span class="hl kwd">sum</span><span class="hl std">(body_cv</span> <span class="hl opt">*</span> <span class="hl std">body_N,</span> <span class="hl kwc">na.rm</span> <span class="hl std">= T)</span><span class="hl opt">/</span><span class="hl kwd">sum</span><span class="hl std">(body_N,</span> <span class="hl kwc">na.rm</span> <span class="hl std">= T)</span>
-<span class="hl std">body_se.adj</span> <span class="hl kwb">=</span> <span class="hl std">(body_cv.pool</span> <span class="hl opt">*</span> <span class="hl std">body_mean)</span><span class="hl opt">/</span><span class="hl kwd">sqrt</span><span class="hl std">(body_N)</span>
-<span class="hl std">body_var.adj</span> <span class="hl kwb">=</span> <span class="hl std">(body_cv.pool</span> <span class="hl opt">*</span> <span class="hl std">body_mean)</span><span class="hl opt">^</span><span class="hl num">2</span>
-<span class="hl std">brain_cv</span> <span class="hl kwb">=</span> <span class="hl kwd">sqrt</span><span class="hl std">(brain_var)</span><span class="hl opt">/</span><span class="hl std">brain_mean</span>
-<span class="hl std">brain_cv.pool</span> <span class="hl kwb">=</span> <span class="hl kwd">sum</span><span class="hl std">(brain_cv</span> <span class="hl opt">*</span> <span class="hl std">brain_N,</span> <span class="hl kwc">na.rm</span> <span class="hl std">= T)</span><span class="hl opt">/</span><span class="hl kwd">sum</span><span class="hl std">(brain_N,</span> <span class="hl kwc">na.rm</span> <span class="hl std">= T)</span>
-<span class="hl std">brain_se.adj</span> <span class="hl kwb">=</span> <span class="hl std">(brain_cv.pool</span> <span class="hl opt">*</span> <span class="hl std">brain_mean)</span><span class="hl opt">/</span><span class="hl kwd">sqrt</span><span class="hl std">(brain_N)</span>
-<span class="hl std">brain_var.adj</span> <span class="hl kwb">=</span> <span class="hl std">(brain_cv.pool</span> <span class="hl opt">*</span> <span class="hl std">brain_mean)</span><span class="hl opt">^</span><span class="hl num">2</span>
-</pre></div>
+<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><code>body_cv</span> =</span> sqrt</span>(body_var)</span>/</span>body_mean</span>
+body_cv.pool</span> =</span> sum</span>(body_cv</span> *</span> body_N,</span> na.rm</span> = T)</span>/</span>sum</span>(body_N,</span> na.rm</span> = T)</span>
+body_se.adj</span> =</span> (body_cv.pool</span> *</span> body_mean)</span>/</span>sqrt</span>(body_N)</span>
+body_var.adj</span> =</span> (body_cv.pool</span> *</span> body_mean)</span>^</span>2</span>
+brain_cv</span> =</span> sqrt</span>(brain_var)</span>/</span>brain_mean</span>
+brain_cv.pool</span> =</span> sum</span>(brain_cv</span> *</span> brain_N,</span> na.rm</span> = T)</span>/</span>sum</span>(brain_N,</span> na.rm</span> = T)</span>
+brain_se.adj</span> =</span> (brain_cv.pool</span> *</span> brain_mean)</span>/</span>sqrt</span>(brain_N)</span>
+brain_var.adj</span> =</span> (brain_cv.pool</span> *</span> brain_mean)</span>^</span>2</span>
+</code></pre></div>
 </div></div>
 
 		
 		<p>To log-transform data</p>
-<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">lg.body_var.adj</span> <span class="hl kwb">=</span> <span class="hl kwd">log</span><span class="hl std">(body_var.adj</span><span class="hl opt">/</span><span class="hl std">(body_mean</span><span class="hl opt">^</span><span class="hl num">2</span><span class="hl std">)</span> <span class="hl opt">+</span> <span class="hl num">1</span><span class="hl std">)</span>
+<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><code>lg.body_var.adj</span> =</span> log</span>(body_var.adj</span>/</span>(body_mean</span>^</span>2</span>)</span> +</span> 1</span>)</span>
 <span class="hl com"># note that this gives the same value for all species use the following</span>
 <span class="hl com"># instead:</span>
-<span class="hl std">lg.body_var.adj</span> <span class="hl kwb">=</span> <span class="hl kwd">log</span><span class="hl std">(body_se.adj</span><span class="hl opt">^</span><span class="hl num">2</span><span class="hl opt">/</span><span class="hl std">(body_mean</span><span class="hl opt">^</span><span class="hl num">2</span><span class="hl std">)</span> <span class="hl opt">+</span> <span class="hl num">1</span><span class="hl std">)</span>
-<span class="hl std">lg.body</span> <span class="hl kwb">=</span> <span class="hl kwd">log</span><span class="hl std">(body_mean)</span> <span class="hl opt">-</span> <span class="hl num">0.5</span> <span class="hl opt">*</span> <span class="hl std">lg.body_var.adj</span>
-<span class="hl std">lg.brain_var.adj</span> <span class="hl kwb">=</span> <span class="hl kwd">log</span><span class="hl std">(brain_se.adj</span><span class="hl opt">^</span><span class="hl num">2</span><span class="hl opt">/</span><span class="hl std">(brain_mean</span><span class="hl opt">^</span><span class="hl num">2</span><span class="hl std">)</span> <span class="hl opt">+</span> <span class="hl num">1</span><span class="hl std">)</span>
-<span class="hl std">lg.brain</span> <span class="hl kwb">=</span> <span class="hl kwd">log</span><span class="hl std">(brain_mean)</span> <span class="hl opt">-</span> <span class="hl num">0.5</span> <span class="hl opt">*</span> <span class="hl std">lg.brain_var.adj</span>
-</pre></div>
+lg.body_var.adj</span> =</span> log</span>(body_se.adj</span>^</span>2</span>/</span>(body_mean</span>^</span>2</span>)</span> +</span> 1</span>)</span>
+lg.body</span> =</span> log</span>(body_mean)</span> -</span> 0.5</span> *</span> lg.body_var.adj</span>
+lg.brain_var.adj</span> =</span> log</span>(brain_se.adj</span>^</span>2</span>/</span>(brain_mean</span>^</span>2</span>)</span> +</span> 1</span>)</span>
+lg.brain</span> =</span> log</span>(brain_mean)</span> -</span> 0.5</span> *</span> lg.brain_var.adj</span>
+</code></pre></div>
 </div></div>
 
 		
 		<p>To create data frame at the species level</p>
-<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">data.spec</span> <span class="hl kwb">=</span> <span class="hl kwd">data.frame</span><span class="hl std">(</span><span class="hl kwc">row.names</span> <span class="hl std">=</span> <span class="hl num">1</span><span class="hl opt">:</span><span class="hl kwd">length</span><span class="hl std">(body_mean),</span> <span class="hl kwc">species</span> <span class="hl std">=</span> <span class="hl kwd">row.names</span><span class="hl std">(body_mean),</span>
-    <span class="hl kwd">cbind</span><span class="hl std">(body_mean, body_N, body_var, lg.body, lg.body_var.adj, brain_mean,</span>
-        <span class="hl std">brain_N, brain_var, lg.brain, lg.brain_var.adj),</span> <span class="hl kwc">check.rows</span> <span class="hl std">=</span> <span class="hl num">TRUE</span><span class="hl std">,</span>
-    <span class="hl kwc">check.names</span> <span class="hl std">=</span> <span class="hl num">TRUE</span><span class="hl std">)</span>
-</pre></div>
+<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.spec</span> =</span> data.frame</span>(</span>row.names</span> =</span> 1</span>:</span>length</span>(body_mean),</span> species</span> =</span> row.names</span>(body_mean),</span>
+    cbind</span>(body_mean, body_N, body_var, lg.body, lg.body_var.adj, brain_mean,</span>
+        brain_N, brain_var, lg.brain, lg.brain_var.adj),</span> check.rows</span> =</span> TRUE</span>,</span>
+    check.names</span> =</span> TRUE</span>)</span>
+</code></pre></div>
 </div></div>
 
 					
 		<p>To import and check phylogeny:</p>
-<div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">library</span><span class="hl std">(ape)</span>
-<span class="hl std">tree</span> <span class="hl kwb">=</span> <span class="hl kwd">read.tree</span><span class="hl std">(</span><span class="hl str">&quot;primate_tree.phy&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">str</span><span class="hl std">(tree)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## List of 4
+<div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><code>library</span>(ape)</span>
+tree</span> =</span> read.tree</span>(</span>&quot;primate_tree.phy&quot;</span>)</span>
+str</span>(tree)</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## List of 4
 ##  $ edge       : int [1:170, 1:2] 87 88 89 90 91 92 92 93 94 95 ...
 ##  $ Nnode      : int 85
 ##  $ tip.label  : chr [1:86] "Allenopithecus_nigroviridis" "Cercopithecus_albogularis" "Cercopithecus_mitis" "Cercopithecus_ascanius" ...
 ##  $ edge.length: num [1:170] 26.19 16.81 8.59 6.54 2.98 ...
 ##  - attr(*, "class")= chr "phylo"
 ##  - attr(*, "order")= chr "cladewise"
-</pre></div>
+</code></pre></div>
 </div></div>
 
 	
 		<p>To plot phylogeny:</p>
-<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">plot</span><span class="hl std">(tree,</span> <span class="hl kwc">cex</span> <span class="hl std">=</span> <span class="hl num">0.6</span><span class="hl std">,</span> <span class="hl kwc">no.margin</span> <span class="hl std">= T)</span>
-</pre></div>
+<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code>plot</span>(tree,</span> cex</span> =</span> 0.6</span>,</span> no.margin</span> = T)</span>
+</code></pre></div>
 </div><div class="rimage default"><img src="figure/unnamed-chunk-6.png" title="plot of chunk unnamed-chunk-6" alt="plot of chunk unnamed-chunk-6" class="plot" /></div></div>
 
 
@@ -306,17 +306,17 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 		<h3><span style="text-decoration: underline;"><strong>Codes</strong></span></h3>		
 		
 		<h4>Ordinary least-square models without accounting for phylogeny</h4>
-<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">data.spec</span> <span class="hl kwb">=</span> <span class="hl kwd">read.table</span><span class="hl std">(</span><span class="hl str">&quot;primate_spec.txt&quot;</span><span class="hl std">,</span> <span class="hl kwc">sep</span> <span class="hl std">=</span> <span class="hl str">&quot;\t&quot;</span><span class="hl std">,</span> <span class="hl kwc">header</span> <span class="hl std">=</span> <span class="hl num">TRUE</span><span class="hl std">)</span>
-<span class="hl std">w.ols</span> <span class="hl kwb">=</span> <span class="hl kwd">lm</span><span class="hl std">(lg.brain</span> <span class="hl opt">~</span> <span class="hl std">lg.body, data.spec,</span> <span class="hl kwc">weights</span> <span class="hl std">= brain_N)</span>
-</pre></div>
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.spec</span> =</span> read.table</span>(</span>&quot;primate_spec.txt&quot;</span>,</span> sep</span> =</span> &quot;\t&quot;</span>,</span> header</span> =</span> TRUE</span>)</span>
+w.ols</span> =</span> lm</span>(lg.brain</span> ~</span> lg.body, data.spec,</span> weights</span> = brain_N)</span>
+</code></pre></div>
 </div></div>
 
 		<p>or<p>
-<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">library</span><span class="hl std">(nlme,</span> <span class="hl kwc">quietly</span> <span class="hl std">= T)</span>
-<span class="hl std">w.ols</span> <span class="hl kwb">=</span> <span class="hl kwd">gls</span><span class="hl std">(lg.brain</span> <span class="hl opt">~</span> <span class="hl std">lg.body,</span> <span class="hl kwc">weights</span> <span class="hl std">=</span> <span class="hl opt">~</span><span class="hl num">1</span><span class="hl opt">/</span><span class="hl std">brain_N, data.spec,</span> <span class="hl kwc">method</span> <span class="hl std">=</span> <span class="hl str">&quot;ML&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">summary</span><span class="hl std">(w.ols)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## Generalized least squares fit by maximum likelihood
+<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><code>library</span>(nlme,</span> quietly</span> = T)</span>
+w.ols</span> =</span> gls</span>(lg.brain</span> ~</span> lg.body,</span> weights</span> =</span> ~</span>1</span>/</span>brain_N, data.spec,</span> method</span> =</span> &quot;ML&quot;</span>)</span>
+summary</span>(w.ols)</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## Generalized least squares fit by maximum likelihood
 ##   Model: lg.brain ~ lg.body 
 ##   Data: data.spec 
 ##     AIC BIC logLik
@@ -341,24 +341,24 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ## 
 ## Residual standard error: 1.429 
 ## Degrees of freedom: 86 total; 84 residual
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
 		<h4>Phylogenetic least-square models with weights</h4>
-<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">library</span><span class="hl std">(ape)</span>
-<span class="hl std">tree</span> <span class="hl kwb">=</span> <span class="hl kwd">read.tree</span><span class="hl std">(</span><span class="hl str">&quot;primate_tree.phy&quot;</span><span class="hl std">)</span>
-<span class="hl std">bm.tree</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">corBrownian</span><span class="hl std">(</span><span class="hl kwc">phy</span> <span class="hl std">= tree)</span>
+<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><code>library</span>(ape)</span>
+tree</span> =</span> read.tree</span>(</span>&quot;primate_tree.phy&quot;</span>)</span>
+bm.tree</span> &lt;-</span> corBrownian</span>(</span>phy</span> = tree)</span>
 <span class="hl com"># need species as row names:</span>
-<span class="hl kwd">row.names</span><span class="hl std">(data.spec)</span> <span class="hl kwb">=</span> <span class="hl std">data.spec</span><span class="hl opt">$</span><span class="hl std">species</span>
+row.names</span>(data.spec)</span> =</span> data.spec</span>$</span>species</span>
 <span class="hl com"># pgls without weight:</span>
-<span class="hl std">pgls</span> <span class="hl kwb">=</span> <span class="hl kwd">gls</span><span class="hl std">(lg.brain</span> <span class="hl opt">~</span> <span class="hl std">lg.body,</span> <span class="hl kwc">correlation</span> <span class="hl std">= bm.tree, data.spec)</span>
+pgls</span> =</span> gls</span>(lg.brain</span> ~</span> lg.body,</span> correlation</span> = bm.tree, data.spec)</span>
 <span class="hl com"># pgls with weight:</span>
-<span class="hl std">w.pgls</span> <span class="hl kwb">=</span> <span class="hl kwd">gls</span><span class="hl std">(lg.brain</span> <span class="hl opt">~</span> <span class="hl std">lg.body,</span> <span class="hl kwc">weights</span> <span class="hl std">=</span> <span class="hl opt">~</span><span class="hl num">1</span><span class="hl opt">/</span><span class="hl std">brain_N,</span> <span class="hl kwc">correlation</span> <span class="hl std">= bm.tree,</span>
-    <span class="hl std">data.spec)</span>
-<span class="hl kwd">summary</span><span class="hl std">(w.pgls)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## Generalized least squares fit by REML
+w.pgls</span> =</span> gls</span>(lg.brain</span> ~</span> lg.body,</span> weights</span> =</span> ~</span>1</span>/</span>brain_N,</span> correlation</span> = bm.tree,</span>
+    data.spec)</span>
+summary</span>(w.pgls)</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## Generalized least squares fit by REML
 ##   Model: lg.brain ~ lg.body 
 ##   Data: data.spec 
 ##     AIC   BIC logLik
@@ -387,20 +387,20 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ## 
 ## Residual standard error: 3.727 
 ## Degrees of freedom: 86 total; 84 residual
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
 		<h4>Plotting the results</h4>
-<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">plot</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.body, data.spec</span><span class="hl opt">$</span><span class="hl std">lg.brain,</span> <span class="hl kwc">pch</span> <span class="hl std">=</span> <span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">cex</span> <span class="hl std">=</span> <span class="hl num">0.6</span> <span class="hl opt">*</span> <span class="hl kwd">sqrt</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">brain_N),</span>
-    <span class="hl kwc">xlab</span> <span class="hl std">=</span> <span class="hl str">&quot;log(body size)&quot;</span><span class="hl std">,</span> <span class="hl kwc">ylab</span> <span class="hl std">=</span> <span class="hl str">&quot;log(brain size)&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">abline</span><span class="hl std">(w.ols,</span> <span class="hl kwc">col</span> <span class="hl std">=</span> <span class="hl str">&quot;red&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">abline</span><span class="hl std">(pgls,</span> <span class="hl kwc">col</span> <span class="hl std">=</span> <span class="hl str">&quot;blue&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">abline</span><span class="hl std">(w.pgls,</span> <span class="hl kwc">col</span> <span class="hl std">=</span> <span class="hl str">&quot;green&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">legend</span><span class="hl std">(</span><span class="hl kwc">x</span> <span class="hl std">=</span> <span class="hl str">&quot;bottomright&quot;</span><span class="hl std">,</span> <span class="hl kwc">legend</span> <span class="hl std">=</span> <span class="hl kwd">c</span><span class="hl std">(</span><span class="hl kwd">paste</span><span class="hl std">(</span><span class="hl str">&quot;w.ols, AIC = &quot;</span><span class="hl std">,</span> <span class="hl kwd">round</span><span class="hl std">(</span><span class="hl kwd">AIC</span><span class="hl std">(w.ols),</span>
-    <span class="hl num">2</span><span class="hl std">)),</span> <span class="hl kwd">paste</span><span class="hl std">(</span><span class="hl str">&quot;pgls, AIC = &quot;</span><span class="hl std">,</span> <span class="hl kwd">round</span><span class="hl std">(</span><span class="hl kwd">AIC</span><span class="hl std">(pgls),</span> <span class="hl num">2</span><span class="hl std">)),</span> <span class="hl kwd">paste</span><span class="hl std">(</span><span class="hl str">&quot;w.pgls, AIC = &quot;</span><span class="hl std">,</span>
-    <span class="hl kwd">round</span><span class="hl std">(</span><span class="hl kwd">AIC</span><span class="hl std">(w.pgls),</span> <span class="hl num">2</span><span class="hl std">))),</span> <span class="hl kwc">lty</span> <span class="hl std">=</span> <span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">col</span> <span class="hl std">=</span> <span class="hl kwd">c</span><span class="hl std">(</span><span class="hl str">&quot;red&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;blue&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;green&quot;</span><span class="hl std">))</span>
-</pre></div>
+<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><code>plot</span>(data.spec</span>$</span>lg.body, data.spec</span>$</span>lg.brain,</span> pch</span> =</span> 1</span>,</span> cex</span> =</span> 0.6</span> *</span> sqrt</span>(data.spec</span>$</span>brain_N),</span>
+    xlab</span> =</span> &quot;log(body size)&quot;</span>,</span> ylab</span> =</span> &quot;log(brain size)&quot;</span>)</span>
+abline</span>(w.ols,</span> col</span> =</span> &quot;red&quot;</span>)</span>
+abline</span>(pgls,</span> col</span> =</span> &quot;blue&quot;</span>)</span>
+abline</span>(w.pgls,</span> col</span> =</span> &quot;green&quot;</span>)</span>
+legend</span>(</span>x</span> =</span> &quot;bottomright&quot;</span>,</span> legend</span> =</span> c</span>(</span>paste</span>(</span>&quot;w.ols, AIC = &quot;</span>,</span> round</span>(</span>AIC</span>(w.ols),</span>
+    2</span>)),</span> paste</span>(</span>&quot;pgls, AIC = &quot;</span>,</span> round</span>(</span>AIC</span>(pgls),</span> 2</span>)),</span> paste</span>(</span>&quot;w.pgls, AIC = &quot;</span>,</span>
+    round</span>(</span>AIC</span>(w.pgls),</span> 2</span>))),</span> lty</span> =</span> 1</span>,</span> col</span> =</span> c</span>(</span>&quot;red&quot;</span>,</span> &quot;blue&quot;</span>,</span> &quot;green&quot;</span>))</span>
+</code></pre></div>
 </div><div class="rimage default"><img src="figure/unnamed-chunk-4.png" title="plot of chunk unnamed-chunk-4" alt="plot of chunk unnamed-chunk-4" class="plot" /></div></div>
 
 		
@@ -429,17 +429,17 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 	<h3><span style="text-decoration: underline;"><strong>Codes</strong></span></h3>
 		<h4>Estimating species-specific means and variances, ancestral states and evolutionary rates by using Bayesian MCMC</h4>
 		<p>Model assuming common variance</p>
-<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">data.ind</span> <span class="hl kwb">=</span> <span class="hl kwd">read.table</span><span class="hl std">(</span><span class="hl str">&quot;primate_ind.txt&quot;</span><span class="hl std">,</span> <span class="hl kwc">sep</span> <span class="hl std">=</span> <span class="hl str">&quot;\t&quot;</span><span class="hl std">,</span> <span class="hl kwc">header</span> <span class="hl std">=</span> <span class="hl num">TRUE</span><span class="hl std">)</span>
-<span class="hl kwd">library</span><span class="hl std">(ape)</span>
-<span class="hl std">tree</span> <span class="hl kwb">=</span> <span class="hl kwd">read.tree</span><span class="hl std">(</span><span class="hl str">&quot;primate_tree.phy&quot;</span><span class="hl std">)</span>
-<span class="hl std">brain</span> <span class="hl kwb">=</span> <span class="hl kwd">c</span><span class="hl std">(data.ind</span><span class="hl opt">$</span><span class="hl std">brain)</span>
-<span class="hl kwd">names</span><span class="hl std">(brain)</span> <span class="hl kwb">=</span> <span class="hl std">data.ind</span><span class="hl opt">$</span><span class="hl std">species</span>
-<span class="hl kwd">library</span><span class="hl std">(phytools,</span> <span class="hl kwc">quietly</span> <span class="hl std">= T)</span>
-<span class="hl std">fittedB</span> <span class="hl kwb">=</span> <span class="hl kwd">fitBayes</span><span class="hl std">(tree, brain,</span> <span class="hl kwc">ngen</span> <span class="hl std">=</span> <span class="hl num">10000</span><span class="hl std">,</span> <span class="hl kwc">method</span> <span class="hl std">=</span> <span class="hl str">&quot;reduced&quot;</span><span class="hl std">)</span>
-</pre></div>
-<div class="message"><pre class="knitr r">## Control parameters (set by user or default):
-</pre></div>
-<div class="output"><pre class="knitr r">## List of 8
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.ind</span> =</span> read.table</span>(</span>&quot;primate_ind.txt&quot;</span>,</span> sep</span> =</span> &quot;\t&quot;</span>,</span> header</span> =</span> TRUE</span>)</span>
+library</span>(ape)</span>
+tree</span> =</span> read.tree</span>(</span>&quot;primate_tree.phy&quot;</span>)</span>
+brain</span> =</span> c</span>(data.ind</span>$</span>brain)</span>
+names</span>(brain)</span> =</span> data.ind</span>$</span>species</span>
+library</span>(phytools,</span> quietly</span> = T)</span>
+fittedB</span> =</span> fitBayes</span>(tree, brain,</span> ngen</span> =</span> 10000</span>,</span> method</span> =</span> &quot;reduced&quot;</span>)</span>
+</code></pre></div>
+<div class="message"><pre class="knitr r"><code>## Control parameters (set by user or default):
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## List of 8
 ##  $ sig2   : num 1249
 ##  $ a      : num 93.7
 ##  $ xbar   : Named num [1:86] 57 55.7 69.1 64.1 57.5 ...
@@ -449,29 +449,29 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ##  $ pr.var : num [1:89] 1e+06 1e+03 1e+03 1e+03 1e+03 1e+03 1e+03 1e+03 1e+03 1e+03 ...
 ##  $ prop   : num [1:89] 12.5 12.5 912 912 912 ...
 ##  $ sample : num 100
-</pre></div>
-<div class="message"><pre class="knitr r">## Starting MCMC...
+</code></pre></div>
+<div class="message"><pre class="knitr r"><code>## Starting MCMC...
 ## Done MCMC.
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl std">est.means</span> <span class="hl kwb">=</span> <span class="hl kwd">colMeans</span><span class="hl std">(fittedB[</span><span class="hl num">21</span><span class="hl opt">:</span><span class="hl num">101</span><span class="hl std">,</span> <span class="hl kwd">c</span><span class="hl std">(</span><span class="hl opt">-</span><span class="hl num">1</span><span class="hl std">,</span> <span class="hl opt">-</span><span class="hl num">2</span><span class="hl std">,</span> <span class="hl opt">-</span><span class="hl num">3</span><span class="hl std">,</span> <span class="hl opt">-</span><span class="hl std">(</span><span class="hl kwd">dim</span><span class="hl std">(fittedB)[</span><span class="hl num">2</span><span class="hl std">]</span> <span class="hl opt">-</span> <span class="hl num">1</span><span class="hl std">),</span> <span class="hl opt">-</span><span class="hl kwd">dim</span><span class="hl std">(fittedB)[</span><span class="hl num">2</span><span class="hl std">])])</span>
-<span class="hl std">art.means</span> <span class="hl kwb">=</span> <span class="hl kwd">tapply</span><span class="hl std">(data.ind</span><span class="hl opt">$</span><span class="hl std">brain, data.ind</span><span class="hl opt">$</span><span class="hl std">species, mean)</span>
-<span class="hl kwd">plot</span><span class="hl std">(art.means, est.means[</span><span class="hl kwd">names</span><span class="hl std">(art.means)],</span> <span class="hl kwc">xlab</span> <span class="hl std">=</span> <span class="hl str">&quot;Arithmetic means&quot;</span><span class="hl std">,</span> <span class="hl kwc">ylab</span> <span class="hl std">=</span> <span class="hl str">&quot;Bayesian estimates of means&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">abline</span><span class="hl std">(</span><span class="hl kwc">a</span> <span class="hl std">=</span> <span class="hl num">0</span><span class="hl std">,</span> <span class="hl kwc">b</span> <span class="hl std">=</span> <span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">col</span> <span class="hl std">=</span> <span class="hl str">&quot;red&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">legend</span><span class="hl std">(</span><span class="hl kwc">x</span> <span class="hl std">=</span> <span class="hl str">&quot;bottomright&quot;</span><span class="hl std">,</span> <span class="hl kwc">legend</span> <span class="hl std">=</span> <span class="hl kwd">c</span><span class="hl std">(</span><span class="hl kwd">paste</span><span class="hl std">(</span><span class="hl str">&quot;var = &quot;</span><span class="hl std">,</span> <span class="hl kwd">round</span><span class="hl std">(</span><span class="hl kwd">mean</span><span class="hl std">(fittedB[</span><span class="hl num">21</span><span class="hl opt">:</span><span class="hl num">101</span><span class="hl std">,</span>
-    <span class="hl std">(</span><span class="hl kwd">dim</span><span class="hl std">(fittedB)[</span><span class="hl num">2</span><span class="hl std">]</span> <span class="hl opt">-</span> <span class="hl num">1</span><span class="hl std">)]),</span> <span class="hl num">2</span><span class="hl std">)),</span> <span class="hl kwd">paste</span><span class="hl std">(</span><span class="hl str">&quot;MCRA = &quot;</span><span class="hl std">,</span> <span class="hl kwd">round</span><span class="hl std">(</span><span class="hl kwd">mean</span><span class="hl std">(fittedB[</span><span class="hl num">21</span><span class="hl opt">:</span><span class="hl num">101</span><span class="hl std">,</span>
-    <span class="hl num">3</span><span class="hl std">]),</span> <span class="hl num">2</span><span class="hl std">)),</span> <span class="hl kwd">paste</span><span class="hl std">(</span><span class="hl str">&quot;sigma^2 = &quot;</span><span class="hl std">,</span> <span class="hl kwd">round</span><span class="hl std">(</span><span class="hl kwd">mean</span><span class="hl std">(fittedB[</span><span class="hl num">21</span><span class="hl opt">:</span><span class="hl num">101</span><span class="hl std">,</span> <span class="hl num">2</span><span class="hl std">]),</span> <span class="hl num">2</span><span class="hl std">))))</span>
-</pre></div>
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>est.means</span> =</span> colMeans</span>(fittedB[</span>21</span>:</span>101</span>,</span> c</span>(</span>-</span>1</span>,</span> -</span>2</span>,</span> -</span>3</span>,</span> -</span>(</span>dim</span>(fittedB)[</span>2</span>]</span> -</span> 1</span>),</span> -</span>dim</span>(fittedB)[</span>2</span>])])</span>
+art.means</span> =</span> tapply</span>(data.ind</span>$</span>brain, data.ind</span>$</span>species, mean)</span>
+plot</span>(art.means, est.means[</span>names</span>(art.means)],</span> xlab</span> =</span> &quot;Arithmetic means&quot;</span>,</span> ylab</span> =</span> &quot;Bayesian estimates of means&quot;</span>)</span>
+abline</span>(</span>a</span> =</span> 0</span>,</span> b</span> =</span> 1</span>,</span> col</span> =</span> &quot;red&quot;</span>)</span>
+legend</span>(</span>x</span> =</span> &quot;bottomright&quot;</span>,</span> legend</span> =</span> c</span>(</span>paste</span>(</span>&quot;var = &quot;</span>,</span> round</span>(</span>mean</span>(fittedB[</span>21</span>:</span>101</span>,</span>
+    (</span>dim</span>(fittedB)[</span>2</span>]</span> -</span> 1</span>)]),</span> 2</span>)),</span> paste</span>(</span>&quot;MCRA = &quot;</span>,</span> round</span>(</span>mean</span>(fittedB[</span>21</span>:</span>101</span>,</span>
+    3</span>]),</span> 2</span>)),</span> paste</span>(</span>&quot;sigma^2 = &quot;</span>,</span> round</span>(</span>mean</span>(fittedB[</span>21</span>:</span>101</span>,</span> 2</span>]),</span> 2</span>))))</span>
+</code></pre></div>
 </div><div class="rimage default"><img src="figure/unnamed-chunk-1.png" title="plot of chunk unnamed-chunk-1" alt="plot of chunk unnamed-chunk-1" class="plot" /></div></div>
 
 		<p>The cicles are species-specific means as can be calculated from the raw individual-specific data by using their arithemtic means or Bayesian MCMC-based estimates that incorporate phylogenetic constraints. Legend on the bottom right shows the assumed common intraspecific variance, trait value at the root of the phylogeny and evolutionary rate.</p>
 		<p></p>
 		
 		<p>Model assuming heterogeneous variance</p>
-<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">fittedB</span> <span class="hl kwb">=</span> <span class="hl kwd">fitBayes</span><span class="hl std">(tree, brain,</span> <span class="hl kwc">ngen</span> <span class="hl std">=</span> <span class="hl num">10000</span><span class="hl std">,</span> <span class="hl kwc">method</span> <span class="hl std">=</span> <span class="hl str">&quot;full&quot;</span><span class="hl std">)</span>
-</pre></div>
-<div class="message"><pre class="knitr r">## Control parameters (set by user or default):
-</pre></div>
-<div class="output"><pre class="knitr r">## List of 8
+<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><code>fittedB</span> =</span> fitBayes</span>(tree, brain,</span> ngen</span> =</span> 10000</span>,</span> method</span> =</span> &quot;full&quot;</span>)</span>
+</code></pre></div>
+<div class="message"><pre class="knitr r"><code>## Control parameters (set by user or default):
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## List of 8
 ##  $ sig2   : num 1249
 ##  $ a      : num 93.7
 ##  $ xbar   : Named num [1:86] 57 55.7 69.1 64.1 57.5 ...
@@ -483,16 +483,16 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ##  $ prop   : Named num [1:174] 12.5 12.5 912 912 912 ...
 ##   ..- attr(*, "names")= chr [1:174] "" "" "" "" ...
 ##  $ sample : num 100
-</pre></div>
-<div class="message"><pre class="knitr r">## Starting MCMC...
+</code></pre></div>
+<div class="message"><pre class="knitr r"><code>## Starting MCMC...
 ## Done MCMC.
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl std">est.means</span> <span class="hl kwb">=</span> <span class="hl kwd">colMeans</span><span class="hl std">(fittedB[</span><span class="hl num">21</span><span class="hl opt">:</span><span class="hl num">101</span><span class="hl std">,</span> <span class="hl num">4</span><span class="hl opt">:</span><span class="hl std">((</span><span class="hl kwd">dim</span><span class="hl std">(fittedB)[</span><span class="hl num">2</span><span class="hl std">]</span> <span class="hl opt">-</span> <span class="hl num">4</span><span class="hl std">)</span><span class="hl opt">/</span><span class="hl num">2</span> <span class="hl opt">+</span> <span class="hl num">3</span><span class="hl std">)])</span>
-<span class="hl kwd">plot</span><span class="hl std">(art.means, est.means[</span><span class="hl kwd">names</span><span class="hl std">(art.means)],</span> <span class="hl kwc">xlab</span> <span class="hl std">=</span> <span class="hl str">&quot;Arithmetic means&quot;</span><span class="hl std">,</span> <span class="hl kwc">ylab</span> <span class="hl std">=</span> <span class="hl str">&quot;Bayesian estimates of means&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">abline</span><span class="hl std">(</span><span class="hl kwc">a</span> <span class="hl std">=</span> <span class="hl num">0</span><span class="hl std">,</span> <span class="hl kwc">b</span> <span class="hl std">=</span> <span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">col</span> <span class="hl std">=</span> <span class="hl str">&quot;red&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">legend</span><span class="hl std">(</span><span class="hl kwc">x</span> <span class="hl std">=</span> <span class="hl str">&quot;bottomright&quot;</span><span class="hl std">,</span> <span class="hl kwc">legend</span> <span class="hl std">=</span> <span class="hl kwd">c</span><span class="hl std">(</span><span class="hl kwd">paste</span><span class="hl std">(</span><span class="hl str">&quot;MCRA = &quot;</span><span class="hl std">,</span> <span class="hl kwd">round</span><span class="hl std">(</span><span class="hl kwd">mean</span><span class="hl std">(fittedB[</span><span class="hl num">21</span><span class="hl opt">:</span><span class="hl num">101</span><span class="hl std">,</span>
-    <span class="hl num">3</span><span class="hl std">]),</span> <span class="hl num">2</span><span class="hl std">)),</span> <span class="hl kwd">paste</span><span class="hl std">(</span><span class="hl str">&quot;sigma^2 = &quot;</span><span class="hl std">,</span> <span class="hl kwd">round</span><span class="hl std">(</span><span class="hl kwd">mean</span><span class="hl std">(fittedB[</span><span class="hl num">21</span><span class="hl opt">:</span><span class="hl num">101</span><span class="hl std">,</span> <span class="hl num">2</span><span class="hl std">]),</span> <span class="hl num">2</span><span class="hl std">))))</span>
-</pre></div>
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code>est.means</span> =</span> colMeans</span>(fittedB[</span>21</span>:</span>101</span>,</span> 4</span>:</span>((</span>dim</span>(fittedB)[</span>2</span>]</span> -</span> 4</span>)</span>/</span>2</span> +</span> 3</span>)])</span>
+plot</span>(art.means, est.means[</span>names</span>(art.means)],</span> xlab</span> =</span> &quot;Arithmetic means&quot;</span>,</span> ylab</span> =</span> &quot;Bayesian estimates of means&quot;</span>)</span>
+abline</span>(</span>a</span> =</span> 0</span>,</span> b</span> =</span> 1</span>,</span> col</span> =</span> &quot;red&quot;</span>)</span>
+legend</span>(</span>x</span> =</span> &quot;bottomright&quot;</span>,</span> legend</span> =</span> c</span>(</span>paste</span>(</span>&quot;MCRA = &quot;</span>,</span> round</span>(</span>mean</span>(fittedB[</span>21</span>:</span>101</span>,</span>
+    3</span>]),</span> 2</span>)),</span> paste</span>(</span>&quot;sigma^2 = &quot;</span>,</span> round</span>(</span>mean</span>(fittedB[</span>21</span>:</span>101</span>,</span> 2</span>]),</span> 2</span>))))</span>
+</code></pre></div>
 </div><div class="rimage default"><img src="figure/unnamed-chunk-2.png" title="plot of chunk unnamed-chunk-2" alt="plot of chunk unnamed-chunk-2" class="plot" /></div></div>
 
 		<p>The cicles are species-specific means as can be calculated from the raw individual-specific data by using their arithemtic means or Bayesian MCMC-based estimates that incorporate phylogenetic constraints. Legend on the bottom right shows trait value at the root of the phylogeny and evolutionary rate. Within-species variance is assumed to be different across species.</p>
@@ -500,24 +500,24 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 <h4>Estimating phylogenetic signal</h4>		
 		<p>Without implementing measurement errors</p>
 		<p>Blomberg's K</p>
-<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">data.spec</span> <span class="hl kwb">=</span> <span class="hl kwd">read.table</span><span class="hl std">(</span><span class="hl str">&quot;primate_spec.txt&quot;</span><span class="hl std">,</span> <span class="hl kwc">sep</span> <span class="hl std">=</span> <span class="hl str">&quot;\t&quot;</span><span class="hl std">,</span> <span class="hl kwc">header</span> <span class="hl std">=</span> <span class="hl num">TRUE</span><span class="hl std">)</span>
-<span class="hl kwd">library</span><span class="hl std">(ape)</span>
-<span class="hl std">tree</span> <span class="hl kwb">=</span> <span class="hl kwd">read.tree</span><span class="hl std">(</span><span class="hl str">&quot;primate_tree.phy&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">phylosig</span><span class="hl std">(tree, brain,</span> <span class="hl kwc">test</span> <span class="hl std">= T)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## $K
+<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><code>data.spec</span> =</span> read.table</span>(</span>&quot;primate_spec.txt&quot;</span>,</span> sep</span> =</span> &quot;\t&quot;</span>,</span> header</span> =</span> TRUE</span>)</span>
+library</span>(ape)</span>
+tree</span> =</span> read.tree</span>(</span>&quot;primate_tree.phy&quot;</span>)</span>
+phylosig</span>(tree, brain,</span> test</span> = T)</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## $K
 ## [1] 0.3145
 ## 
 ## $P
 ## [1] 0.045
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
 		<p>Pagel's lambda</p>
-<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">phylosig</span><span class="hl std">(tree, brain,</span> <span class="hl kwc">method</span> <span class="hl std">=</span> <span class="hl str">&quot;lambda&quot;</span><span class="hl std">,</span> <span class="hl kwc">test</span> <span class="hl std">= T)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## $lambda
+<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><code>phylosig</span>(tree, brain,</span> method</span> =</span> &quot;lambda&quot;</span>,</span> test</span> = T)</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## $lambda
 ## [1] 1.012
 ## 
 ## $logL
@@ -528,17 +528,17 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ## 
 ## $P
 ## [1] 7.47e-10
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
 		<p>By implementing measurement errors</p>
 		<p>Blomberg' K</p>
-<div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">brain_se</span> <span class="hl kwb">=</span> <span class="hl kwd">c</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">brain_se.adj)</span>
-<span class="hl kwd">names</span><span class="hl std">(brain_se)</span> <span class="hl kwb">=</span> <span class="hl std">data.spec</span><span class="hl opt">$</span><span class="hl std">species</span>
-<span class="hl kwd">phylosig</span><span class="hl std">(tree, brain,</span> <span class="hl kwc">test</span> <span class="hl std">= T,</span> <span class="hl kwc">se</span> <span class="hl std">= brain_se)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## $K
+<div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><code>brain_se</span> =</span> c</span>(data.spec</span>$</span>brain_se.adj)</span>
+names</span>(brain_se)</span> =</span> data.spec</span>$</span>species</span>
+phylosig</span>(tree, brain,</span> test</span> = T,</span> se</span> = brain_se)</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## $K
 ## [1] 0.3237
 ## 
 ## $P
@@ -549,14 +549,14 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ## 
 ## $logL
 ## [1] -536.6
-</pre></div>
+</code></pre></div>
 </div></div>
 
 	
 	<p>Pagel's lambda<p>
-<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">phylosig</span><span class="hl std">(tree, brain,</span> <span class="hl kwc">method</span> <span class="hl std">=</span> <span class="hl str">&quot;lambda&quot;</span><span class="hl std">,</span> <span class="hl kwc">test</span> <span class="hl std">= T,</span> <span class="hl kwc">se</span> <span class="hl std">= brain_se)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## $lambda
+<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code>phylosig</span>(tree, brain,</span> method</span> =</span> &quot;lambda&quot;</span>,</span> test</span> = T,</span> se</span> = brain_se)</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## $lambda
 ## [1] 1.012
 ## 
 ## $sig2
@@ -576,7 +576,7 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ## 
 ## $P
 ## [1] 1.037e-10
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
@@ -610,15 +610,15 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 	<h3><span style="text-decoration: underline;"><strong>Codes</strong></span></h3>
 		<h4>ape & nlme (PGLS)</h4>
 		<p>When measurement error is ignored</p>
-<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">library</span><span class="hl std">(ape)</span>
-<span class="hl kwd">library</span><span class="hl std">(nlme)</span>
-<span class="hl std">data.spec</span> <span class="hl kwb">=</span> <span class="hl kwd">read.table</span><span class="hl std">(</span><span class="hl str">&quot;primate_spec.txt&quot;</span><span class="hl std">,</span> <span class="hl kwc">sep</span> <span class="hl std">=</span> <span class="hl str">&quot;\t&quot;</span><span class="hl std">,</span> <span class="hl kwc">header</span> <span class="hl std">=</span> <span class="hl num">TRUE</span><span class="hl std">)</span>
-<span class="hl std">tree</span> <span class="hl kwb">=</span> <span class="hl kwd">read.tree</span><span class="hl std">(</span><span class="hl str">&quot;primate_tree.phy&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">row.names</span><span class="hl std">(data.spec)</span> <span class="hl kwb">=</span> <span class="hl std">data.spec</span><span class="hl opt">$</span><span class="hl std">species</span>
-<span class="hl std">pgls.nlme</span> <span class="hl kwb">=</span> <span class="hl kwd">gls</span><span class="hl std">(lg.brain</span> <span class="hl opt">~</span> <span class="hl std">lg.body, data.spec,</span> <span class="hl kwc">correlation</span> <span class="hl std">=</span> <span class="hl kwd">corBrownian</span><span class="hl std">(</span><span class="hl kwc">phy</span> <span class="hl std">= tree))</span>
-<span class="hl kwd">summary</span><span class="hl std">(pgls.nlme)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## Generalized least squares fit by REML
+<div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r"><code>library</span>(ape)</span>
+library</span>(nlme)</span>
+data.spec</span> =</span> read.table</span>(</span>&quot;primate_spec.txt&quot;</span>,</span> sep</span> =</span> &quot;\t&quot;</span>,</span> header</span> =</span> TRUE</span>)</span>
+tree</span> =</span> read.tree</span>(</span>&quot;primate_tree.phy&quot;</span>)</span>
+row.names</span>(data.spec)</span> =</span> data.spec</span>$</span>species</span>
+pgls.nlme</span> =</span> gls</span>(lg.brain</span> ~</span> lg.body, data.spec,</span> correlation</span> =</span> corBrownian</span>(</span>phy</span> = tree))</span>
+summary</span>(pgls.nlme)</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## Generalized least squares fit by REML
 ##   Model: lg.brain ~ lg.body 
 ##   Data: data.spec 
 ##     AIC   BIC logLik
@@ -644,16 +644,16 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ## 
 ## Residual standard error: 0.8308 
 ## Degrees of freedom: 86 total; 84 residual
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
 		<p>When considering measurement error (on the predictor)</p>
-<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">pglsME.nlme</span> <span class="hl kwb">=</span> <span class="hl kwd">gls</span><span class="hl std">(lg.brain</span> <span class="hl opt">~</span> <span class="hl std">lg.body, data.spec,</span> <span class="hl kwc">correlation</span> <span class="hl std">=</span> <span class="hl kwd">corBrownian</span><span class="hl std">(</span><span class="hl kwc">phy</span> <span class="hl std">= tree),</span>
-    <span class="hl kwc">weights</span> <span class="hl std">=</span> <span class="hl kwd">varFixed</span><span class="hl std">(</span><span class="hl opt">~</span><span class="hl std">lg.body_var.adj))</span>
-<span class="hl kwd">summary</span><span class="hl std">(pglsME.nlme)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## Generalized least squares fit by REML
+<div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><code>pglsME.nlme</span> =</span> gls</span>(lg.brain</span> ~</span> lg.body, data.spec,</span> correlation</span> =</span> corBrownian</span>(</span>phy</span> = tree),</span>
+    weights</span> =</span> varFixed</span>(</span>~</span>lg.body_var.adj))</span>
+summary</span>(pglsME.nlme)</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## Generalized least squares fit by REML
 ##   Model: lg.brain ~ lg.body 
 ##   Data: data.spec 
 ##     AIC   BIC logLik
@@ -682,13 +682,13 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ## 
 ## Residual standard error: 8.399 
 ## Degrees of freedom: 86 total; 84 residual
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
 		<h4>MERegPHYSIG (outputs from the program)</h4>
 		<p>When measurement error is ignored</p>
-		<div class="output"><pre class="knitr r">
+		<div class="output"><pre class="knitr r"><code>
 %METHOD = GLS
 %
 %Data file and ME file saved as 'workingDataFile.txt' and 'workingMEfile.txt'
@@ -706,10 +706,10 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 %LnLikelihood = -25.028
 %-2LL = 50.056
 %AIC(par=3) = 56.056
-		</pre></div>
+		</code></pre></div>
 		
 		<p>When considering measurement error (on both the response and predictor, but without within-species covariance)</p>
-		<div class="output"><pre class="knitr r">
+		<div class="output"><pre class="knitr r"><code>
 %METHOD = EGLS
 %
 %Data file and ME file saved as 'workingDataFile.txt' and 'workingMEfile.txt'
@@ -723,9 +723,9 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 %Independent variable means, variances, and correlations
 %aX1 = 7.4533
 %s2X1 = 0.82363
-</pre></div>
+</code></pre></div>
 <p> </p>
-<div class="output"><pre class="knitr r">
+<div class="output"><pre class="knitr r"><code>
 %METHOD = ML
 %
 %Data file and ME file saved as 'workingDataFile.txt' and 'workingMEfile.txt'
@@ -747,9 +747,9 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 %LnLikelihood = -138.0037
 %-2LL = 276.0074
 %AIC(par=5) = 286.0074
-</pre></div>
+</code></pre></div>
 <p> </p>
-<div class="output"><pre class="knitr r">
+<div class="output"><pre class="knitr r"><code>
 %METHOD = REML
 %
 %Data file and ME file saved as 'workingDataFile.txt' and 'workingMEfile.txt'
@@ -767,19 +767,19 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 %LnLikelihood = -132.3263
 %-2LL = 264.6526
 %AIC(par=2) = 268.6526
-		</pre></div>
+		</code></pre></div>
 
 		<h4>phytools</h4>
 		<p>When measurement error is ignored</p>
-<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">library</span><span class="hl std">(phytools)</span>
-<span class="hl std">data.spec</span> <span class="hl kwb">=</span> <span class="hl kwd">read.table</span><span class="hl std">(</span><span class="hl str">&quot;primate_spec.txt&quot;</span><span class="hl std">,</span> <span class="hl kwc">sep</span> <span class="hl std">=</span> <span class="hl str">&quot;\t&quot;</span><span class="hl std">,</span> <span class="hl kwc">header</span> <span class="hl std">=</span> <span class="hl num">TRUE</span><span class="hl std">)</span>
-<span class="hl std">tree</span> <span class="hl kwb">=</span> <span class="hl kwd">read.tree</span><span class="hl std">(</span><span class="hl str">&quot;primate_tree.phy&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">pgls.Ives</span><span class="hl std">(</span><span class="hl kwc">tree</span> <span class="hl std">= tree,</span> <span class="hl kwc">X</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.body, data.spec</span><span class="hl opt">$</span><span class="hl std">species),</span> <span class="hl kwc">y</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.brain,</span>
-    <span class="hl std">data.spec</span><span class="hl opt">$</span><span class="hl std">species),</span> <span class="hl kwc">Vx</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(</span><span class="hl kwd">rep</span><span class="hl std">(</span><span class="hl num">0</span><span class="hl std">,</span> <span class="hl kwd">length</span><span class="hl std">(tree</span><span class="hl opt">$</span><span class="hl std">tip)), data.spec</span><span class="hl opt">$</span><span class="hl std">species),</span>
-    <span class="hl kwc">Vy</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(</span><span class="hl kwd">rep</span><span class="hl std">(</span><span class="hl num">0</span><span class="hl std">,</span> <span class="hl kwd">length</span><span class="hl std">(tree</span><span class="hl opt">$</span><span class="hl std">tip)), data.spec</span><span class="hl opt">$</span><span class="hl std">species),</span> <span class="hl kwc">Cxy</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(</span><span class="hl kwd">rep</span><span class="hl std">(</span><span class="hl num">0</span><span class="hl std">,</span>
-        <span class="hl kwd">length</span><span class="hl std">(tree</span><span class="hl opt">$</span><span class="hl std">tip)), data.spec</span><span class="hl opt">$</span><span class="hl std">species))</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## $beta
+<div class="chunk" id="unnamed-chunk-3"><div class="rcode"><div class="source"><pre class="knitr r"><code>library</span>(phytools)</span>
+data.spec</span> =</span> read.table</span>(</span>&quot;primate_spec.txt&quot;</span>,</span> sep</span> =</span> &quot;\t&quot;</span>,</span> header</span> =</span> TRUE</span>)</span>
+tree</span> =</span> read.tree</span>(</span>&quot;primate_tree.phy&quot;</span>)</span>
+pgls.Ives</span>(</span>tree</span> = tree,</span> X</span> =</span> setNames</span>(data.spec</span>$</span>lg.body, data.spec</span>$</span>species),</span> y</span> =</span> setNames</span>(data.spec</span>$</span>lg.brain,</span>
+    data.spec</span>$</span>species),</span> Vx</span> =</span> setNames</span>(</span>rep</span>(</span>0</span>,</span> length</span>(tree</span>$</span>tip)), data.spec</span>$</span>species),</span>
+    Vy</span> =</span> setNames</span>(</span>rep</span>(</span>0</span>,</span> length</span>(tree</span>$</span>tip)), data.spec</span>$</span>species),</span> Cxy</span> =</span> setNames</span>(</span>rep</span>(</span>0</span>,</span>
+        length</span>(tree</span>$</span>tip)), data.spec</span>$</span>species))</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## $beta
 ## [1] 0.6108 0.3123
 ## 
 ## $sig2x
@@ -799,75 +799,75 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ## 
 ## $message
 ## [1] "CONVERGENCE: REL_REDUCTION_OF_F <= FACTR*EPSMCH"
-</pre></div>
+</code></pre></div>
 </div></div>
 
 
 <p>The convergence is often sensitive to starting conditions. It may be more straightforward to repeat the above procedure several times (10-100) and select the results with the highest likelihood:</p>
-<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">res</span> <span class="hl kwb">=</span> <span class="hl kwd">c</span><span class="hl std">()</span>
-<span class="hl kwa">for</span> <span class="hl std">(k</span> <span class="hl kwa">in</span> <span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">100</span><span class="hl std">) {</span>
-    <span class="hl std">mod</span> <span class="hl kwb">=</span> <span class="hl kwd">try</span><span class="hl std">(</span><span class="hl kwd">pgls.Ives</span><span class="hl std">(</span><span class="hl kwc">tree</span> <span class="hl std">= tree,</span> <span class="hl kwc">X</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.body, data.spec</span><span class="hl opt">$</span><span class="hl std">species),</span>
-        <span class="hl kwc">y</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.brain, data.spec</span><span class="hl opt">$</span><span class="hl std">species),</span> <span class="hl kwc">Vx</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(</span><span class="hl kwd">rep</span><span class="hl std">(</span><span class="hl num">0</span><span class="hl std">,</span>
-            <span class="hl kwd">length</span><span class="hl std">(tree</span><span class="hl opt">$</span><span class="hl std">tip)), data.spec</span><span class="hl opt">$</span><span class="hl std">species),</span> <span class="hl kwc">Vy</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(</span><span class="hl kwd">rep</span><span class="hl std">(</span><span class="hl num">0</span><span class="hl std">,</span> <span class="hl kwd">length</span><span class="hl std">(tree</span><span class="hl opt">$</span><span class="hl std">tip)),</span>
-            <span class="hl std">data.spec</span><span class="hl opt">$</span><span class="hl std">species),</span> <span class="hl kwc">Cxy</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(</span><span class="hl kwd">rep</span><span class="hl std">(</span><span class="hl num">0</span><span class="hl std">,</span> <span class="hl kwd">length</span><span class="hl std">(tree</span><span class="hl opt">$</span><span class="hl std">tip)), data.spec</span><span class="hl opt">$</span><span class="hl std">species)))</span>
-    <span class="hl kwa">if</span> <span class="hl std">(</span><span class="hl kwd">class</span><span class="hl std">(mod)</span> <span class="hl opt">!=</span> <span class="hl str">&quot;try-error&quot;</span><span class="hl std">) {</span>
-        <span class="hl std">int</span> <span class="hl kwb">=</span> <span class="hl std">mod</span><span class="hl opt">$</span><span class="hl std">beta[</span><span class="hl num">1</span><span class="hl std">]</span>
-        <span class="hl std">slope</span> <span class="hl kwb">=</span> <span class="hl std">mod</span><span class="hl opt">$</span><span class="hl std">beta[</span><span class="hl num">2</span><span class="hl std">]</span>
-        <span class="hl std">lik</span> <span class="hl kwb">=</span> <span class="hl std">mod</span><span class="hl opt">$</span><span class="hl std">logL</span>
-        <span class="hl std">anc_a</span> <span class="hl kwb">=</span> <span class="hl std">mod</span><span class="hl opt">$</span><span class="hl std">a[</span><span class="hl num">1</span><span class="hl std">]</span>
-        <span class="hl std">anc_b</span> <span class="hl kwb">=</span> <span class="hl std">mod</span><span class="hl opt">$</span><span class="hl std">a[</span><span class="hl num">2</span><span class="hl std">]</span>
-        <span class="hl std">conv</span> <span class="hl kwb">=</span> <span class="hl std">mod</span><span class="hl opt">$</span><span class="hl std">convergence</span>
-    <span class="hl std">}</span>
-    <span class="hl std">res</span> <span class="hl kwb">=</span> <span class="hl kwd">rbind</span><span class="hl std">(res,</span> <span class="hl kwd">data.frame</span><span class="hl std">(k, int, slope, anc_a, anc_b, lik, conv))</span>
-<span class="hl std">}</span>
-<span class="hl std">res[</span><span class="hl kwd">which</span><span class="hl std">(res[,</span> <span class="hl num">6</span><span class="hl std">]</span> <span class="hl opt">==</span> <span class="hl kwd">max</span><span class="hl std">(</span><span class="hl kwd">subset</span><span class="hl std">(res, conv</span> <span class="hl opt">==</span> <span class="hl num">0</span><span class="hl std">)[,</span> <span class="hl num">6</span><span class="hl std">])), ]</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##     k   int  slope anc_a anc_b    lik conv
+<div class="chunk" id="unnamed-chunk-4"><div class="rcode"><div class="source"><pre class="knitr r"><code>res</span> =</span> c</span>()</span>
+<span class="hl kwa">for</span> (k</span> <span class="hl kwa">in</span> 1</span>:</span>100</span>) {</span>
+    mod</span> =</span> try</span>(</span>pgls.Ives</span>(</span>tree</span> = tree,</span> X</span> =</span> setNames</span>(data.spec</span>$</span>lg.body, data.spec</span>$</span>species),</span>
+        y</span> =</span> setNames</span>(data.spec</span>$</span>lg.brain, data.spec</span>$</span>species),</span> Vx</span> =</span> setNames</span>(</span>rep</span>(</span>0</span>,</span>
+            length</span>(tree</span>$</span>tip)), data.spec</span>$</span>species),</span> Vy</span> =</span> setNames</span>(</span>rep</span>(</span>0</span>,</span> length</span>(tree</span>$</span>tip)),</span>
+            data.spec</span>$</span>species),</span> Cxy</span> =</span> setNames</span>(</span>rep</span>(</span>0</span>,</span> length</span>(tree</span>$</span>tip)), data.spec</span>$</span>species)))</span>
+    <span class="hl kwa">if</span> (</span>class</span>(mod)</span> !=</span> &quot;try-error&quot;</span>) {</span>
+        int</span> =</span> mod</span>$</span>beta[</span>1</span>]</span>
+        slope</span> =</span> mod</span>$</span>beta[</span>2</span>]</span>
+        lik</span> =</span> mod</span>$</span>logL</span>
+        anc_a</span> =</span> mod</span>$</span>a[</span>1</span>]</span>
+        anc_b</span> =</span> mod</span>$</span>a[</span>2</span>]</span>
+        conv</span> =</span> mod</span>$</span>convergence</span>
+    }</span>
+    res</span> =</span> rbind</span>(res,</span> data.frame</span>(k, int, slope, anc_a, anc_b, lik, conv))</span>
+}</span>
+res[</span>which</span>(res[,</span> 6</span>]</span> ==</span> max</span>(</span>subset</span>(res, conv</span> ==</span> 0</span>)[,</span> 6</span>])), ]</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##     k   int  slope anc_a anc_b    lik conv
 ## 56 56 1.215 0.2872 7.434  3.35 -138.7    0
-</pre></div>
+</code></pre></div>
 </div></div>
 
 
 
 <p> When considering measurement error (on both the response and predictor, but without within-species covariance)</p>
-<div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">res</span> <span class="hl kwb">=</span> <span class="hl kwd">c</span><span class="hl std">()</span>
-<span class="hl kwa">for</span> <span class="hl std">(k</span> <span class="hl kwa">in</span> <span class="hl num">1</span><span class="hl opt">:</span><span class="hl num">100</span><span class="hl std">) {</span>
-    <span class="hl std">mod</span> <span class="hl kwb">=</span> <span class="hl kwd">try</span><span class="hl std">(</span><span class="hl kwd">pgls.Ives</span><span class="hl std">(</span><span class="hl kwc">tree</span> <span class="hl std">= tree,</span> <span class="hl kwc">X</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.body, data.spec</span><span class="hl opt">$</span><span class="hl std">species),</span>
-        <span class="hl kwc">y</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.brain, data.spec</span><span class="hl opt">$</span><span class="hl std">species),</span> <span class="hl kwc">Vx</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.body_var.adj,</span>
-            <span class="hl std">data.spec</span><span class="hl opt">$</span><span class="hl std">species),</span> <span class="hl kwc">Vy</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.brain_var.adj, data.spec</span><span class="hl opt">$</span><span class="hl std">species),</span>
-        <span class="hl kwc">Cxy</span> <span class="hl std">=</span> <span class="hl kwd">setNames</span><span class="hl std">(</span><span class="hl kwd">rep</span><span class="hl std">(</span><span class="hl num">0</span><span class="hl std">,</span> <span class="hl kwd">length</span><span class="hl std">(tree</span><span class="hl opt">$</span><span class="hl std">tip)), data.spec</span><span class="hl opt">$</span><span class="hl std">species)))</span>
-    <span class="hl kwa">if</span> <span class="hl std">(</span><span class="hl kwd">class</span><span class="hl std">(mod)</span> <span class="hl opt">!=</span> <span class="hl str">&quot;try-error&quot;</span><span class="hl std">) {</span>
-        <span class="hl std">int</span> <span class="hl kwb">=</span> <span class="hl std">mod</span><span class="hl opt">$</span><span class="hl std">beta[</span><span class="hl num">1</span><span class="hl std">]</span>
-        <span class="hl std">slope</span> <span class="hl kwb">=</span> <span class="hl std">mod</span><span class="hl opt">$</span><span class="hl std">beta[</span><span class="hl num">2</span><span class="hl std">]</span>
-        <span class="hl std">lik</span> <span class="hl kwb">=</span> <span class="hl std">mod</span><span class="hl opt">$</span><span class="hl std">logL</span>
-        <span class="hl std">anc_a</span> <span class="hl kwb">=</span> <span class="hl std">mod</span><span class="hl opt">$</span><span class="hl std">a[</span><span class="hl num">1</span><span class="hl std">]</span>
-        <span class="hl std">anc_b</span> <span class="hl kwb">=</span> <span class="hl std">mod</span><span class="hl opt">$</span><span class="hl std">a[</span><span class="hl num">2</span><span class="hl std">]</span>
-        <span class="hl std">conv</span> <span class="hl kwb">=</span> <span class="hl std">mod</span><span class="hl opt">$</span><span class="hl std">convergence</span>
-    <span class="hl std">}</span>
-    <span class="hl std">res</span> <span class="hl kwb">=</span> <span class="hl kwd">rbind</span><span class="hl std">(res,</span> <span class="hl kwd">data.frame</span><span class="hl std">(k, int, slope, anc_a, anc_b, lik, conv))</span>
-<span class="hl std">}</span>
-<span class="hl std">res[</span><span class="hl kwd">which</span><span class="hl std">(res[,</span> <span class="hl num">6</span><span class="hl std">]</span> <span class="hl opt">==</span> <span class="hl kwd">max</span><span class="hl std">(</span><span class="hl kwd">subset</span><span class="hl std">(res, conv</span> <span class="hl opt">==</span> <span class="hl num">0</span><span class="hl std">)[,</span> <span class="hl num">6</span><span class="hl std">])), ]</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##     k     int  slope anc_a anc_b    lik conv
+<div class="chunk" id="unnamed-chunk-5"><div class="rcode"><div class="source"><pre class="knitr r"><code>res</span> =</span> c</span>()</span>
+<span class="hl kwa">for</span> (k</span> <span class="hl kwa">in</span> 1</span>:</span>100</span>) {</span>
+    mod</span> =</span> try</span>(</span>pgls.Ives</span>(</span>tree</span> = tree,</span> X</span> =</span> setNames</span>(data.spec</span>$</span>lg.body, data.spec</span>$</span>species),</span>
+        y</span> =</span> setNames</span>(data.spec</span>$</span>lg.brain, data.spec</span>$</span>species),</span> Vx</span> =</span> setNames</span>(data.spec</span>$</span>lg.body_var.adj,</span>
+            data.spec</span>$</span>species),</span> Vy</span> =</span> setNames</span>(data.spec</span>$</span>lg.brain_var.adj, data.spec</span>$</span>species),</span>
+        Cxy</span> =</span> setNames</span>(</span>rep</span>(</span>0</span>,</span> length</span>(tree</span>$</span>tip)), data.spec</span>$</span>species)))</span>
+    <span class="hl kwa">if</span> (</span>class</span>(mod)</span> !=</span> &quot;try-error&quot;</span>) {</span>
+        int</span> =</span> mod</span>$</span>beta[</span>1</span>]</span>
+        slope</span> =</span> mod</span>$</span>beta[</span>2</span>]</span>
+        lik</span> =</span> mod</span>$</span>logL</span>
+        anc_a</span> =</span> mod</span>$</span>a[</span>1</span>]</span>
+        anc_b</span> =</span> mod</span>$</span>a[</span>2</span>]</span>
+        conv</span> =</span> mod</span>$</span>convergence</span>
+    }</span>
+    res</span> =</span> rbind</span>(res,</span> data.frame</span>(k, int, slope, anc_a, anc_b, lik, conv))</span>
+}</span>
+res[</span>which</span>(res[,</span> 6</span>]</span> ==</span> max</span>(</span>subset</span>(res, conv</span> ==</span> 0</span>)[,</span> 6</span>])), ]</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##     k     int  slope anc_a anc_b    lik conv
 ## 59 59 -0.2379 0.4826  7.46 3.362 -125.7    0
-</pre></div>
+</code></pre></div>
 </div></div>
 
 
 
 		<h4>GLSME</h4>
 		<p>When both measurement error and phylogeny are ignored (GLS)</p>
-<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com"># functions are stored in a source file (available from K. Bartoszek's</span>
+<div class="chunk" id="unnamed-chunk-6"><div class="rcode"><div class="source"><pre class="knitr r"><code><span class="hl com"># functions are stored in a source file (available from K. Bartoszek's</span>
 <span class="hl com"># website)</span>
-<span class="hl kwd">source</span><span class="hl std">(</span><span class="hl str">&quot;~/Dropbox/comparative book/website/OPMs/chap_7_Garamszegi/GLSME.R&quot;</span><span class="hl std">)</span>
-<span class="hl std">data.spec</span> <span class="hl kwb">=</span> <span class="hl kwd">read.table</span><span class="hl std">(</span><span class="hl str">&quot;primate_spec.txt&quot;</span><span class="hl std">,</span> <span class="hl kwc">sep</span> <span class="hl std">=</span> <span class="hl str">&quot;\t&quot;</span><span class="hl std">,</span> <span class="hl kwc">header</span> <span class="hl std">=</span> <span class="hl num">TRUE</span><span class="hl std">)</span>
-<span class="hl kwd">row.names</span><span class="hl std">(data.spec)</span> <span class="hl kwb">=</span> <span class="hl std">data.spec</span><span class="hl opt">$</span><span class="hl std">species</span>
-<span class="hl std">tree</span> <span class="hl kwb">=</span> <span class="hl kwd">read.tree</span><span class="hl std">(</span><span class="hl str">&quot;primate_tree.phy&quot;</span><span class="hl std">)</span>
-<span class="hl std">gls.glsme</span> <span class="hl kwb">=</span> <span class="hl kwd">GLSME</span><span class="hl std">(</span><span class="hl kwc">y</span> <span class="hl std">= data.spec</span><span class="hl opt">$</span><span class="hl std">lg.brain,</span> <span class="hl kwc">D</span> <span class="hl std">=</span> <span class="hl kwd">cbind</span><span class="hl std">(</span><span class="hl kwd">rep</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwd">length</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.body)),</span>
-    <span class="hl std">data.spec</span><span class="hl opt">$</span><span class="hl std">lg.body),</span> <span class="hl kwc">Vt</span> <span class="hl std">=</span> <span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">Ve</span> <span class="hl std">=</span> <span class="hl num">0</span><span class="hl std">,</span> <span class="hl kwc">Vd</span> <span class="hl std">=</span> <span class="hl kwd">list</span><span class="hl std">(</span><span class="hl str">&quot;F&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;F&quot;</span><span class="hl std">),</span> <span class="hl kwc">Vu</span> <span class="hl std">=</span> <span class="hl num">0</span><span class="hl std">)</span>
-<span class="hl std">gls.glsme</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## $GLSestimate
+source</span>(</span>&quot;~/Dropbox/comparative book/website/OPMs/chap_7_Garamszegi/GLSME.R&quot;</span>)</span>
+data.spec</span> =</span> read.table</span>(</span>&quot;primate_spec.txt&quot;</span>,</span> sep</span> =</span> &quot;\t&quot;</span>,</span> header</span> =</span> TRUE</span>)</span>
+row.names</span>(data.spec)</span> =</span> data.spec</span>$</span>species</span>
+tree</span> =</span> read.tree</span>(</span>&quot;primate_tree.phy&quot;</span>)</span>
+gls.glsme</span> =</span> GLSME</span>(</span>y</span> = data.spec</span>$</span>lg.brain,</span> D</span> =</span> cbind</span>(</span>rep</span>(</span>1</span>,</span> length</span>(data.spec</span>$</span>lg.body)),</span>
+    data.spec</span>$</span>lg.body),</span> Vt</span> =</span> 1</span>,</span> Ve</span> =</span> 0</span>,</span> Vd</span> =</span> list</span>(</span>&quot;F&quot;</span>,</span> &quot;F&quot;</span>),</span> Vu</span> =</span> 0</span>)</span>
+gls.glsme</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## $GLSestimate
 ##         [,1]
 ## [1,] -1.6429
 ## [2,]  0.7128
@@ -911,20 +911,20 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ## 
 ## $ResponseVarianceConstantEstimate
 ## [1] 0.2561
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
 		<p>When measurement error is ignored but phylogeny is accounted for (PGLS)</p>
-<div class="chunk" id="unnamed-chunk-7"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com"># the order of species in the data should be the same as the order of</span>
+<div class="chunk" id="unnamed-chunk-7"><div class="rcode"><div class="source"><pre class="knitr r"><code><span class="hl com"># the order of species in the data should be the same as the order of</span>
 <span class="hl com"># species in the VCV matrix, thus the dataset should be resorted as</span>
 <span class="hl com"># data.spec[tree$tip.label,]!</span>
-<span class="hl std">pgls.glsme</span> <span class="hl kwb">=</span> <span class="hl kwd">GLSME</span><span class="hl std">(</span><span class="hl kwc">y</span> <span class="hl std">= data.spec[tree</span><span class="hl opt">$</span><span class="hl std">tip.label, ]</span><span class="hl opt">$</span><span class="hl std">lg.brain,</span> <span class="hl kwc">D</span> <span class="hl std">=</span> <span class="hl kwd">cbind</span><span class="hl std">(</span><span class="hl kwd">rep</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">,</span>
-    <span class="hl kwd">length</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.body)), data.spec[tree</span><span class="hl opt">$</span><span class="hl std">tip.label, ]</span><span class="hl opt">$</span><span class="hl std">lg.body),</span> <span class="hl kwc">Vt</span> <span class="hl std">=</span> <span class="hl kwd">vcv</span><span class="hl std">(tree),</span>
-    <span class="hl kwc">Ve</span> <span class="hl std">=</span> <span class="hl num">0</span><span class="hl std">,</span> <span class="hl kwc">Vd</span> <span class="hl std">=</span> <span class="hl kwd">list</span><span class="hl std">(</span><span class="hl str">&quot;F&quot;</span><span class="hl std">,</span> <span class="hl str">&quot;F&quot;</span><span class="hl std">),</span> <span class="hl kwc">Vu</span> <span class="hl std">=</span> <span class="hl num">0</span><span class="hl std">)</span>
-<span class="hl std">pgls.glsme</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## $GLSestimate
+pgls.glsme</span> =</span> GLSME</span>(</span>y</span> = data.spec[tree</span>$</span>tip.label, ]</span>$</span>lg.brain,</span> D</span> =</span> cbind</span>(</span>rep</span>(</span>1</span>,</span>
+    length</span>(data.spec</span>$</span>lg.body)), data.spec[tree</span>$</span>tip.label, ]</span>$</span>lg.body),</span> Vt</span> =</span> vcv</span>(tree),</span>
+    Ve</span> =</span> 0</span>,</span> Vd</span> =</span> list</span>(</span>&quot;F&quot;</span>,</span> &quot;F&quot;</span>),</span> Vu</span> =</span> 0</span>)</span>
+pgls.glsme</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## $GLSestimate
 ##       [,1]
 ## [1,] 1.218
 ## [2,] 0.287
@@ -968,25 +968,25 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ## 
 ## $ResponseVarianceConstantEstimate
 ## [1] 0.009235
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
 		<p>When both measurement error and phylogeny are accounted for (considering measurement error (on both the response and predictor, but without within-species covariance) </p>
-<div class="chunk" id="unnamed-chunk-8"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com"># again, the order of species in the data should be the same as the order of</span>
+<div class="chunk" id="unnamed-chunk-8"><div class="rcode"><div class="source"><pre class="knitr r"><code><span class="hl com"># again, the order of species in the data should be the same as the order of</span>
 <span class="hl com"># species in the VCV matrix, thus the dataset should be resorted as</span>
 <span class="hl com"># data.spec[tree$tip.label,]! in addition, note that when there is a</span>
 <span class="hl com"># measurement error in the predictors, these are treated as 'random effects'</span>
 <span class="hl com"># (as specified by the non zero entry in the Vd matrix), and they will be</span>
 <span class="hl com"># centered on their means by default (it can be switched off by setting</span>
 <span class="hl com"># CenterPredictor=FALSE)</span>
-<span class="hl std">pglsME.glsme</span> <span class="hl kwb">=</span> <span class="hl kwd">GLSME</span><span class="hl std">(</span><span class="hl kwc">y</span> <span class="hl std">= data.spec[tree</span><span class="hl opt">$</span><span class="hl std">tip.label, ]</span><span class="hl opt">$</span><span class="hl std">lg.brain,</span> <span class="hl kwc">D</span> <span class="hl std">=</span> <span class="hl kwd">cbind</span><span class="hl std">(</span><span class="hl kwd">rep</span><span class="hl std">(</span><span class="hl num">1</span><span class="hl std">,</span>
-    <span class="hl kwd">length</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.body)), data.spec[tree</span><span class="hl opt">$</span><span class="hl std">tip.label, ]</span><span class="hl opt">$</span><span class="hl std">lg.body),</span> <span class="hl kwc">Vt</span> <span class="hl std">=</span> <span class="hl kwd">vcv</span><span class="hl std">(tree),</span>
-    <span class="hl kwc">Ve</span> <span class="hl std">=</span> <span class="hl kwd">diag</span><span class="hl std">(data.spec[tree</span><span class="hl opt">$</span><span class="hl std">tip.label, ]</span><span class="hl opt">$</span><span class="hl std">lg.brain_var.adj),</span> <span class="hl kwc">Vd</span> <span class="hl std">=</span> <span class="hl kwd">list</span><span class="hl std">(</span><span class="hl str">&quot;F&quot;</span><span class="hl std">,</span>
-        <span class="hl kwd">vcv</span><span class="hl std">(tree)),</span> <span class="hl kwc">Vu</span> <span class="hl std">=</span> <span class="hl kwd">list</span><span class="hl std">(</span><span class="hl str">&quot;F&quot;</span><span class="hl std">,</span> <span class="hl kwd">diag</span><span class="hl std">(data.spec[tree</span><span class="hl opt">$</span><span class="hl std">tip.label, ]</span><span class="hl opt">$</span><span class="hl std">lg.body_var.adj)))</span>
-<span class="hl std">pglsME.glsme</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## $GLSestimate
+pglsME.glsme</span> =</span> GLSME</span>(</span>y</span> = data.spec[tree</span>$</span>tip.label, ]</span>$</span>lg.brain,</span> D</span> =</span> cbind</span>(</span>rep</span>(</span>1</span>,</span>
+    length</span>(data.spec</span>$</span>lg.body)), data.spec[tree</span>$</span>tip.label, ]</span>$</span>lg.body),</span> Vt</span> =</span> vcv</span>(tree),</span>
+    Ve</span> =</span> diag</span>(data.spec[tree</span>$</span>tip.label, ]</span>$</span>lg.brain_var.adj),</span> Vd</span> =</span> list</span>(</span>&quot;F&quot;</span>,</span>
+        vcv</span>(tree)),</span> Vu</span> =</span> list</span>(</span>&quot;F&quot;</span>,</span> diag</span>(data.spec[tree</span>$</span>tip.label, ]</span>$</span>lg.body_var.adj)))</span>
+pglsME.glsme</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## $GLSestimate
 ##        [,1]
 ## [1,] 3.3610
 ## [2,] 0.3209
@@ -1030,73 +1030,73 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ## 
 ## $ResponseVarianceConstantEstimate
 ## [1] 0.0112
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com"># as a consequence of centering, the estimated intercept corresponds to</span>
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code><span class="hl com"># as a consequence of centering, the estimated intercept corresponds to</span>
 <span class="hl com"># b0+b1*mean(data.spec$lg.body) from model data.spec$lg.brain =</span>
 <span class="hl com"># b0+b1*mean(data.spec$lg.body) + b1*(data.spec$lg.body-</span>
 <span class="hl com"># mean(data.spec$lg.body)). Therefore, the intercept of interests can be</span>
 <span class="hl com"># obtained as:</span>
-<span class="hl std">pglsME.glsme</span><span class="hl opt">$</span><span class="hl std">BiasCorrectedGLSestimate[</span><span class="hl num">1</span><span class="hl std">]</span> <span class="hl opt">-</span> <span class="hl std">pglsME.glsme</span><span class="hl opt">$</span><span class="hl std">BiasCorrectedGLSestimate[</span><span class="hl num">2</span><span class="hl std">]</span> <span class="hl opt">*</span>
-    <span class="hl kwd">mean</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.body)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## [1] 0.06225
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com"># from which, the slope of interest is:</span>
-<span class="hl std">pglsME.glsme</span><span class="hl opt">$</span><span class="hl std">BiasCorrectedGLSestimate[</span><span class="hl num">2</span><span class="hl std">]</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## [1] 0.4173
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com"># taking into account estimation error after the bias correction, the slope</span>
+pglsME.glsme</span>$</span>BiasCorrectedGLSestimate[</span>1</span>]</span> -</span> pglsME.glsme</span>$</span>BiasCorrectedGLSestimate[</span>2</span>]</span> *</span>
+    mean</span>(data.spec</span>$</span>lg.body)</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## [1] 0.06225
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code><span class="hl com"># from which, the slope of interest is:</span>
+pglsME.glsme</span>$</span>BiasCorrectedGLSestimate[</span>2</span>]</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## [1] 0.4173
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code><span class="hl com"># taking into account estimation error after the bias correction, the slope</span>
 <span class="hl com"># falls within the error range of:</span>
-<span class="hl std">slope_range</span> <span class="hl kwb">=</span> <span class="hl kwd">rbind</span><span class="hl std">(pglsME.glsme</span><span class="hl opt">$</span><span class="hl std">BiasCorrectedGLSestimate[</span><span class="hl num">2</span><span class="hl std">]</span> <span class="hl opt">-</span> <span class="hl std">pglsME.glsme</span><span class="hl opt">$</span><span class="hl std">errorBiasCorrectedGLSestim[</span><span class="hl num">2</span><span class="hl std">],</span>
-    <span class="hl std">pglsME.glsme</span><span class="hl opt">$</span><span class="hl std">BiasCorrectedGLSestimate[</span><span class="hl num">2</span><span class="hl std">]</span> <span class="hl opt">+</span> <span class="hl std">pglsME.glsme</span><span class="hl opt">$</span><span class="hl std">errorBiasCorrectedGLSestim[</span><span class="hl num">2</span><span class="hl std">])</span>
-<span class="hl std">slope_range</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##        [,1]
+slope_range</span> =</span> rbind</span>(pglsME.glsme</span>$</span>BiasCorrectedGLSestimate[</span>2</span>]</span> -</span> pglsME.glsme</span>$</span>errorBiasCorrectedGLSestim[</span>2</span>],</span>
+    pglsME.glsme</span>$</span>BiasCorrectedGLSestimate[</span>2</span>]</span> +</span> pglsME.glsme</span>$</span>errorBiasCorrectedGLSestim[</span>2</span>])</span>
+slope_range</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##        [,1]
 ## [1,] 0.3561
 ## [2,] 0.4784
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com"># the standard error of the intercept can be computed based on the variance</span>
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code><span class="hl com"># the standard error of the intercept can be computed based on the variance</span>
 <span class="hl com"># of the noncentered intercept estimate (T. Hansen and K. Bartoszek pers.</span>
 <span class="hl com"># comm.):</span>
-<span class="hl std">int_var</span> <span class="hl kwb">=</span> <span class="hl std">pglsME.glsme</span><span class="hl opt">$</span><span class="hl std">errorBiasCorrectedGLSestim[</span><span class="hl num">1</span><span class="hl std">]</span><span class="hl opt">^</span><span class="hl num">2</span> <span class="hl opt">+</span> <span class="hl std">pglsME.glsme</span><span class="hl opt">$</span><span class="hl std">errorBiasCorrectedGLSestim[</span><span class="hl num">2</span><span class="hl std">]</span><span class="hl opt">^</span><span class="hl num">2</span> <span class="hl opt">*</span>
-    <span class="hl kwd">mean</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.body)</span><span class="hl opt">^</span><span class="hl num">2</span>
-<span class="hl kwd">sqrt</span><span class="hl std">(int_var)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## [1] 0.6859
-</pre></div>
-<div class="source"><pre class="knitr r"><span class="hl com"># from this the error range around the non-centred intercept can be given:</span>
-<span class="hl std">intercept_range</span> <span class="hl kwb">=</span> <span class="hl kwd">rbind</span><span class="hl std">(pglsME.glsme</span><span class="hl opt">$</span><span class="hl std">BiasCorrectedGLSestimate[</span><span class="hl num">1</span><span class="hl std">]</span> <span class="hl opt">-</span> <span class="hl std">pglsME.glsme</span><span class="hl opt">$</span><span class="hl std">BiasCorrectedGLSestimate[</span><span class="hl num">2</span><span class="hl std">]</span> <span class="hl opt">*</span>
-    <span class="hl kwd">mean</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.body)</span> <span class="hl opt">-</span> <span class="hl kwd">sqrt</span><span class="hl std">(int_var), pglsME.glsme</span><span class="hl opt">$</span><span class="hl std">BiasCorrectedGLSestimate[</span><span class="hl num">1</span><span class="hl std">]</span> <span class="hl opt">-</span>
-    <span class="hl std">pglsME.glsme</span><span class="hl opt">$</span><span class="hl std">BiasCorrectedGLSestimate[</span><span class="hl num">2</span><span class="hl std">]</span> <span class="hl opt">*</span> <span class="hl kwd">mean</span><span class="hl std">(data.spec</span><span class="hl opt">$</span><span class="hl std">lg.body)</span> <span class="hl opt">+</span> <span class="hl kwd">sqrt</span><span class="hl std">(int_var))</span>
-<span class="hl std">intercept_range</span>
-</pre></div>
-<div class="output"><pre class="knitr r">##         [,1]
+int_var</span> =</span> pglsME.glsme</span>$</span>errorBiasCorrectedGLSestim[</span>1</span>]</span>^</span>2</span> +</span> pglsME.glsme</span>$</span>errorBiasCorrectedGLSestim[</span>2</span>]</span>^</span>2</span> *</span>
+    mean</span>(data.spec</span>$</span>lg.body)</span>^</span>2</span>
+sqrt</span>(int_var)</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## [1] 0.6859
+</code></pre></div>
+<div class="source"><pre class="knitr r"><code><span class="hl com"># from this the error range around the non-centred intercept can be given:</span>
+intercept_range</span> =</span> rbind</span>(pglsME.glsme</span>$</span>BiasCorrectedGLSestimate[</span>1</span>]</span> -</span> pglsME.glsme</span>$</span>BiasCorrectedGLSestimate[</span>2</span>]</span> *</span>
+    mean</span>(data.spec</span>$</span>lg.body)</span> -</span> sqrt</span>(int_var), pglsME.glsme</span>$</span>BiasCorrectedGLSestimate[</span>1</span>]</span> -</span>
+    pglsME.glsme</span>$</span>BiasCorrectedGLSestimate[</span>2</span>]</span> *</span> mean</span>(data.spec</span>$</span>lg.body)</span> +</span> sqrt</span>(int_var))</span>
+intercept_range</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>##         [,1]
 ## [1,] -0.6237
 ## [2,]  0.7481
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
 		<h4>MCMCglmm</h4>
 		<p> To prepare the dataset, we need to generate a column named 'animal'</p>
-<div class="chunk" id="unnamed-chunk-9"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl kwd">library</span><span class="hl std">(MCMCglmm)</span>
-<span class="hl std">data.spec</span> <span class="hl kwb">=</span> <span class="hl kwd">read.table</span><span class="hl std">(</span><span class="hl str">&quot;primate_spec.txt&quot;</span><span class="hl std">,</span> <span class="hl kwc">sep</span> <span class="hl std">=</span> <span class="hl str">&quot;\t&quot;</span><span class="hl std">,</span> <span class="hl kwc">header</span> <span class="hl std">=</span> <span class="hl num">TRUE</span><span class="hl std">)</span>
-<span class="hl std">data.ind</span> <span class="hl kwb">=</span> <span class="hl kwd">read.table</span><span class="hl std">(</span><span class="hl str">&quot;primate_ind.txt&quot;</span><span class="hl std">,</span> <span class="hl kwc">sep</span> <span class="hl std">=</span> <span class="hl str">&quot;\t&quot;</span><span class="hl std">,</span> <span class="hl kwc">header</span> <span class="hl std">=</span> <span class="hl num">TRUE</span><span class="hl std">)</span>
-<span class="hl std">tree</span> <span class="hl kwb">=</span> <span class="hl kwd">read.tree</span><span class="hl std">(</span><span class="hl str">&quot;primate_tree.phy&quot;</span><span class="hl std">)</span>
-<span class="hl std">data.spec</span><span class="hl opt">$</span><span class="hl std">animal</span> <span class="hl kwb">=</span> <span class="hl std">data.spec</span><span class="hl opt">$</span><span class="hl std">species</span>
-<span class="hl std">data.ind</span><span class="hl opt">$</span><span class="hl std">animal</span> <span class="hl kwb">=</span> <span class="hl std">data.ind</span><span class="hl opt">$</span><span class="hl std">species</span>
-</pre></div>
+<div class="chunk" id="unnamed-chunk-9"><div class="rcode"><div class="source"><pre class="knitr r"><code>library</span>(MCMCglmm)</span>
+data.spec</span> =</span> read.table</span>(</span>&quot;primate_spec.txt&quot;</span>,</span> sep</span> =</span> &quot;\t&quot;</span>,</span> header</span> =</span> TRUE</span>)</span>
+data.ind</span> =</span> read.table</span>(</span>&quot;primate_ind.txt&quot;</span>,</span> sep</span> =</span> &quot;\t&quot;</span>,</span> header</span> =</span> TRUE</span>)</span>
+tree</span> =</span> read.tree</span>(</span>&quot;primate_tree.phy&quot;</span>)</span>
+data.spec</span>$</span>animal</span> =</span> data.spec</span>$</span>species</span>
+data.ind</span>$</span>animal</span> =</span> data.ind</span>$</span>species</span>
+</code></pre></div>
 </div></div>
 
 		
 		<p>When measurement error is ignored, and species-specific data are used (equivalent with PGLS)</p>
-<div class="chunk" id="unnamed-chunk-10"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl std">prior</span> <span class="hl kwb">&lt;-</span> <span class="hl kwd">list</span><span class="hl std">(</span><span class="hl kwc">R</span> <span class="hl std">=</span> <span class="hl kwd">list</span><span class="hl std">(</span><span class="hl kwc">V</span> <span class="hl std">=</span> <span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">nu</span> <span class="hl std">=</span> <span class="hl num">0.002</span><span class="hl std">),</span> <span class="hl kwc">G</span> <span class="hl std">=</span> <span class="hl kwd">list</span><span class="hl std">(</span><span class="hl kwc">G1</span> <span class="hl std">=</span> <span class="hl kwd">list</span><span class="hl std">(</span><span class="hl kwc">V</span> <span class="hl std">=</span> <span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">nu</span> <span class="hl std">=</span> <span class="hl num">0.002</span><span class="hl std">)))</span>
-<span class="hl std">mcmc</span> <span class="hl kwb">=</span> <span class="hl kwd">MCMCglmm</span><span class="hl std">(lg.brain</span> <span class="hl opt">~</span> <span class="hl std">lg.body,</span> <span class="hl kwc">random</span> <span class="hl std">=</span> <span class="hl opt">~</span><span class="hl std">animal,</span> <span class="hl kwc">data</span> <span class="hl std">= data.spec,</span> <span class="hl kwc">pedigree</span> <span class="hl std">= tree,</span>
-    <span class="hl kwc">prior</span> <span class="hl std">= prior,</span> <span class="hl kwc">verbose</span> <span class="hl std">= F,</span> <span class="hl kwc">family</span> <span class="hl std">=</span> <span class="hl str">&quot;gaussian&quot;</span><span class="hl std">,</span> <span class="hl kwc">nodes</span> <span class="hl std">=</span> <span class="hl str">&quot;TIPS&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">summary</span><span class="hl std">(mcmc)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## 
+<div class="chunk" id="unnamed-chunk-10"><div class="rcode"><div class="source"><pre class="knitr r"><code>prior</span> &lt;-</span> list</span>(</span>R</span> =</span> list</span>(</span>V</span> =</span> 1</span>,</span> nu</span> =</span> 0.002</span>),</span> G</span> =</span> list</span>(</span>G1</span> =</span> list</span>(</span>V</span> =</span> 1</span>,</span> nu</span> =</span> 0.002</span>)))</span>
+mcmc</span> =</span> MCMCglmm</span>(lg.brain</span> ~</span> lg.body,</span> random</span> =</span> ~</span>animal,</span> data</span> = data.spec,</span> pedigree</span> = tree,</span>
+    prior</span> = prior,</span> verbose</span> = F,</span> family</span> =</span> &quot;gaussian&quot;</span>,</span> nodes</span> =</span> &quot;TIPS&quot;</span>)</span>
+summary</span>(mcmc)</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## 
 ##  Iterations = 3001:12991
 ##  Thinning interval  = 10
 ##  Sample size  = 1000 
@@ -1120,34 +1120,34 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ## lg.body        0.2996   0.2282   0.3870     1000 <0.001 ***
 ## ---
 ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		
 		<p>When measurement error is considered on the predictor variable, and individual-specific data are used (phylogenetic mixed model)</p>
-<div class="chunk" id="unnamed-chunk-11"><div class="rcode"><div class="source"><pre class="knitr r"><span class="hl com"># we need within-subject centering to do this (van de Pol and Wright 2009),</span>
+<div class="chunk" id="unnamed-chunk-11"><div class="rcode"><div class="source"><pre class="knitr r"><code><span class="hl com"># we need within-subject centering to do this (van de Pol and Wright 2009),</span>
 <span class="hl com"># the approprate data transformation:</span>
-<span class="hl std">data.ind</span><span class="hl opt">$</span><span class="hl std">lg.body</span> <span class="hl kwb">=</span> <span class="hl kwd">log</span><span class="hl std">(data.ind</span><span class="hl opt">$</span><span class="hl std">body)</span>
-<span class="hl std">data.ind</span><span class="hl opt">$</span><span class="hl std">lg.brain</span> <span class="hl kwb">=</span> <span class="hl kwd">log</span><span class="hl std">(data.ind</span><span class="hl opt">$</span><span class="hl std">brain)</span>
-<span class="hl std">means</span> <span class="hl kwb">=</span> <span class="hl kwd">tapply</span><span class="hl std">(</span><span class="hl kwc">X</span> <span class="hl std">= data.ind</span><span class="hl opt">$</span><span class="hl std">lg.body,</span> <span class="hl kwc">INDEX</span> <span class="hl std">= data.ind</span><span class="hl opt">$</span><span class="hl std">species,</span> <span class="hl kwc">FUN</span> <span class="hl std">= mean)</span>
-<span class="hl std">N</span> <span class="hl kwb">=</span> <span class="hl kwd">tapply</span><span class="hl std">(</span><span class="hl kwc">X</span> <span class="hl std">= data.ind</span><span class="hl opt">$</span><span class="hl std">lg.body,</span> <span class="hl kwc">INDEX</span> <span class="hl std">= data.ind</span><span class="hl opt">$</span><span class="hl std">species,</span> <span class="hl kwc">FUN</span> <span class="hl std">= length)</span>
-<span class="hl std">mean.vector</span> <span class="hl kwb">=</span> <span class="hl kwd">vector</span><span class="hl std">()</span>
-<span class="hl kwa">for</span> <span class="hl std">(k</span> <span class="hl kwa">in</span> <span class="hl num">1</span><span class="hl opt">:</span><span class="hl kwd">length</span><span class="hl std">(means)) {</span>
-    <span class="hl std">mean.set</span> <span class="hl kwb">=</span> <span class="hl kwd">rep</span><span class="hl std">(means[k], N[k])</span>
-    <span class="hl std">mean.vector</span> <span class="hl kwb">=</span> <span class="hl kwd">rbind</span><span class="hl std">(mean.vector,</span> <span class="hl kwd">as.data.frame</span><span class="hl std">(mean.set))</span>
-<span class="hl std">}</span>
-<span class="hl std">data.ind</span><span class="hl opt">$</span><span class="hl std">body_av</span> <span class="hl kwb">=</span> <span class="hl std">mean.vector[,</span> <span class="hl num">1</span><span class="hl std">]</span>
-<span class="hl std">data.ind</span><span class="hl opt">$</span><span class="hl std">body_centr</span> <span class="hl kwb">&lt;-</span> <span class="hl std">data.ind</span><span class="hl opt">$</span><span class="hl std">lg.body</span> <span class="hl opt">-</span> <span class="hl std">data.ind</span><span class="hl opt">$</span><span class="hl std">body_av</span>
+data.ind</span>$</span>lg.body</span> =</span> log</span>(data.ind</span>$</span>body)</span>
+data.ind</span>$</span>lg.brain</span> =</span> log</span>(data.ind</span>$</span>brain)</span>
+means</span> =</span> tapply</span>(</span>X</span> = data.ind</span>$</span>lg.body,</span> INDEX</span> = data.ind</span>$</span>species,</span> FUN</span> = mean)</span>
+N</span> =</span> tapply</span>(</span>X</span> = data.ind</span>$</span>lg.body,</span> INDEX</span> = data.ind</span>$</span>species,</span> FUN</span> = length)</span>
+mean.vector</span> =</span> vector</span>()</span>
+<span class="hl kwa">for</span> (k</span> <span class="hl kwa">in</span> 1</span>:</span>length</span>(means)) {</span>
+    mean.set</span> =</span> rep</span>(means[k], N[k])</span>
+    mean.vector</span> =</span> rbind</span>(mean.vector,</span> as.data.frame</span>(mean.set))</span>
+}</span>
+data.ind</span>$</span>body_av</span> =</span> mean.vector[,</span> 1</span>]</span>
+data.ind</span>$</span>body_centr</span> &lt;-</span> data.ind</span>$</span>lg.body</span> -</span> data.ind</span>$</span>body_av</span>
 
 <span class="hl com"># the model based on individual-specific data</span>
-<span class="hl std">prior2</span> <span class="hl kwb">=</span> <span class="hl kwd">list</span><span class="hl std">(</span><span class="hl kwc">G</span> <span class="hl std">=</span> <span class="hl kwd">list</span><span class="hl std">(</span><span class="hl kwc">G1</span> <span class="hl std">=</span> <span class="hl kwd">list</span><span class="hl std">(</span><span class="hl kwc">V</span> <span class="hl std">=</span> <span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">nu</span> <span class="hl std">=</span> <span class="hl num">0.02</span><span class="hl std">),</span> <span class="hl kwc">G2</span> <span class="hl std">=</span> <span class="hl kwd">list</span><span class="hl std">(</span><span class="hl kwc">V</span> <span class="hl std">=</span> <span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">nu</span> <span class="hl std">=</span> <span class="hl num">0.02</span><span class="hl std">)),</span>
-    <span class="hl kwc">R</span> <span class="hl std">=</span> <span class="hl kwd">list</span><span class="hl std">(</span><span class="hl kwc">V</span> <span class="hl std">=</span> <span class="hl num">1</span><span class="hl std">,</span> <span class="hl kwc">nu</span> <span class="hl std">=</span> <span class="hl num">0.02</span><span class="hl std">))</span>
-<span class="hl std">mcmc.ind.centr</span> <span class="hl kwb">=</span> <span class="hl kwd">MCMCglmm</span><span class="hl std">(lg.brain</span> <span class="hl opt">~</span> <span class="hl std">body_centr</span> <span class="hl opt">+</span> <span class="hl std">body_av,</span> <span class="hl kwc">random</span> <span class="hl std">=</span> <span class="hl opt">~</span><span class="hl std">animal</span> <span class="hl opt">+</span>
-    <span class="hl std">species,</span> <span class="hl kwc">data</span> <span class="hl std">= data.ind,</span> <span class="hl kwc">pedigree</span> <span class="hl std">= tree,</span> <span class="hl kwc">prior</span> <span class="hl std">= prior2,</span> <span class="hl kwc">verbose</span> <span class="hl std">= F,</span>
-    <span class="hl kwc">family</span> <span class="hl std">=</span> <span class="hl str">&quot;gaussian&quot;</span><span class="hl std">,</span> <span class="hl kwc">nodes</span> <span class="hl std">=</span> <span class="hl str">&quot;TIPS&quot;</span><span class="hl std">)</span>
-<span class="hl kwd">summary</span><span class="hl std">(mcmc.ind.centr)</span>
-</pre></div>
-<div class="output"><pre class="knitr r">## 
+prior2</span> =</span> list</span>(</span>G</span> =</span> list</span>(</span>G1</span> =</span> list</span>(</span>V</span> =</span> 1</span>,</span> nu</span> =</span> 0.02</span>),</span> G2</span> =</span> list</span>(</span>V</span> =</span> 1</span>,</span> nu</span> =</span> 0.02</span>)),</span>
+    R</span> =</span> list</span>(</span>V</span> =</span> 1</span>,</span> nu</span> =</span> 0.02</span>))</span>
+mcmc.ind.centr</span> =</span> MCMCglmm</span>(lg.brain</span> ~</span> body_centr</span> +</span> body_av,</span> random</span> =</span> ~</span>animal</span> +</span>
+    species,</span> data</span> = data.ind,</span> pedigree</span> = tree,</span> prior</span> = prior2,</span> verbose</span> = F,</span>
+    family</span> =</span> &quot;gaussian&quot;</span>,</span> nodes</span> =</span> &quot;TIPS&quot;</span>)</span>
+summary</span>(mcmc.ind.centr)</span>
+</code></pre></div>
+<div class="output"><pre class="knitr r"><code>## 
 ##  Iterations = 3001:12991
 ##  Thinning interval  = 10
 ##  Sample size  = 1000 
@@ -1177,7 +1177,7 @@ Rvalue = mod.mcmc$VCV[, 1]/(mod.mcmc$VCV[, 1] + mod.mcmc$VCV[, 2])
 ## body_av         0.258    0.184    0.318     1000 <0.001 ***
 ## ---
 ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-</pre></div>
+</code></pre></div>
 </div></div>
 
 		<p>The slope for 'body_av' that gives the interspecific slope that is controlled for phylogeny and within-species variance in body mass (predictor).</p>
