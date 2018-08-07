@@ -68,7 +68,7 @@
 <body>
 <h3>Phylogenetic Generalized Least Squares in R</h3>
 
-<h3><i>Data</i></h3>	
+<h3><i>Function</i></h3>	
 		<p style="padding-left: 30px;"><code>"vcv2phylo.R"</code>, source script to reconstruct a phylogenetic tree from a phylogenetic variance-covariance matrix "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch5/vcv2phylo.R <i>- right click, Save as...</i>
 
 Here we give an example PGLS analysis using a tree and data from the <b>ade4</b> package. We analyse the data using functions from the <b>ape</b> and <b>nlme</b> packages. There are several other ways to conduct PGLS analyses in R, most notably using the <b>pgls</b> function in the <b>caper</b> package. We choose to present an analysis using <b>nlme</b> as this is mature, general purpose software with useful "helper" functions, and it ships with the base R distribution.
