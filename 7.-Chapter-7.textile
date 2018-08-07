@@ -460,7 +460,6 @@ legend(x = "bottomright", legend = c(paste("var = ", round(mean(fittedB[21:101,
 </div><div class="rimage default"><img src="figure/unnamed-chunk-1.png" title="plot of chunk unnamed-chunk-1" alt="plot of chunk unnamed-chunk-1" class="plot" /></div></div>
 
 		<p>The cicles are species-specific means as can be calculated from the raw individual-specific data by using their arithemtic means or Bayesian MCMC-based estimates that incorporate phylogenetic constraints. Legend on the bottom right shows the assumed common intraspecific variance, trait value at the root of the phylogeny and evolutionary rate.</p>
-		<p></p>
 		
 		<p>Model assuming heterogeneous variance</p>
 <div class="chunk" id="unnamed-chunk-2"><div class="rcode"><div class="source"><pre class="knitr r"><code>fittedB = fitBayes(tree, brain, ngen = 10000, method = "full")
@@ -721,7 +720,7 @@ summary(pglsME.nlme)
 %aX1 = 7.4533
 %s2X1 = 0.82363
 </code></pre></div>
-<p> </p>
+
 <div class="output"><pre class="knitr r"><code>
 %METHOD = ML
 %
@@ -745,7 +744,7 @@ summary(pglsME.nlme)
 %-2LL = 276.0074
 %AIC(par=5) = 286.0074
 </code></pre></div>
-<p> </p>
+
 <div class="output"><pre class="knitr r"><code>
 %METHOD = REML
 %
