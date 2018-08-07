@@ -9,3 +9,4 @@ Please note that the Wiki pages and the repository are still <b><u>under constru
 <hr>"Chapter 4 – Graphical Methods for Visualizing Comparative Data on Phylogenies":https://github.com/MPCMEvolution/MPCMArchive/wiki/4.-Chapter-4
 <hr>"Chapter 5 – A Primer on Phylogenetic Generalised Least Squares":https://github.com/MPCMEvolution/MPCMArchive/wiki/5.-Chapter-5
 <hr>"Chapter 6 – Statistical Issues and Assumptions of Phylogenetic Generalized Least Squares":https://github.com/MPCMEvolution/MPCMArchive/wiki/6.-Chapter-6
+<hr>"Chapter 7 – Uncertainties Due to Within-Species Variation in Comparative Studies: Measurement Errors and Statistical Weights":https://github.com/MPCMEvolution/MPCMArchive/wiki/7.-Chapter-7
