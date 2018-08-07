@@ -402,7 +402,13 @@ legend(x = "bottomright", legend = c(paste("w.ols, AIC = ", round(AIC(w.ols),
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch7/unnamed-chunk-4.png!
 		
 		<p> The best model is the phylogenetic model that does not consider weights. The weighted model overemphasizes the influence of the difference in sample sizes. Note the high repeatability of both traits, which already indicate that adjusting for unequal sampling is not important.</p>
-	
+
+		<h3><span style="text-decoration: underline;"><strong>References</strong></h3>
+	<ul>
+	<li>Arnold C, Matthews LJ, Nunn CL (2010) The 10kTrees website: a new online resource for primate hylogeny. Evol Anthropol 19: 114-118.</li>
+	<li>Paradis E, Claude J, Strimmer K (2004) APE: analyses of phylogenetics and evolution in R language. Bioinformatics 20: 289-290.</li>
+	<li>Pinheiro J, Bates D, DebRoy S, Sarkar D, R Development Core Team (2012) nlme: Linear and Nonlinear Mixed Effects Models. R package version 3.1-104.</li>
+	</ul>
 <hr>
 <h2>4) Fitting univariate evolutionary models with intraspecific varaince to estimate species-specific traits (means and variances), ancestral states, evolutionary rate and phylogenetic signal</h2>
 <hr>
