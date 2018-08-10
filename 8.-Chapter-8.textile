@@ -188,6 +188,10 @@ hr {
 
 </head>
 <body>
+<p><h4>Data</h4>
+        <p style="padding-left: 30px;"><strong>Storks</strong> (<code>"storks.csv"</code>), a comma separated file with number of storks, human birth rate, and area size in 17 European countries (From Matthews 2000)</p>
+        <p style="padding-left: 30px;"><strong>Rhinograds life history data</strong> (<code>"rhino.csv"</code>), comma separated file of life history traits for 100 species of Rhinogradentia. SP = Code of Species Name; BM = Average Body Mass; NL = Average Nose Length; LS = Average Litter Size; DD = Average Dispersal Distance; RS = Range Size</p>
+    <p style="padding-left: 30px;"><strong>Rhinograds phylogenetic tree</strong> (<code>"rhino.tree"</code>), Newick file of the Rhinogradentia phylogeny</p></p>
 <hr>
 <h2>1) The baby-delivering storks example</h2>
 <hr>
