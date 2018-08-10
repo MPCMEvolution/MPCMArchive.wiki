@@ -10,4 +10,4 @@ Please note that the Wiki pages and the repository are still <b><u>under constru
 <hr>"Chapter 5 – A Primer on Phylogenetic Generalised Least Squares":https://github.com/MPCMEvolution/MPCMArchive/wiki/5.-Chapter-5
 <hr>"Chapter 6 – Statistical Issues and Assumptions of Phylogenetic Generalized Least Squares":https://github.com/MPCMEvolution/MPCMArchive/wiki/6.-Chapter-6
 <hr>"Chapter 7 – Uncertainties Due to Within-Species Variation in Comparative Studies: Measurement Errors and Statistical Weights":https://github.com/MPCMEvolution/MPCMArchive/wiki/7.-Chapter-7
-<hr>"C":https://github.com/MPCMEvolution/MPCMArchive/wiki/8.-Chapter-8
+<hr>"Chapter 8 – An Introduction to Phylogenetic Path Analysis":https://github.com/MPCMEvolution/MPCMArchive/wiki/8.-Chapter-8
