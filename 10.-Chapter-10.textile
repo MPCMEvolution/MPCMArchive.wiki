@@ -167,27 +167,28 @@ Let’s start by using the default values, and type run to start the analysis. A
 
 In a real analysis you will have to spend time adjusting these parameters and it can be quite tricky. However, to get you started here are some sensible values. Open up your input command file. Change the number on the second line to 2 so that the program will perform a MCMC analysis. Write the following lines:
 
+<pre><code>
 3
 2
 Sample 5000
 priorall exp 5
 run
+</code></pre>
 
 The command priorall exp 5 is telling BayesTraits to run an analysis using the same prior for each rate parameter. A prior distribution has specific distribution parameters (e.g. an exponential distribution has one such parameter, a gamma distribution has two). Here we are telling BayesTraits to use an exponential prior distribution with a mean parameter taking a value of 5. It is also perfectly possible to set different priors for different parameters using commands such as prior q12 exp 3, etc.). Another option is to use a hyper prior, which is less restrictive in that the distribution parameters of the prior themselves can vary (they are seeded from a uniform distribution between specified values). For example, you can give the command hp q12 exp 0 30 (this command is telling the analysis to select parameter values from exponential prior distributions that can have a mean values anywhere between 0 and 30).  
 
 After typing in the above commands allow the program to run and then examine the output in your spreadsheet program. The various output columns are explained in Table 2 below. Notice the variation in likelihood and parameter estimates from each sample of the MCMC. To see if the chain is sampling well from the posterior distribution we can create a line plot of the likelihood from each sample of the chain (Figure 10). If the chain is sampling from the posterior distribution well, it should show no trend towards increasingly higher likelihoods but should instead be fluctuating between higher and lower values. You may not see the initial hill-climbing phase of the MCMC because the burnin command tells BayesTraits to return samples from the chain only after a certain number of iterations. To confirm that the chain really has converged on the posterior distribution you should run the analysis several times and see if the different chains produce similar distributions of likelihoods and parameter estimates. 
 
+<table><tr><td>Column</td>	<td>Explanation</td></tr>
+<tr><td>Iteration</td>	<td>The point in the chain at which the sample was taken</td></tr>
+<tr><td>Lh</td>	<td>Log likelihood of the model</td></tr>
+<tr><td>Harmonic Mean</td>	<td>The running Harmonic mean of the likelihoods. This is used as an approximation of the marginal mean and the final value is used in hypothesis testing (see below)</td></tr>
+<tr><td>Tree No</td>	<td>The tree used in the calculation for each sample. The MCMC should sample all trees with approximately equal probability.</td></tr>
+<tr><td>q12-q43</td>	<td>Values of rate parameters</td></tr>
+<tr><td>Root</td>	<td>Estimated probability of each state combination at the root of the tree (other nodes can be estimated using the addNode or addMRCA commands – see the BayesTraits manual)</td></tr>
+<tr><td>q12-q43 means</td>	<td>NB: extra variables such as these are only shown when using hyperpriors. These are the values used to seed the prior distribution (again these should well distributed and not pushing up against an upper or lower boundary)</td></tr></table>
 
-Column	Explanation
-Iteration	The point in the chain at which the sample was taken 
-Lh	Log likelihood of the model
-Harmonic Mean	The running Harmonic mean of the likelihoods. This is used as an approximation of the marginal mean and the final value is used in hypothesis testing (see below)
-Tree No	The tree used in the calculation for each sample. The MCMC should sample all trees with approximately equal probability.
-q12-q43	Values of rate parameters 
-Root	Estimated probability of each state combination at the root of the tree (other nodes can be estimated using the addNode or addMRCA commands – see the BayesTraits manual)
-q12-q43 means	NB: extra variables such as these are only shown when using hyperpriors. These are the values used to seed the prior distribution (again these should well distributed and not pushing up against an upper or lower boundary)
-
-Table 2. Variables from the results of Bayesian MCMC analyses and their meaning 
+<i>Table 2. Variables from the results of Bayesian MCMC analyses and their meaning</i>
 
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch10/unnamed-chunk-10.png!
 
