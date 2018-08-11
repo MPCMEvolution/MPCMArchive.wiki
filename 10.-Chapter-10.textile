@@ -7,19 +7,16 @@
 <code>"BayesTraits"</code> {Command-line driven executable} (Pagel & Meade 2006)
 <code>"Mesquite"</code> (Maddison & Maddison 2009)
 
-
 <p><h4>Data</h4></p>
 <code>Primates.txt</code>: 	tab separated text file, data on the presence or absence of oestrus advertisement, and the presence or absence of multi-male groups for 60 Old World Monkey and Great Ape species "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch10/Primates.txt <i>- right click, Save as...</i>
 
 <code>Primates.trees</code>:	a sample of evolutionary trees in nexus format showing the phylogenetic relationships between these 60 species created using genetic data. "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch10/Primates.trees <i>- right click, Save as...</i>
-
 
 <h3>Tutorials and exercises</h3>
 
 <h3>Introduction</h3>
 
 In this practical we’re going to be using the program BayesTraits for performing phylogenetic comparative analyses of discrete characters in a Bayesian MCMC framework. This program is free to "download":http://www.evolution.reading.ac.uk/SoftwareMain.html. The aim of the practical is to familiarize yourself with the program and introduce some of the features and types of analyses that it can perform. The practical is designed to get you up-and-running in using BayesTraits and is by no means meant as a full introduction to Bayesian statistics. Please refer to the chapters in the book for information about the theoretical issues involved in Phylogenetic Comparative Methods. The manual that accompanies the download of BayesTraits also provides more information about the capabilities of BayesTraits and should be consulted if you want to use the program for your own analyses. This practical will introduce the concept of model-based approaches via the Maximum Likelihood method of estimation (which should be used as a first-step in these kinds of analyses in any case), before going on to demonstrate how full Bayesian analyses can be performed. At the end of the practical we will introduce a check-list of the steps you need to take, and the things you need to look out for and check in order to achieve a reliable Bayesian analysis.
-
 
 <h3>Data</h3>
 
@@ -31,7 +28,6 @@ The data we will be using were introduced in the main book chapter and are taken
 
 
 <h3>Basic information about BayesTraits</h3>
-
 
 BayesTraits is command line driven (i.e. there is no graphical user interface) so we have to enter all commands using the keyboard. To run analyses in BayesTraits we need two types of file: 1) a tree file containing a phylogenetic tree, or sample of trees, 2) a data file containing the trait data to be analyzed. BayesTraits requires input phylogenetic trees to be in NEXUS format (i.e. it should have a #NEXUS tag at the top of the file). For this practical the trees are in the file Primates.trees. The trait data are in the file Primates.txt. The species names need to be listed in the first column (these need to be <b><u>exactly the same</u></b> as in your tree file) with trait data in subsequent columns separated by a tab like this:
 
@@ -95,6 +91,9 @@ The program will perform a Maximum Likelihood analysis on each tree in the treef
 <i>Example 3 Dependent Model and comparing models</i>
 Now, run BayesTraits the same way you did before but this time in the menu select option 3 DISCRETE: Dependent Model. You should notice there are now more parameters to be estimated. These are labeled q12, q13, q21, q24, q31, q34, q42, q43 and relate to trait changes in the following way 
 
+columns	- to
+rows	- from 
+
 <table><tr><td></td>	<td>0,0</td>	<td>0,1</td>	<td>1,0</td>	<td>1,1</td></tr>
 <tr><td>0,0</td>	<td>-</td>	<td>q12</td>	<td>q13</td>	<td>0</td></tr>
 <tr><td>0,1</td>	<td>q21</td>	<td>-</td>	<td>0</td>	<td>q24</td></tr>
@@ -107,10 +106,9 @@ Remember that in our data 0,0 refers to the absence of oestrus advertisement and
  
 <i>Figure 6. Dependent model of evolution for our two traits</i>
 
-
 So that we don’t overwrite our previous results, let’s tell BayesTraits to store the next output in a new log-file (lf) (note that the first character is an “L” not an “I”), so type:
 
-lf primates_ML_dependent.txt
+<pre><code>lf primates_ML_dependent.txt</code></pre>
 
 If we run the analysis using the default settings we obtain the output for each tree in the sample (you may notice the analysis takes a little longer, this is because of the extra parameters that have to be estimated under the dependent model).
 
@@ -120,31 +118,28 @@ If we run the analysis using the default settings we obtain the output for each 
 
 Again we see variability from tree to tree in likelihood scores and parameter values (Figure 7). This time the likelihood scores are around -34 log-units. In order to assess whether the dependent model is better than the independent model we can compare the likelihoods of the different for each tree using a likelihood ratio test. The likelihood ratio (LR) statistic is calculated as follows:
 
-LR= -2(log-likelihood(H0 model) – log-likelihood(H1 model))
-(1)
+<pre><code>LR= -2(log-likelihood(H0 model) – log-likelihood(H1 model))		(1)</code></pre>
 
 As we noted in the chapter the LR is often taken to approximate a chi-squared distribution with degrees of freedom equal to the difference in the number of parameters between the two models. In this case the degrees of freedom would be 4 (the dependent model has 8 rate parameters and the independent model has 4). The critical value at which we begin to obtain p-values less than 0.05 is 9.49. In these analyses the difference between the models is around 6-9 log-units, and gives LR statistics that range between around 12 and 18. These values are well above the critical value meaning that the dependent model is consistently significantly better than the independent. Unfortunately there is no way to combine maximum likelihood results from a sample of trees like this to come up with an overall assessment of the support for one model over the other, this can only be done in the Bayesian analyses. 
 
-
-Using command files in BayesTraits
+<h3>Using command files in BayesTraits</h3>
 
 To save yourself unnecessary typing you can use a command file to automatically run analyses (this is particularly good if you have a number of commands to enter each time). 
 
-Example 4 creating and using command files
+<i>Example 4 creating and using command files</i>
 Open up your text editor. The first line will be the number of the analysis we want to run from the first menu in BayesTraits (1-6). We want to run DISCRETE so type 2 or 3 on the first line. The second line refers to the second menu of BayesTraits (Maximum Likelihood or MCMC analysis). Type 1 for a ML analysis. In the following lines we can add any other commands such as lf… (see Figure 8). Finally at the end type run. Save this file (something like command_file.txt), and then to run the commands from the command file instead of the keyboard when you run BayesTraits again type:
 
-BayesTraits.exe Primates.trees Primates.txt < command_file.txt
+<pre><code>BayesTraits.exe Primates.trees Primates.txt < command_file.txt</code></pre>
 
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch10/unnamed-chunk-8.png!
 
 <i>Figure 8. Example of a command file that can be used in BayesTraits</i>
 
-
-An introduction to Bayesian MCMC analyses using a sample of phylogenetic trees
+<h3>An introduction to Bayesian MCMC analyses using a sample of phylogenetic trees</h3>
 
 In BayesTraits the same analyses described above can also be done within a Bayesian framework. Importantly, as discussed in the book chapter, this approach allows us to integrate the analyses over a sample of phylogenetic trees. 
 
-Example 5 Running a dependent model in MCMC mode
+<i>Example 5 Running a dependent model in MCMC mode</i>
 Go back to your command prompt and start BayesTraits again (Don’t use the input command file at this stage). Let’s run a dependent model of evolution but this time using the Bayesian MCMC framework. On the second BayesTraits menu choose MCMC (option 2)(not Maximum Likelihood). Notice the different options and parameters
 
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch10/unnamed-chunk-9.png! 
@@ -153,17 +148,16 @@ Go back to your command prompt and start BayesTraits again (Don’t use the inpu
 
 As the chapter discussed, in a Bayesian analysis, rather than getting a single set of parameter values we get a sample of values that have been drawn from the posterior distribution. This distribution is sampled using the Markov Chain Monte Carlo (MCMC) method. This is a chain that visits parameter values in proportion to their likelihood (i.e. those values that return higher likelihoods are visited more often). Most of the options in this menu relate to properties of the chain so that it ends up sampling from the appropriate region of parameter space as efficiently as possible. The important options are explained in Table 1, and relate to issues discussed in the chapter.
 
+<table><tr><td><b>Option</b></td>	<td><b>Explanation</b></td></tr>
+<tr><td>Sample</td>	<td>Sample Period: The number of steps in the chain between samples being taken (sampling at a sensible frequency prevents autocorrelation)</td></tr>
+<tr><td>Iterations</td>	<td>The number of steps that the chain runs for (this needs to be long enough for the chain to converge on the posterior distribution, to produce an independent sample of parameter estimates, and for the Harmonic mean to stabilize – see below)</td></tr>
+<tr><td>Burnin</td>	<td>The number of iterations before samples are taken (this avoids taking samples before the chain has reached convergence, i.e. the burn-in period)</td></tr>
+<tr><td>Number of rates</td>	<td>The number of rate parameters in the model to be estimated (in the default dependent model this is 8, in the independent model this is 4; restricting rates to 0 or to be equal to other rates reduces the number of rates estimated – see below)</td></tr>
+<tr><td>Using a covarion model</td>	<td>This option allows the rates of change to switch between fast and slow over the tree, and therefore relaxes the assumption of a constant rate of change. To turn on the covarion, type cv</td></tr>
+<tr><td>Restrictions</td>	<td>Tells you if rate parameters have been set to take a value of 0, or have been set to be equal to each other</td></tr>
+<tr><td>Prior information</td>	<td>Prior distributions to be used for each rate parameter</td></tr></table>
 
-Option	Explanation
-Sample	Sample Period: The number of steps in the chain between samples being taken (sampling at a sensible frequency prevents autocorrelation)
-Iterations	The number of steps that the chain runs for (this needs to be long enough for the chain to converge on the posterior distribution, to produce an independent sample of parameter estimates, and for the Harmonic mean to stabilize – see below)
-Burnin	The number of iterations before samples are taken (this avoids taking samples before the chain has reached convergence, i.e. the burn-in period)
-Number of rates	The number of rate parameters in the model to be estimated (in the default dependent model this is 8, in the independent model this is 4; restricting rates to 0 or to be equal to other rates reduces the number of rates estimated – see below) 
-Using a covarion model	This option allows the rates of change to switch between fast and slow over the tree, and therefore relaxes the assumption of a constant rate of change. To turn on the covarion, type cv
-Restrictions	Tells you if rate parameters have been set to take a value of 0, or have been set to be equal to each other 
-Prior information	Prior distributions to be used for each rate parameter
-
-Table 1. Different options in the MCMC version of analyses of Discrete character in BayesTraits
+<i>Table 1. Different options in the MCMC version of analyses of Discrete character in BayesTraits</i>
 
 In practical terms, one important difference that you need to be aware of is the use of priors. As was discussed in the main chapter we need to specify the prior distribution of the parameters we are estimating. We need to be careful as sometimes the choice of prior can determine the result. How restrictive your prior distribution needs to be depends on the strength of the signal in your data. Ideally you want to use an uninformative prior (this is known as uniform prior and is the default in BayesTraits). You can use the information from the Maximum Likelihood analyses to help set your prior distribution. The BayesTraits manual that accompanies the software deals with this issue in more detail. At the moment let’s just start using the default option of uniform distributions on the range 0-100.
 
