@@ -222,15 +222,15 @@ More information about how to use BayesTraits can be gained from the manual that
 
 To help with future analyses the following checklist should serve as a guide to conducting reliable analyses in a Bayesian framework:
   
-1)  examine the effects of different priors. Uniform priors have the fewest assumptions, and hyperpriors are less restrictive than regular priors.
-2) check the posterior distribution of rate values (and prior distribution parameters where relevant) to make sure they are not bumping up against a boundary imposed by your prior
-3) set the sample option so that there is no significant autocorrelation between samples 
-4) the analysis should visit all trees in the sample with roughly equal probability
-5) check that the burnin phase of the MCMC has finished, and that the MCMC has converged, which leads to…
-6) run several analyses to check stability between runs in terms of likelihoods, and parameter values
-7) plot the harmonic mean is make sure it is stable as it can be hard to estimate
-8) The program was designed to be flexible and will allow you to create a variety of models and perform a range of analyses. It is best to be guided by theory wherever possible as it is possible to perform analyses or reach conclusions that may not be meaningful biologically. 
-9) The model parameters are estimated from the data, so it is important to make sure you have sufficient data to estimate the number of parameters required in your model. 
+<ol><li>examine the effects of different priors. Uniform priors have the fewest assumptions, and hyperpriors are less restrictive than regular priors.</li>
+<li>check the posterior distribution of rate values (and prior distribution parameters where relevant) to make sure they are not bumping up against a boundary imposed by your prior</li>
+<li>set the sample option so that there is no significant autocorrelation between samples</li>
+<li>the analysis should visit all trees in the sample with roughly equal probability</li>
+<li>check that the burnin phase of the MCMC has finished, and that the MCMC has converged, which leads to…</li>
+<li>run several analyses to check stability between runs in terms of likelihoods, and parameter values</li>
+<li>plot the harmonic mean is make sure it is stable as it can be hard to estimate</li>
+<li>The program was designed to be flexible and will allow you to create a variety of models and perform a range of analyses. It is best to be guided by theory wherever possible as it is possible to perform analyses or reach conclusions that may not be meaningful biologically.</li>
+<li>The model parameters are estimated from the data, so it is important to make sure you have sufficient data to estimate the number of parameters required in your model.</li></ol>
 
 Good luck with your analyses!
 
