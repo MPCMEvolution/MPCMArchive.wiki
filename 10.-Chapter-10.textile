@@ -33,7 +33,7 @@ The data we will be using were introduced in the main book chapter and are taken
 <h3>Basic information about BayesTraits</h3>
 
 
-BayesTraits is command line driven (i.e. there is no graphical user interface) so we have to enter all commands using the keyboard. To run analyses in BayesTraits we need two types of file: 1) a tree file containing a phylogenetic tree, or sample of trees, 2) a data file containing the trait data to be analyzed. BayesTraits requires input phylogenetic trees to be in NEXUS format (i.e. it should have a #NEXUS tag at the top of the file). For this practical the trees are in the file Primates.trees. The trait data are in the file Primates.txt. The species names need to be listed in the first column (these need to be exactly the same as in your tree file) with trait data in subsequent columns separated by a tab like this:
+BayesTraits is command line driven (i.e. there is no graphical user interface) so we have to enter all commands using the keyboard. To run analyses in BayesTraits we need two types of file: 1) a tree file containing a phylogenetic tree, or sample of trees, 2) a data file containing the trait data to be analyzed. BayesTraits requires input phylogenetic trees to be in NEXUS format (i.e. it should have a #NEXUS tag at the top of the file). For this practical the trees are in the file Primates.trees. The trait data are in the file Primates.txt. The species names need to be listed in the first column (these need to be <b><u>exactly the same</u></b> as in your tree file) with trait data in subsequent columns separated by a tab like this:
 
 <pre><code>Nasalis_larvatus		0		0
 Cercocebus_torquatus		1		1
@@ -43,29 +43,21 @@ Cercopithecus_nictitans		0		0</code></pre>
 
 There are no column headings and missing data needs to be represented by a hyphen ( - ).
 
+<br>
+<br>
+<i>Example 1 Running BayesTraits from the command prompt</i>
 
+<hr>
+<u>BayesTraits is run from the command prompt (if you double-click on it trying to open it like other programs then nothing much will happen).</u>
+<hr>
 
+In Windows the command prompt can be found in the Accessories folder, or can you can call it by searching for “command” in Windows Explorer or the Start Menu (on a Mac the program that brings up the command line is called Terminal). When you open up the command line you will be in your home directory. However, to make entering commands more straightforward it is preferable to be in the folder that contains the BayesTraits program. In Windows Explorer (or Finder etc.) navigate to the folder containing BayesTraits and copy the file path (i.e. something like <code>C:/Username/Documents/BayesTraits </code>, NB: the precise file path will depend on the folder structure of your computer). In the command prompt type cd (change directory) and paste the file path, e.g.: 
 
-Example 1 Running BayesTraits from the command prompt
-
-**********************************************************************
-BayesTraits is run from the command prompt (if you double-click on it trying to open it like other programs then nothing much will happen).
-**********************************************************************
-
-In Windows the command prompt can be found in the Accessories folder, or can you can call it by searching for “command” in Windows Explorer or the Start Menu (on a Mac the program that brings up the command line is called Terminal). When you open up the command line you will be in your home directory. However, to make entering commands more straightforward it is preferable to be in the folder that contains the BayesTraits program. In Windows Explorer (or Finder etc.) navigate to the folder containing BayesTraits and copy the file path (i.e. something like C:/Username/Documents/BayesTraits , NB: the precise file path will depend on the folder structure of your computer). In the command prompt type cd (change directory) and paste the file path, e.g.: 
-
-
-> cd C:/Username/Documents/BayesTraits 
-
-
+<pre><code>> cd C:/Username/Documents/BayesTraits </code></pre>
 
 You should now be in the folder that contains BayesTraits. You need to tell the command line to run BayesTraits and need to tell it which treefile and datafile you want to analyse. So in the command line type:
 
-
-BayesTraits.exe Primates.trees Primates.txt
-
-
-
+<pre><code>BayesTraits.exe Primates.trees Primates.txt<code></pre>
  
 and press return. A menu should appear with several different options, like this:
  
@@ -75,11 +67,11 @@ and press return. A menu should appear with several different options, like this
 
 The top three options (1-3) are for categorical variables, while the bottom three are for continuous traits (4-6) (NB: the precise options you see in this window may vary as BayesTraits develops and new options and capabilities are added). The MULTISTATE option is for analyzing a single trait that can take more than one state. The two DISCRETE options are for comparing the dependent and independent models of trait co-evolution using two binary traits. 
 
-Binary Trait Co-evolution in BayesTraits
+<h3>Binary Trait Co-evolution in BayesTraits</h3>
 
 In the next section we will see how we can run co-evolutionary analyses in BayesTraits. As you remember from the book chapter, under the independent model two binary traits evolve without influencing each other, whereas under the dependent model the rate of change of one trait can be influenced by the state of the other trait. We will first see an example of the commands used for the Independent model and the output it generates. We then move onto the Dependent model and see how models of evolution can be compared and assessed.
 
-Example 2 Independent model
+<i>Example 2 Independent model</i>
 In the BayesTraits menu select option 2 DISCRETE: Independent model by pressing the number 2 key. You will then be asked whether to run a Maximum Likelihood or a Bayesian MCMC analysis. We’ll be starting with Maximum Likelihood analyses first, so press number 1 key. Information about the default settings and parameter states will appear. This list tells you information about the analysis setup (it can be called up by typing info at any time before running an analysis) (see Figure 3). You will see that there are four rate parameters to be estimated alpha1, beta1, alpha2, and beta2. Alpha designates a change from 0 to 1, and beta from 1 to 0 (see Figure 3). The numbers after alpha and beta refer to the different traits in the same order as they are entered in columns in the data file, i.e. 1 is Oestrus, 2 is Mating System.
 
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch10/unnamed-chunk-3.png!
@@ -89,12 +81,10 @@ In the BayesTraits menu select option 2 DISCRETE: Independent model by pressing 
 !https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch10/unnamed-chunk-4.png!
 
 <i>Figure 4. Representation of the Independent model of evolution. In the example used in this practical the blue arrow is parameter alpha1, green is beta1, orange is alpha2, red is beta2.</i>
-
-
  
 First, let’s just run an analysis using these defaults. Type 
 
-run
+<pre><code>run</code></pre>
 
 The program will perform a Maximum Likelihood analysis on each tree in the treefile. The program will produce an output in the command line window, and will also write the results to a log-file. By default this file is named after the datafile with “.log.txt” added to the end (e.g. primates.txt.log.txt). You will see that the output gives the Maximum likelihood estimate (lh), the ML estimate of the four rate parameters, and the probability of the states at the root (two for each trait). It is often best to view these results by opening up the log-file in a spreadsheet program such as Excel. We can see that the likelihood is around -40 log units. The likelihood, the parameter estimates and the probability at the root all show some variation from tree to tree, indicating that this may be an important factor to be aware when assessing our results.
  
@@ -102,16 +92,14 @@ The program will perform a Maximum Likelihood analysis on each tree in the treef
 
 <i>Figure 5. Results of analysis using an independent model of evolution for first 10 trees in the treefile, displayed using a spreadsheet. The 7th column (Root – T1 – P(0)) denotes the probability Trait 1 (T1) was zero (i.e. oestrus advertisement was absent) at the root of the tree (i.e. the common ancestor of all the species in the tree). The 8th column represents the probability that T1 was 1 (i.e. oestrus advertisement was present). The 9th and 10th columns do the same for Trait 2.</i>
 
-Example 3 Dependent Model and comparing models
+<i>Example 3 Dependent Model and comparing models</i>
 Now, run BayesTraits the same way you did before but this time in the menu select option 3 DISCRETE: Dependent Model. You should notice there are now more parameters to be estimated. These are labeled q12, q13, q21, q24, q31, q34, q42, q43 and relate to trait changes in the following way 
 
-
-	0,0	0,1	1,0	1,1
-0,0
--	q12	q13	0
-0,1	q21	-	0	q24
-1,0	q31	0	-	q34
-1,1	0	q42	q43	-
+<table><tr><td></td>	<td>0,0</td>	<td>0,1</td>	<td>1,0</td>	<td>1,1</td></tr>
+<tr><td>0,0</td>	<td>-</td>	<td>q12</td>	<td>q13</td>	<td>0</td></tr>
+<tr><td>0,1</td>	<td>q21</td>	<td>-</td>	<td>0</td>	<td>q24</td></tr>
+<tr><td>1,0</td>	<td>q31</td>	<td>0</td>	<td>-</td>	<td>q34</td></tr>
+<tr><td>1,1</td>	<td>0</td>	<td>q42</td>	<td>q43</td>	<td>-</td></tr></table>
 
 Remember that in our data 0,0 refers to the absence of oestrus advertisement and the absence of multimale systems, while 0,1 refers to the absence of oestrus advertisement and the presence of multimale systems etc. (see Figure 6). 
 
