@@ -9,8 +9,8 @@
 
 
 <p><h4>Data</h4></p>
-<code>primates.txt</code>: 	tab separated text file, data on the presence or absence of oestrus advertisement, and the presence or absence of multi-male groups for 60 Old World Monkey and Great Ape species
-<code>primates.trees</code>:	a sample of evolutionary trees in nexus format showing the phylogenetic relationships between these 60 species created using genetic data. 
+<code>Primates.txt</code>: 	tab separated text file, data on the presence or absence of oestrus advertisement, and the presence or absence of multi-male groups for 60 Old World Monkey and Great Ape species "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch10/Primates.txt <i>- right click, Save as...</i>
+<code>Primates.trees</code>:	a sample of evolutionary trees in nexus format showing the phylogenetic relationships between these 60 species created using genetic data. "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch10/Primates.trees <i>- right click, Save as...</i>
 
 
 <h3>Tutorials and exercises</h3>
