@@ -179,7 +179,7 @@ The command priorall exp 5 is telling BayesTraits to run an analysis using the s
 
 After typing in the above commands allow the program to run and then examine the output in your spreadsheet program. The various output columns are explained in Table 2 below. Notice the variation in likelihood and parameter estimates from each sample of the MCMC. To see if the chain is sampling well from the posterior distribution we can create a line plot of the likelihood from each sample of the chain (Figure 10). If the chain is sampling from the posterior distribution well, it should show no trend towards increasingly higher likelihoods but should instead be fluctuating between higher and lower values. You may not see the initial hill-climbing phase of the MCMC because the burnin command tells BayesTraits to return samples from the chain only after a certain number of iterations. To confirm that the chain really has converged on the posterior distribution you should run the analysis several times and see if the different chains produce similar distributions of likelihoods and parameter estimates. 
 
-<table><tr><td>Column</td>	<td>Explanation</td></tr>
+<table><tr><td><b>Column</b></td>	<td><b>Explanation</b></td></tr>
 <tr><td>Iteration</td>	<td>The point in the chain at which the sample was taken</td></tr>
 <tr><td>Lh</td>	<td>Log likelihood of the model</td></tr>
 <tr><td>Harmonic Mean</td>	<td>The running Harmonic mean of the likelihoods. This is used as an approximation of the marginal mean and the final value is used in hypothesis testing (see below)</td></tr>
@@ -194,8 +194,7 @@ After typing in the above commands allow the program to run and then examine the
 
 <i>Figure 10. Line plot of likelihoods from samples of the MCMC. The likelihoods fluctuate between lower and higher values indicating that the chain has converged on the posterior distribution (the initial “burn-in” or “hill-climbing” phase of the chain is not seen here because the chain only begins sampling after the number of iterations indicated by the burnin command).</i>
 
-
-Comparing models using the Harmonic Mean
+<h3>Comparing models using the Harmonic Mean</h3>
 
 In a Bayesian framework we compare alternative models of evolution using the marginal likelihood of the different models. This is difficult to estimate but can be approximated using the Harmonic mean of the likelihoods of the samples from your chain. You take the value of the harmonic mean from the final iteration of your chain. It therefore needs to be stable (i.e. the harmonic mean should not change much after a period of time). You can check this by plotting out the harmonic mean in your spreadsheet program (see below). Try running an independent model using the MCMC method and compare the likelihoods and Harmonic means with that of the dependent model. Figure 11 shows the plot of the harmonic mean for the dependent model (blue) and the independent model (red). The harmonic mean sometimes takes large drops when the MCMC chains samples a lower likelihood value. Here it can be seen that the Harmonic mean in both runs is reasonably stable and not changed much in the second half of the analyses (although ideally we might want to check this does not change too much more by running longer analyses). The difference between independent and dependent models is around 5 log-units. As we discussed in the main chapter this value is doubled to calculate the Bayes Factor. A value of 10 on this scale relates to strong evidence in favour of the dependent model. 
 
@@ -203,14 +202,13 @@ In a Bayesian framework we compare alternative models of evolution using the mar
 
 <i>Figure 11. Line plot of the Harmonic means of the Independent model (Red) and the Dependent model (blue).</i>
 
-
-Examining rates of change
+<h3>Examining rates of change</h3>
 
 Having discerned that the dependent model is a better fit than the independent model we can discern more information about the evolutionary process by examining the rates of change. It is often useful to visualize these rates in the form of a flow diagram. It should be noted that the value of these rates depends on the branch lengths of the phylogenetic trees being used and should only be interpreted relative to each other (NB: however, values of 0 always indicate that this particular change is actually zero, i.e. it has not occurred). The figure below shows the dependent model flow diagram with the mean rates of change associated with each arrow. It can be seen that the highest rates of change are those going away from the state 1,0 (i.e. oestrus advertisement, non-multimale systems). This suggests that this state is unstable, and indeed none of the species in this dataset have this combination of traits. It is also possible to examine the order in which a change from a state of the absence of oestrus advertisement and a lack of multimale systems (0,0) to the presence of both of these traits (1,1) occurs. The value of q12 is greater than q13 suggesting that a change from a single male system to a multimale system occurs at a higher rate than a change to oestrus advertisement. This could be tested explicitly by setting q13 to zero, or by restricting q12 to be equal to q13 (see (Pagel 1994) for more information). In BayesTraits this is done by using the restrict command, e.g.:
 
-restrict q12 q13
+<pre><code>restrict q12 q13
 
-res q13 0
+res q13 0</code></pre>
 
 In effect these restriction commands create alternative evolutionary hypotheses that can be assessed using Bayes Factors in the same way as with the full unrestricted dependent and the independent models. This can give some indication about possible evolutionary pathways and the order in which traits change. It is important to note that to make strong claims about the order in which traits have changed it is advisable to explicitly infer the states of traits at ancestral nodes in the tree. This enables us to see where and when traits changed over the evolutionary history of the species being analysed. This issue is beyond the scope of this introductory practical except to say that it involves giving BayesTraits commands to either return the proportional probabilities of different trait states at a defined node. Alternatively, analyses can be run with that node constrained to be first in one of the states, then the other, and then comparing the likelihoods of these two alternative scenarios via Bayes Factors.  
 
@@ -218,7 +216,7 @@ In effect these restriction commands create alternative evolutionary hypotheses 
 
 <i>Figure 12. Flow diagram of the dependent model of evolution with mean values of the estimated rate parameters.</i>
 
-Tips for running MCMC analyses in BayesTraits
+<h3>Tips for running MCMC analyses in BayesTraits</h3>
 
 More information about how to use BayesTraits can be gained from the manual that accompanies the program, including how to reconstruct ancestral states at nodes in the trees, and the Reversible-Jump (RJ) implementation of Discrete that was mentioned in the chapter (which samples the models of evolution themselves)(see (Pagel & Meade 2006). 
 
