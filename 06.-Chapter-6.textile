@@ -70,21 +70,16 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<!--<title>Chapter 6: Statistical Issues and Assumptions of Phylogenetic Generalised Least Squares - Book MPCM Evolution 2014</title>-->
 <body>
-<h3><span style="text-decoration: underline;"><strong>Sources</strong></h3>
-	<h4>R packages</h4>
-		<p style="padding-left: 30px;"><code>"ape"</code> (Paradis et al. 2004) </p>
-		<p style="padding-left: 30px;"><code>"car"</code> (Fox & Weisberg 2011) </p>
-		<p style="padding-left: 30px;"><code>"caper"</code> (Orme et al. 2013) </p>
-	
-	<h4>Data</h4>
-		<p style="padding-left: 30px;"><strong>Phylogenic tree</strong> (<code>"fict_phylo.nex"</code>), Nexus file "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch6/fict_phylo.nex <i>- right click, Save as...</i></p>
-		<p style="padding-left: 30px;"><strong>Trait data</strong> (<code>"covariates.txt"</code>), tab-separated txt-file "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch6/covariates.txt <i>- right click, Save as...</i></p>
+<h3><span style="text-decoration: underline;"><strong>Sources</strong></h3>	<h4>R packages</h4>
+		<code>"ape"</code> (Paradis et al. 2004)
+		<code>"car"</code> (Fox & Weisberg 2011)
+		<p style="padding-left: 30px;"><code>"caper"</code> (Orme et al. 2013) </p><h4>Data</h4>		<p style="padding-left: 30px;"><strong>Phylogenic tree</strong> (<code>"fict_phylo.nex"</code>), Nexus file "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch6/fict_phylo.nex <i>- right click, Save as...</i>
+		<strong>Trait data</strong> (<code>"covariates.txt"</code>), tab-separated txt-file "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch6/covariates.txt <i>- right click, Save as...</i></p>
 
 		<h4>Functions</h4>
 		<p style="padding-left: 30px;"><strong>Functions used in the practical</strong> (<code>"pgls_check_fncs.r"</code>), r file "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch6/pgls_check_fncs.r <i>- right click, Save as...</i></p>
 		
 <h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>
-	<h4>Codes</h4>
 		<p>The data set used as an example throughout is fictitious to avoid confusion with real data (and to have all the properties desired for the purpose of this practical). It consists of a phylogeny comprising 100 taxa. The phylogeny is a real one, in the nexus format, and taken from the primate tree (version 3) of the "10kTrees website":https://10ktraits.nunn-lab.org/ (Arnold et al. 2010). The names are altered, though, to avoid confusion with real data. The traits are fictitious, too.</p>
 		<p>The model aims at investigating the effects of group size, home range size, longevity and mating system on brain size. Body size should be controlled for because of the allometric relation between body size and brain size.</p>
 		<p>Getting started with the phylogenetic tree:</p>
