@@ -111,22 +111,22 @@ We can calculate the posterior mean (mean of the posterior distribution), poster
 
 ... interval<SUP>4</SUP> Credible interval can be considered as the Bayesian version of confidence intervals, and also it is known as the highest posterior density (see Hadfield, 2010b).
  
-... zero<<SUP>5</SUP> If we are strictly Bayesian, we should not do significance testing because such a concept belongs to the frequentists' paradigm. However, we use ``pMCMC'' as if frequentists' <SPAN  CLASS="textit">p-values for convenience.
+... zero<SUP>5</SUP> If we are strictly Bayesian, we should not do significance testing because such a concept belongs to the frequentists' paradigm. However, we use ``pMCMC'' as if frequentists' <SPAN  CLASS="textit">p-values for convenience.
 
 <hr>
-2) Multiple measurements model in MCMCglmm
-<hr>
-
-<hr>
-3) An example of meta-analysis with Fisher’s transformation of r (Zr)
+<h2>2) Multiple measurements model in MCMCglmm</h2>
 <hr>
 
 <hr>
-4) An example of non-Gaussian trait using count data
+<h2>3) An example of meta-analysis with Fisher’s transformation of r (Zr)</h2>
 <hr>
 
 <hr>
-5) An example with MAR comparative data
+<h2>4) An example of non-Gaussian trait using count data</h2>
+<hr>
+
+<hr>
+<h2>5) An example with MAR comparative data</h2>
 <hr>
 </body>
 </html>
