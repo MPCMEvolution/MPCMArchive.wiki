@@ -1,6 +1,6 @@
-<html><h1>Chapter 10  – Keeping Yourself Updated: Bayesian Approaches in Phylogenetic Comparative Methods with a Focus on Markov Chain Models of Discrete Character Evolution</h1>
+<h1>Chapter 10  – Keeping Yourself Updated: Bayesian Approaches in Phylogenetic Comparative Methods with a Focus on Markov Chain Models of Discrete Character Evolution</h1>
 <hr>
-
+<html>
 <h3><strong>Sources</strong></h3>
 
 <p><h4>Packages</h4></p>
