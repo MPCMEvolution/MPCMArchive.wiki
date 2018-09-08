@@ -5,7 +5,7 @@ All pages of the Online Practical Materials are archived here.
 Please note that the Wiki pages and the repository are still <b><u>under construction</u></b>.
 
 <h3>Content</h3>
-"Chapter 2 – Working with the Tree of Life in Comparative Studies: How to Build and Tailor Phylogenies to Interspecific Datasets":https://github.com/MPCMEvolution/MPCMArchive/wiki/02.-Chapter-2
+<hr>"Chapter 2 – Working with the Tree of Life in Comparative Studies: How to Build and Tailor Phylogenies to Interspecific Datasets":https://github.com/MPCMEvolution/MPCMArchive/wiki/02.-Chapter-2
 <hr>"Chapter 4 – Graphical Methods for Visualizing Comparative Data on Phylogenies":https://github.com/MPCMEvolution/MPCMArchive/wiki/04.-Chapter-4
 <hr>"Chapter 5 – A Primer on Phylogenetic Generalised Least Squares":https://github.com/MPCMEvolution/MPCMArchive/wiki/05.-Chapter-5
 <hr>"Chapter 6 – Statistical Issues and Assumptions of Phylogenetic Generalized Least Squares":https://github.com/MPCMEvolution/MPCMArchive/wiki/06.-Chapter-6
