@@ -5,23 +5,14 @@ Under development
 <body>
 <hr>
 1) A simple model in MCMCglmm
-<hr>
-<h3><span style="text-decoration: underline;"><strong>Sources</strong></span></h3>
-	<h4>R packages</h4>
-		<p style="padding-left: 30px;"><code>"ape"</code> (Paradis et al 2004) </p>
-		<p style="padding-left: 30px;"><code>"MCMCglmm"</code> (Hadfield, 2010a) </p>
+<hr><h3><span style="text-decoration: underline;"><strong>Sources</strong></span></h3><h4>R packages</h4><code>"ape"</code> (Paradis et al 2004) 
+		<code>"MCMCglmm"</code> (Hadfield, 2010a) 
 
-	<h4>Data</h4>
-	<p style="padding-left: 30px;"><strong>Phenotypic data</strong> (<code>"data_simple.txt"</code>), Data frame containing the phenotypic data</p>
-	<p style="padding-left: 30px;"><strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file)</p>
+	<h4>Data</h4><strong>Phenotypic data</strong> (<code>"data_simple.txt"</code>), Data frame containing the phenotypic data
+	<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file)
 
 <h3><span style="text-decoration: underline;"><strong>Codes</strong></span></h3>
-<P>
-We will begin by fitting the simple comparative model described in main text 
-section 11.2.1, 
-using simulated data. Assume we have measurements of a phenotype <TT>phen</TT> 
-(say the body size) and a <TT>cofactor</TT> variable (say the temperature of 
-the environment), for several species:
+We will begin by fitting the simple comparative model described in main text section 11.2.1, using simulated data. Assume we have measurements of a phenotype <TT>phen</TT> (say the body size) and a <TT>cofactor</TT> variable (say the temperature of the environment), for several species:
 
 <div class="chunk" id="unnamed-chunk-1"><div class="rcode"><div class="source"><pre class="knitr r">  <span class="hl kwd">library</span><span class="hl std">(ape)</span>
   <span class="hl kwd">library</span><span class="hl std">(MCMCglmm)</span>
