@@ -12,3 +12,4 @@ Please note that the Wiki pages and the repository are still <b><u>under constru
 <hr>"Chapter 7 – Uncertainties Due to Within-Species Variation in Comparative Studies: Measurement Errors and Statistical Weights":https://github.com/MPCMEvolution/MPCMArchive/wiki/07.-Chapter-7
 <hr>"Chapter 8 – An Introduction to Phylogenetic Path Analysis":https://github.com/MPCMEvolution/MPCMArchive/wiki/08.-Chapter-8
 <hr>"Chapter 10 – Keeping Yourself Updated: Bayesian Approaches in Phylogenetic Comparative Methods with a Focus on Markov Chain Models of Discrete Character Evolution":https://github.com/MPCMEvolution/MPCMArchive/wiki/10.-Chapter-10
+<hr>"Chapter 11 – General Quantitative Genetic Methods for Comparative Biology":https://github.com/MPCMEvolution/MPCMArchive/wiki/11.-Chapter-11
