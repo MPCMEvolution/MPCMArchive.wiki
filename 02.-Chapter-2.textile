@@ -1,70 +1,6 @@
 <h1>Chapter 2 – Working with the Tree of Life in Comparative Studies: How to Build and Tailor Phylogenies to Interspecific Datasets</h1>
 <hr>
-<!--DOCTYPE html-->
 <html>
-<style type="text/css">
-.knitr.inline {
-  background-color: #f7f7f7;
-  border:solid 1px #B0B0B0;
-}
-.error {
-	font-weight: bold;
-	color: #FF0000;
-},
-.warning {
-	font-weight: bold;
-}
-.message {
-	font-style: italic;
-}
-.source, .output, .warning, .error, .message {
-	padding: 0em 1em;
-  border:solid 1px #F7F7F7;
-}
-.source {
-  background-color: #f5f5f5;
-}
-.rimage.left {
-  text-align: left;
-}
-.rimage.right {
-  text-align: right;
-}
-.rimage.center {
-  text-align: center;
-}
-.hl.num {
-  color: #AF0F91;
-}
-.hl.str {
-  color: #317ECC;
-}
-.hl.com {
-  color: #AD95AF;
-  font-style: italic;
-}
-.hl.opt {
-  color: #000000;
-}
-.hl.std {
-  color: #585858;
-}
-.hl.kwa {
-  color: #295F94;
-  font-weight: bold;
-}
-.hl.kwb {
-  color: #B05A65;
-}
-.hl.kwc {
-  color: #55aa55;
-}
-.hl.kwd {
-  color: #BC5A65;
-  font-weight: bold;
-}
-</style>
-
 <body>
 <h3><span style="text-decoration: underline;"><strong>Sources</strong></h3>
 	<h4>R packages</h4>
@@ -121,6 +57,7 @@ title("Star phylogeny")
 <div class="source"><pre class="knitr r"><code>#some checks
 is.ultrametric(rnd.tree)
 </code></pre></div>
+
 <div class="output"><pre class="knitr r"><code>## [1] FALSE
 </code></pre></div>
 <div class="source"><pre class="knitr r"><code>is.ultrametric(tree0)
