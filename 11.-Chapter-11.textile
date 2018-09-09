@@ -78,7 +78,10 @@ After checking for convergence (for example using <TT>heidel.diag()</TT> functio
 
 The first part shows a summary of MCMC sampling parameters, and gives the Deviance Information Criterion (DIC) of the model. The DIC is a model selection criterion comparable to Akaike's Information Criterion (AIC)<SUP>3</SUP>. Following are the results for the random effect variances (<TT>G-structure</TT>, containing the variance of the <TT>phylo</TT> effect) and the residual variance (<TT>R-structure</TT>, the residual variance is called <TT>units</TT> in MCMCglmm). We have information about the posterior mean of the estimate, its 95% credible interval<SUP>4</SUP> and its effective sample size. The latter is a measure of the auto-correlation within the parameter sample: it should be close to the MCMC sample size above, or failing that, it should be at least large enough (say more than 1,000). The summary of the fixed effects (<TT>intercept</TT> and <TT>cofactor</TT>) are similar, except we also have a ``pMCMC'' value for significance testing if the parameter is different from zero<SUP>5</SUP>. By using <TT>plot(model_simple)</TT>, we can obtain the ``trace'' of the sampling (to check for convergence and auto-correlation) and posterior density of each parameter (Fig. 11.1).
 
-Fig
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch11/unnamed-chunk-1.png!
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch11/unnamed-chunk-2.png!
+
+<b>Figure 11.1:</b> <i>Plot of trace and posterior density for fixed effects (top two firsts) and variance parameters (bottom two lasts).</i>
 
 Finally, we can easily calculate the posterior probability of the phylogenetic signal lambda (see section 11.2.1 in the main text) using:
 
@@ -318,9 +321,11 @@ As you may have noticed the syntax is pretty much the same as in the OPM section
 ## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 </pre>
 
-Fig
+!https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/additional_files/ch11/unnamed-chunk-3.png!
 
-The meta-analytic mean is Zr=0.15887 and is significantly larger than zero. In meta-analysis, it is common to plot what is called a funnel plot where effect sizes are plotted with the inverse of the squared root of sampling error variance, called `precision' (Fig. 11.2). As you see, effect sizes funnel down around the meta-analytic mean. This is what we exactly expect because effect sizes with low precisions (low sample sizes) should have larger sampling errors. Here, we do not go any further with phylogenetic meta-analysis. But to follow up on this topic, you may want to see recent examples of phylogenetic meta-regression models using MCMCglmm in Horváthová et al (2012) and Prokop et al (2012). Other important issues in meta-analysis include statistical heterogeneity and publication bias (for further information, see Koricheva et al, 2013; Nakagawa and Santos, 2012).
+<b>Figure 11.2:</b> <i>Funnel plot for effect sizes (Zr) with the meta analytic mean (dashed line).</i>
+
+The meta-analytic mean is Zr = 0.15887 and is significantly larger than zero. In meta-analysis, it is common to plot what is called a funnel plot where effect sizes are plotted with the inverse of the squared root of sampling error variance, called `precision' (Fig. 11.2). As you see, effect sizes funnel down around the meta-analytic mean. This is what we exactly expect because effect sizes with low precisions (low sample sizes) should have larger sampling errors. Here, we do not go any further with phylogenetic meta-analysis. But to follow up on this topic, you may want to see recent examples of phylogenetic meta-regression models using MCMCglmm in Horváthová et al (2012) and Prokop et al (2012). Other important issues in meta-analysis include statistical heterogeneity and publication bias (for further information, see Koricheva et al, 2013; Nakagawa and Santos, 2012).
 
 <h3><span style="text-decoration: underline;"><strong> Footnotes </strong></h3>
 
