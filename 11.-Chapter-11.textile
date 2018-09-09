@@ -116,10 +116,216 @@ We can calculate the posterior mean (mean of the posterior distribution), poster
 <hr>
 <h2>2) Multiple measurements model in MCMCglmm</h2>
 <hr>
+<h3><span style="text-decoration: underline;"><strong>Sources</strong></span></h3>
+	<h4>R packages</h4>
+<code>"ape"</code> (Paradis et al 2004)
+<code>"MCMCglmm"</code> (Hadfield, 2010a)
+
+	<h4>Data</h4>
+<strong>Phenotypic data</strong> (<code>"data_repeat.txt"</code>), Data frame containing the phenotypic data (with multiple measurement)
+<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file)
+
+<h3><span style="text-decoration: underline;"><strong>Codes</strong></span></h3>
+Let's build up on the example from the last section by adding multiple measurements per species:
+
+<pre>library(ape)
+library(MCMCglmm)
+phylo<-read.nexus("phylo.nex")
+data<-read.table("data_repeat.txt",header=TRUE)
+head(data)
+</pre>
+
+<pre>##     phen cofactor species phylo
+## 1 107.42   11.224    sp_1  sp_1
+## 2 109.16    9.806    sp_1  sp_1
+## 3  91.89   10.308    sp_1  sp_1
+## 4 121.54    8.355    sp_1  sp_1
+## 5 105.32   11.855    sp_1  sp_1
+## 6  65.00    4.314    sp_2  sp_2
+</pre>
+
+How can we analyse such a dataset using a phylogenetic mixed model? We only have to add a new random effect taking into account the fact that each species has a "multiple measurement effect". Note the new column <TT>species</TT>, which is identical to the <TT>phylo</TT> one and will be used for that purpose. First, we will try to fit the model described in Eqn. (6) in the main text, using the specific mean of the cofactor:
+
+<pre>data$spec_mean_cf<-sapply(split(data$cofactor,data$phylo),mean)[data$phylo]</pre>
+
+The code is a bit complex because we need to overcome the fact that R is trying to sort alphabetically the species name (which we don't want!), but we are simply calculating the mean of the cofactor for each species and pulling it in a new entry of the data frame. Now, because we have a new random effect, we also need to change our priors. The model would thus be:
+
+<pre>inv.phylo<-inverseA(phylo,nodes="TIPS",scale=TRUE)
+prior2<-list(G=list(G1=list(V=1,nu=0.02),G2=list(V=1,nu=0.02)),R=list(V=1,nu=0.02))
+model_repeat1<-MCMCglmm(phen~spec_mean_cf,random=~phylo+species,
+	family="gaussian",ginverse=list(phylo=phylo.inv$Ainv),
+	prior=prior2,data=data,nitt=5000000,burnin=1000,thin=500)
+</pre>
+
+Since the columns <TT>phylo</TT> and <TT>species</TT> have the same content and are called in the same fashion in the model, one would wonder if they are not accounting for the same thing. Actually, a careful inspection of the <TT>ginverse</TT> argument would show that we are providing the phylogenetic variance-covariance for the <TT>phylo</TT> effect, but not for the <TT>species</TT> one. This means that <TT>species</TT> is here to account for any specific effect that would be independent from the phylogenetic relationship between species (e.g. environmental/niche effects). This is also visible in Eqn. (4) in the main text. Here, because we distinguish these effects from the residual variance, the residual variance <TT>units</TT> now actually corresponds to the intra-specific variance (which is assumed equal across species). The output summary follows:
+
+<pre>summary(model_repeat1)</pre>
+
+<pre>## 
+##  Iterations = 1001:4999501
+##  Thinning interval  = 500
+##  Sample size  = 9998 
+## 
+##  DIC: 7187 
+## 
+##  G-structure:  ~phylo
+## 
+##       post.mean l-95% CI u-95% CI eff.samp
+## phylo       278      153      403     8804
+## 
+##                ~species
+## 
+##         post.mean l-95% CI u-95% CI eff.samp
+## species      24.4     8.48     41.7     9444
+## 
+##  R-structure:  ~units
+## 
+##       post.mean l-95% CI u-95% CI eff.samp
+## units      65.8     59.5     72.3     9343
+## 
+##  Location effects: phen ~ spec_mean_cf 
+## 
+##              post.mean l-95% CI u-95% CI eff.samp  pMCMC    
+## (Intercept)      38.32    23.02    54.50     9998 <1e-04 ***
+## spec_mean_cf      5.10     4.89     5.29     9253 <1e-04 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+</pre>
+
+Because our sampling of individuals within species was totally unbiased, the results are similar, except we now have an estimate of the intra-specific variance, which is represented by the residual variance <TT>units</TT>. 
+
+We did not, however, use the whole dataset in the previous model. We totally ignored the intra-specific variability of the cofactor. In order to get an estimate for the ``between-species'' and ``within-species'' (see Eqn. (7) in the main text), we need to use the <SPAN  CLASS="textit">within-group centring technique:
+
+<pre>data$within_spec_cf<-data$cofactor-data$spec_mean_cf</pre>
+
+We can now use a slightly more elaborate model:
+
+<pre>model_repeat2<-MCMCglmm(phen~spec_mean_cf+within_spec_cf,
+	random=~phylo+species,family="gaussian",
+	ginverse=list(phylo=phylo.inv$Ainv),prior=prior2,data=data,
+	nitt=5000000,burnin=1000,thin=500)
+</pre>
+
+The fixed effect <TT>spec_mean_cf</TT> corresponds to the between-species slope (just as the previous model) and the fixed effect <TT>within_spec_cf</TT> corresponds to the within-species slope. As usual, we can have a look at the results:
+
+<pre>summary(model_repeat2)</pre>
+
+<pre>## 
+##  Iterations = 1001:4999501
+##  Thinning interval  = 500
+##  Sample size  = 9998 
+## 
+##  DIC: 7189 
+## 
+##  G-structure:  ~phylo
+## 
+##       post.mean l-95% CI u-95% CI eff.samp
+## phylo       278      159      409     9998
+## 
+##                ~species
+## 
+##         post.mean l-95% CI u-95% CI eff.samp
+## species      24.4      8.3     41.7     9998
+## 
+##  R-structure:  ~units
+## 
+##       post.mean l-95% CI u-95% CI eff.samp
+## units      65.8     59.3     72.4     9998
+## 
+##  Location effects: phen ~ spec_mean_cf + within_spec_cf 
+## 
+##                post.mean l-95% CI u-95% CI eff.samp  pMCMC    
+## (Intercept)      38.3001  22.5414  53.8096     9998 <1e-04 ***
+## spec_mean_cf      5.0988   4.8918   5.2982     9998 <1e-04 ***
+## within_spec_cf   -0.0576  -0.4284   0.3061     9998   0.75    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+</pre>
+
+The results are almost unchanged, with apparently no relationship between the phenotype <TT>phen</TT> and <TT>cofactor</TT> on the intra-specific level. Finally, we can again calculate lambda using:
+
+<pre>lambda <- model_repeat2$VCV[,'phylo']/
+	(model_repeat2$VCV[,'phylo']+model_repeat2$VCV[,'species']+
+	model_repeat2$VCV[,'units'])
+</pre>
 
 <hr>
 <h2>3) An example of meta-analysis with Fisher’s transformation of r (Zr)</h2>
 <hr>
+<h3><span style="text-decoration: underline;"><strong>Sources</strong></h3>
+	<h4>R packages</h4>
+<code>"ape"</code> (Paradis et al 2004)
+<code>"MCMCglmm"</code> (Hadfield, 2010a)
+
+	<h4>Data</h4>
+<strong>Meta-analysis data</strong> (<code>"data_effect.txt"</code>), Data frame containing the effect sizes
+<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file)
+
+<h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>
+Let's use the same phylogeny as in the OPM section 11.1. We have an effect size in Fisher's z-transformation of correlation coefficient <i>Zr</i> per species along with corresponding sample sizes (e.g. correlations between male coloration and reproductive success):
+
+<pre>library(ape)
+library(MCMCglmm)
+phylo<-read.nexus("phylo.nex")
+data<-read.table("data_effect.txt",header=TRUE)
+head(data)
+</pre>
+
+<pre>##        Zr  N phylo
+## 1 0.28918 13  sp_1
+## 2 0.02416 40  sp_2
+## 3 0.19514 39  sp_3
+## 4 0.09831 40  sp_4
+## 5 0.13780 66  sp_5
+## 6 0.13711 41  sp_6
+</pre>
+
+It is straightforward to fit a meta-analytic model in MCMCglmm. Let's see how the syntax looks like:
+
+<pre>inv.phylo <- inverseA(phylo, nodes = "ALL", scale = TRUE)
+prior <- list(G = list(G1 = list(V = 1, nu = 0.02)), R = list(V = 1, nu = 0.02))
+model_effect <- MCMCglmm(Zr ~ 1, random = ~phylo, family = "gaussian", mev = 1/(data$N - 3),
+	ginverse = list(phylo = phylo.inv$Ainv), prior = prior, data = data,
+	nitt = 5e+06, burnin = 1000, thin = 500)
+</pre>
+
+As you may have noticed the syntax is pretty much the same as in the OPM section 11.1, including the same <TT>prior</TT> specification. A notable difference is that we now use the argument <TT>mev</TT>, which stands for measurement error variance. We can pass vector of sampling variances to <TT>mev</TT>. We do not need a prior for sampling error variances 
+because we assume they are known (remember for <i>Zr</i>, it is (n-3)<sup>-1</sup>), thus not to be estimated. Also, for a quicker computation, we used <TT>nodes="ALL"</TT> in the <TT>inverseA</TT> function this time<SUP>1</SUP> in the main text. The result looks like this:
+
+<pre>summary(model_effect)</pre>
+
+<pre>## 
+##  Iterations = 1001:4999501
+##  Thinning interval  = 500
+##  Sample size  = 9998 
+## 
+##  DIC: -320.3 
+## 
+##  G-structure:  ~animal
+## 
+##        post.mean l-95% CI u-95% CI eff.samp
+## animal   0.00902  0.00175   0.0193    10423
+## 
+##  R-structure:  ~units
+## 
+##       post.mean l-95% CI u-95% CI eff.samp
+## units   0.00608  0.00167   0.0111     9998
+## 
+##  Location effects: Zr ~ 1 
+## 
+##             post.mean l-95% CI u-95% CI eff.samp  pMCMC   
+## (Intercept)    0.1589   0.0601   0.2538     9147 0.0038 **
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+</pre>
+
+Fig
+
+The meta-analytic mean is Zr=0.15887 and is significantly larger than zero. In meta-analysis, it is common to plot what is called a funnel plot where effect sizes are plotted with the inverse of the squared root of sampling error variance, called `precision' (Fig. 11.2). As you see, effect sizes funnel down around the meta-analytic mean. This is what we exactly expect because effect sizes with low precisions (low sample sizes) should have larger sampling errors. Here, we do not go any further with phylogenetic meta-analysis. But to follow up on this topic, you may want to see recent examples of phylogenetic meta-regression models using MCMCglmm in Horváthová et al (2012) and Prokop et al (2012). Other important issues in meta-analysis include statistical heterogeneity and publication bias (for further information, see Koricheva et al, 2013; Nakagawa and Santos, 2012).
+
+<h3><span style="text-decoration: underline;"><strong> Footnotes </strong></h3>
+
+... time<SUP>1</SUP> In most analyses, this default option will be fine. As mentioned before, <TT>"TIPS"</TT> option could reduce auto-correlation and will improve the chain "mixing". Note that you will get a warning message, saying some missing records are generated. This is because MCMCglmm is using ancestral nodes and trait values of such nodes are treated as missing values. See more on this in section 11.3.2 in the main text.
 
 <hr>
 <h2>4) An example of non-Gaussian trait using count data</h2>
