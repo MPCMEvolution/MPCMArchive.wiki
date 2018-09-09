@@ -432,7 +432,7 @@ head(data)
 ## 6        NA   0.5146  sp_6
 </pre>
 
-<TT>NA</TT> indicates missing values. It is almost too easy to run a model dealing with missing data in the response variable. We just run an identical model as in the OPM section 11.4. The only difference is that we will use the default <TT>node="ALL"</TT> rather than <TT>node="TIPS"</TT>:
+NA indicates missing values. It is almost too easy to run a model dealing with missing data in the response variable. We just run an identical model as in the OPM section 11.4. The only difference is that we will use the default <TT>node="ALL"</TT> rather than <TT>node="TIPS"</TT>:
 
 <pre>inv.phylo<-inverseA(phylo,nodes="TIPS",scale=TRUE)
 prior<-list(G=list(G1=list(V=1,nu=0.02)),R=list(V=1,nu=0.02))
