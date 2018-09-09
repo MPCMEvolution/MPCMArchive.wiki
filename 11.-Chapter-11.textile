@@ -1,13 +1,21 @@
 Under development
 <h1>Chapter 11 – General Quantitative Genetic Methods for Comparative Biology</h1>
 <hr>
+<h4>Data</h4>
+<strong>Phenotypic data</strong> (<code>"data_simple.txt"</code>), Data frame containing the phenotypic data "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_simple.txt <i>- right click, Save as...</i>
+<strong>Phenotypic data</strong> (<code>"data_repeat.txt"</code>), Data frame containing the phenotypic data (with multiple measurement) "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_repeat.txt <i>- right click, Save as...</i>
+<strong>Meta-analysis data</strong> (<code>"data_effect.txt"</code>), Data frame containing the effect sizes "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_effect.txt <i>- right click, Save as...</i>
+<strong>Phenotypic count data</strong> (<code>"data_pois.txt"</code>), Data frame containing the Poisson count data "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_pois.txt <i>- right click, Save as...</i>
+<strong>Count data</strong> (<code>"data_pois_missing.txt"</code>), Data frame containing the Poisson data with missing values "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_pois_missing.txt <i>- right click, Save as...</i>
+<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file) "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/phylo.nex <i>- right click, Save as...</i>
+
 <html>
 <body>
 <hr><h2>1) A simple model in MCMCglmm</h2><hr><h3><span style="text-decoration: underline;"><strong>Sources</strong></h3><h4>R packages</h4><code>"ape"</code> (Paradis et al 2004) 
 		<code>"MCMCglmm"</code> (Hadfield, 2010a) 
 
-	<h4>Data</h4><strong>Phenotypic data</strong> (<code>"data_simple.txt"</code>), Data frame containing the phenotypic data
-	<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file)
+	<h4>Data</h4><strong>Phenotypic data</strong> (<code>"data_simple.txt"</code>), Data frame containing the phenotypic data "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_simple.txt <i>- right click, Save as...</i>
+	<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file) "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/phylo.nex <i>- right click, Save as...</i>
 
 <h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>
 We will begin by fitting the simple comparative model described in main text section 11.2.1, using simulated data. Assume we have measurements of a phenotype <TT>phen</TT> (say the body size) and a <TT>cofactor</TT> variable (say the temperature of the environment), for several species:
@@ -125,8 +133,8 @@ We can calculate the posterior mean (mean of the posterior distribution), poster
 <code>"MCMCglmm"</code> (Hadfield, 2010a)
 
 	<h4>Data</h4>
-<strong>Phenotypic data</strong> (<code>"data_repeat.txt"</code>), Data frame containing the phenotypic data (with multiple measurement)
-<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file)
+<strong>Phenotypic data</strong> (<code>"data_repeat.txt"</code>), Data frame containing the phenotypic data (with multiple measurement) "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_repeat.txt <i>- right click, Save as...</i>
+<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file) "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/phylo.nex <i>- right click, Save as...</i>
 
 <h3><span style="text-decoration: underline;"><strong>Codes</strong></span></h3>
 Let's build up on the example from the last section by adding multiple measurements per species:
@@ -261,8 +269,8 @@ The results are almost unchanged, with apparently no relationship between the ph
 <code>"MCMCglmm"</code> (Hadfield, 2010a)
 
 	<h4>Data</h4>
-<strong>Meta-analysis data</strong> (<code>"data_effect.txt"</code>), Data frame containing the effect sizes
-<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file)
+<strong>Meta-analysis data</strong> (<code>"data_effect.txt"</code>), Data frame containing the effect sizes "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_effect.txt <i>- right click, Save as...</i>
+<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file) "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/phylo.nex <i>- right click, Save as...</i>
 
 <h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>
 Let's use the same phylogeny as in the OPM section 11.1. We have an effect size in Fisher's z-transformation of correlation coefficient <i>Zr</i> per species along with corresponding sample sizes (e.g. correlations between male coloration and reproductive success):
@@ -340,8 +348,8 @@ The meta-analytic mean is Zr = 0.15887 and is significantly larger than zero. In
 <code>"MCMCglmm"</code> (Hadfield, 2010a)
 
 	<h4>Data</h4>
-<strong>Phenotypic count data</strong> (<code>"data_pois.txt"</code>), Data frame containing the Poisson count data
-<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file)
+<strong>Phenotypic count data</strong> (<code>"data_pois.txt"</code>), Data frame containing the Poisson count data "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_pois.txt <i>- right click, Save as...</i>
+<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file) "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/phylo.nex <i>- right click, Save as...</i>
 
 <h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>
 Suppose we have to analyse a dataset alike the one in the OPM section 11.1, but we are now interested in count data without multiple measurement:
@@ -415,8 +423,8 @@ Generally, fitting the generalised phylogenetic mixed model using an MCMC algori
 <code>"MCMCglmm"</code> (Hadfield, 2010a)
 
 	<h4>Data</h4>
-<strong>Count data</strong> (<code>"data_pois_missing.txt"</code>), Data frame containing the Poisson data with missing values
-<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file)
+<strong>Count data</strong> (<code>"data_pois_missing.txt"</code>), Data frame containing the Poisson data with missing values "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_pois_missing.txt <i>- right click, Save as...</i>
+<strong>Phylogeny</strong> (<code>"phylo.nex"</code>), Phylogeny file (NEXUS file) "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/phylo.nex <i>- right click, Save as...</i>
 
 <h3><span style="text-decoration: underline;"><strong>Codes</strong></h3>
 We will use the same data set as in the OPM section 11.4, but this time, we are missing one half of trait data <TT>phen_pois</TT> (100 out of 200 species). However, we have a complete data set for the cofactor, which, in this case, was related to missingness; we deleted the 50 trait values that had the 50 lowest values for the cofactor. Therefore, missing data in this data set is MAR. Let's look at the data:
