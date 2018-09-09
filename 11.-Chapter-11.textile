@@ -1,6 +1,4 @@
-Under development
-<h1>Chapter 11 – General Quantitative Genetic Methods for Comparative Biology</h1>
-<hr><h4>Data</h4><strong>Phenotypic data</strong> (<code>"data_simple.txt"</code>), Data frame containing the phenotypic data "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_simple.txt <i>- right click, Save as...</i>
+<h1>Chapter 11 – General Quantitative Genetic Methods for Comparative Biology</h1><hr><h4>Data</h4><strong>Phenotypic data</strong> (<code>"data_simple.txt"</code>), Data frame containing the phenotypic data "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_simple.txt <i>- right click, Save as...</i>
 <strong>Phenotypic data</strong> (<code>"data_repeat.txt"</code>), Data frame containing the phenotypic data (with multiple measurement) "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_repeat.txt <i>- right click, Save as...</i>
 <strong>Meta-analysis data</strong> (<code>"data_effect.txt"</code>), Data frame containing the effect sizes "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_effect.txt <i>- right click, Save as...</i>
 <strong>Phenotypic count data</strong> (<code>"data_pois.txt"</code>), Data frame containing the Poisson count data "[download]":https://raw.githubusercontent.com/MPCMEvolution/MPCMArchive/master/data_files/ch11/data_pois.txt <i>- right click, Save as...</i>
