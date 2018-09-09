@@ -289,8 +289,7 @@ model_effect <- MCMCglmm(Zr ~ 1, random = ~phylo, family = "gaussian", mev = 1/(
 	nitt = 5e+06, burnin = 1000, thin = 500)
 </pre>
 
-As you may have noticed the syntax is pretty much the same as in the OPM section 11.1, including the same <TT>prior</TT> specification. A notable difference is that we now use the argument <TT>mev</TT>, which stands for measurement error variance. We can pass vector of sampling variances to <TT>mev</TT>. We do not need a prior for sampling error variances 
-because we assume they are known (remember for <i>Zr</i>, it is (n-3)<sup>-1</sup>), thus not to be estimated. Also, for a quicker computation, we used <TT>nodes="ALL"</TT> in the <TT>inverseA</TT> function this time<SUP>1</SUP> in the main text. The result looks like this:
+As you may have noticed the syntax is pretty much the same as in the OPM section 11.1, including the same <TT>prior</TT> specification. A notable difference is that we now use the argument <TT>mev</TT>, which stands for measurement error variance. We can pass vector of sampling variances to <TT>mev</TT>. We do not need a prior for sampling error variances because we assume they are known (remember for <i>Zr</i>, it is (n-3)<sup>-1</sup>), thus not to be estimated. Also, for a quicker computation, we used <TT>nodes="ALL"</TT> in the <TT>inverseA</TT> function this time<SUP>1</SUP> in the main text. The result looks like this:
 
 <pre>summary(model_effect)</pre>
 
