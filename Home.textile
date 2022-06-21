@@ -1,4 +1,2 @@
-<b><i>Under development</i></b>
-
 <h1>Welcome to the MPCMArchive wiki!</h1>
 Please select a chapter from the menu at the right (<b>>Pages</b>) or visit the "Overview":https://github.com/MPCMEvolution/MPCMArchive/wiki/00.-Overview.
